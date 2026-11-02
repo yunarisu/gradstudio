@@ -5,7 +5,7 @@
 - Build the three screens in the team's PA1 main flow as three static HTML pages. The first page is `index.html`.
 - Use the PA1 submissions in `docs/pa1/` as the design reference. Ask the team for missing screens or decisions; do not invent their project, content, or design.
 - Record actual differences from PA1 and their reasons in `PROTOTYPE.md`.
-- Use plain HTML and CSS unless the team explicitly selects one CSS framework. Agree on and document the spacing scale and breakpoints before implementing.
+- Use plain HTML and CSS with the shared `styles.css`; do not add a CSS framework without the team’s instruction. Use the spacing scale 4, 8, 12, 16, 24, and 32 px and mobile-first breakpoints at 768 and 1024 px. The planned page filenames are `index.html`, `job.html`, and `activity.html`.
 
 ## Non-negotiable constraints
 

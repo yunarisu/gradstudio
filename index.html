@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bảng tin | CareerBlog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <span class="brand">CareerBlog</span>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <span class="nav-current" aria-current="page">Bảng tin</span>
+        <a class="nav-link" href="activity.html">Hoạt động của tôi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading">
+      <div><p class="eyebrow">CAREERBLOG / BẢNG TIN</p><h1>Bảng tin</h1></div>
+      <p class="page-intro">Khám phá việc làm và những chia sẻ từ cộng đồng.</p>
+    </div>
+
+    <section class="discovery" aria-labelledby="discovery-title">
+      <h2 id="discovery-title" class="visually-hidden">Tìm kiếm và lọc</h2>
+      <div class="search-field">
+        <label for="job-search">Tìm việc làm</label>
+        <input id="job-search" type="search" placeholder="Tìm vị trí, công ty, kỹ năng…" disabled aria-describedby="filters-note">
+      </div>
+      <div class="filter-field">
+        <p class="field-label">Chủ đề</p>
+        <div class="filter-list" role="group" aria-label="Lọc theo chủ đề" aria-describedby="filters-note">
+          <button type="button" disabled>Frontend</button>
+          <button type="button" disabled>Backend</button>
+          <button type="button" disabled>Data</button>
+          <button type="button" disabled>Kinh nghiệm PV</button>
+        </div>
+      </div>
+      <p class="availability-note" id="filters-note">Tìm kiếm và bộ lọc sẽ có ở phiên bản sau.</p>
+    </section>
+
+    <div class="feed-grid">
+      <section class="feed-section" aria-labelledby="jobs-title">
+        <div class="section-heading"><div><p class="eyebrow">CƠ HỘI DÀNH CHO BẠN</p><h2 id="jobs-title">Việc làm đang mở</h2></div><span class="section-count">03 vị trí</span></div>
+        <div class="card-list">
+          <article class="card job-card">
+            <div class="card-topline"><span class="card-type">THỰC TẬP</span><span class="status">Đang tuyển</span></div>
+            <h3>Frontend React Intern</h3>
+            <p class="card-meta">Công ty X <span aria-hidden="true">·</span> TP. HCM</p>
+            <p class="salary">5 – 8 triệu/tháng</p>
+            <div class="card-bottom"><ul class="tags" aria-label="Kỹ năng"><li>React</li><li>JavaScript</li></ul><a class="button button-primary" href="job.html">Xem &amp; ứng tuyển <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card job-card">
+            <div class="card-topline"><span class="card-type">THỰC TẬP</span><span class="status">Đang tuyển</span></div>
+            <h3>Backend Node.js Intern</h3>
+            <p class="card-meta">Công ty Y <span aria-hidden="true">·</span> Hà Nội</p>
+            <p class="salary">6 – 9 triệu/tháng</p>
+            <div class="card-bottom"><ul class="tags" aria-label="Kỹ năng"><li>Node.js</li><li>SQL</li></ul><button class="button button-pending" type="button" disabled>Chi tiết sắp có</button></div>
+          </article>
+          <article class="card job-card">
+            <div class="card-topline"><span class="card-type">THỰC TẬP</span><span class="status">Đang tuyển</span></div>
+            <h3>Data Analyst Intern</h3>
+            <p class="card-meta">Công ty Z <span aria-hidden="true">·</span> TP. HCM</p>
+            <p class="salary">5 – 7 triệu/tháng</p>
+            <div class="card-bottom"><ul class="tags" aria-label="Kỹ năng"><li>Python</li><li>SQL</li></ul><button class="button button-pending" type="button" disabled>Chi tiết sắp có</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="feed-section" aria-labelledby="posts-title">
+        <div class="section-heading"><div><p class="eyebrow">TỪ CỘNG ĐỒNG</p><h2 id="posts-title">Bài viết mới nhất</h2></div><span class="section-count">02 bài viết</span></div>
+        <div class="card-list">
+          <article class="card post-card">
+            <span class="card-type">KINH NGHIỆM PHỎNG VẤN</span>
+            <h3>Kinh nghiệm vượt qua vòng phỏng vấn React</h3>
+            <p class="card-meta">Nguyễn Văn A <span aria-hidden="true">·</span> 2 ngày trước</p>
+            <p>Chia sẻ các câu hỏi về hooks và state, cách chuẩn bị trong hai tuần trước buổi phỏng vấn thực tập lập trình giao diện người dùng với React.</p>
+            <div class="related"><p>Liên quan: <strong>Frontend React Intern</strong></p><a class="button button-outline" href="job.html">Xem việc liên quan <span aria-hidden="true">→</span></a></div>
+          </article>
+          <article class="card post-card">
+            <span class="card-type">CHIA SẺ THỰC TẬP</span>
+            <h3>Review quy trình thực tập Backend</h3>
+            <p class="card-meta">Trần Thị B <span aria-hidden="true">·</span> 5 ngày trước</p>
+            <p>Mô tả ba vòng tuyển chọn, bài test SQL và những điều mình mong biết sớm hơn.</p>
+            <div class="related"><p>Liên quan: <strong>Backend Node.js Intern</strong></p><button class="button button-pending" type="button" disabled>Chi tiết sắp có</button></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="page-shell footer-inner"><strong>CareerBlog</strong><span>Việc làm và chia sẻ từ cộng đồng.</span></div></footer>
+</body>
+</html>
