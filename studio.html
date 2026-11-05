@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Không gian tư vấn của Admin Thảo: thống nhất lịch với Linh, kiểm tra tài nguyên và tạo booking.">
+  <title>Hội thoại &amp; tạo booking | GradStudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header"><div class="shell studio-shell header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">G</span>Grad<em>Studio</em></a>
+    <nav class="header-nav" aria-label="Điều hướng studio"><span class="nav-current" aria-current="page">Hội thoại</span><a class="nav-link" href="index.html">Dịch vụ</a></nav>
+    <p class="identity"><span class="avatar" aria-hidden="true">T</span>Thảo · Admin</p>
+  </div></header>
+  <main class="shell studio-shell">
+    <div class="page-heading"><p class="eyebrow">Không gian studio / Tư vấn khách hàng</p><h1>Từ trao đổi đến lịch hẹn.</h1><p class="muted">Thứ Bảy, 24/10/2026 · Linh đã đồng ý lịch mới trong hội thoại.</p></div>
+    <div class="studio-layout">
+      <aside class="panel stack" aria-labelledby="conversations-title">
+        <p class="eyebrow">Hội thoại</p><h2 id="conversations-title">Khách hàng</h2>
+        <ul class="studio-conversations">
+          <li class="studio-conversation studio-conversation-current"><strong>Linh · Đang xem</strong><p>Tốt nghiệp cá nhân</p><span class="badge badge-green">Đã chốt lịch</span></li>
+          <li class="studio-conversation"><strong>Khách mẫu An</strong><p>Hỏi gói chân dung/CV</p><span class="badge">Chưa trả lời</span></li>
+          <li class="studio-conversation"><strong>Lớp mẫu 12A3</strong><p>Trao đổi chụp kỷ yếu</p><span class="badge">Đang tư vấn</span></li>
+          <li class="studio-conversation"><strong>Khách mẫu Minh</strong><p>Đã kết thúc tư vấn</p><span class="badge">Hoàn thành</span></li>
+        </ul>
+        <p class="note">Các hội thoại khác chỉ là dữ liệu mẫu; chuyển hội thoại sẽ có ở mốc sau.</p>
+      </aside>
+      <div class="stack">
+        <section class="panel stack" aria-labelledby="admin-chat-title">
+          <div class="panel-heading"><div><p class="eyebrow">Gói Tốt nghiệp</p><h2 id="admin-chat-title">Hội thoại với Linh</h2></div><span class="badge badge-green">Đã chốt lịch</span></div>
+          <ol class="message-list" aria-label="Trao đổi thống nhất lịch chụp">
+            <li class="message message-customer"><strong>Linh</strong><p>Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?</p></li>
+            <li class="message"><strong>Thảo · GradStudio</strong><p>Để mình kiểm tra lịch cho bạn nhé.</p></li>
+            <li class="message"><strong>Thảo · GradStudio</strong><p>09:00 bị trùng vì Mai bận 08:00–12:00. Bạn có thể makeup với Mai từ 13:00–14:00, rồi chụp với Tuấn từ 14:00–16:00 tại Phòng B ngày 24/10 không?</p></li>
+            <li class="message message-customer"><strong>Linh</strong><p>Mình đồng ý makeup lúc 13:00 và chụp lúc 14:00 ngày 24/10 nhé.</p></li>
+          </ol>
+          <div class="composer"><div class="field"><label for="admin-message">Tin nhắn mới cho Linh</label><input id="admin-message" type="text" placeholder="Nhập tin nhắn…" disabled aria-describedby="admin-message-note"></div><button class="button button-secondary" type="button" disabled aria-describedby="admin-message-note">Gửi tin nhắn</button><p class="note" id="admin-message-note">Chức năng gửi tin nhắn sẽ có ở mốc sau.</p></div>
+        </section>
+        <section class="panel stack" aria-labelledby="new-booking-title">
+          <div><p class="eyebrow">Liên kết với hội thoại của Linh</p><h2 id="new-booking-title">Booking mới</h2></div>
+          <p class="notice notice-success">Linh đã đồng ý. Giờ chụp 14:00 đã chọn; có thể tạo booking chờ cọc.</p>
+          <form class="stack" method="get" action="booking.html">
+            <div class="studio-form-grid">
+              <div class="field"><label for="booking-customer">Khách hàng</label><input id="booking-customer" type="text" value="Linh" readonly></div>
+              <div class="field"><label for="booking-type">Loại chụp</label><input id="booking-type" type="text" value="Tốt nghiệp cá nhân" readonly></div>
+              <div class="field full-width"><label for="booking-package">Gói chụp</label><textarea id="booking-package" rows="2" readonly>Gói Tốt nghiệp Premium · 2 giờ chụp · 30 ảnh chỉnh sửa</textarea></div>
+              <div class="field"><label for="booking-date">Ngày chụp</label><input id="booking-date" type="text" value="24/10/2026" readonly></div>
+              <div class="field"><label for="booking-time">Giờ chụp đã thống nhất</label><input id="booking-time" type="text" value="14:00–16:00" readonly></div>
+              <div class="field"><label for="booking-makeup">Makeup với Mai</label><input id="booking-makeup" type="text" value="13:00–14:00" readonly></div>
+              <div class="field"><label for="booking-photographer">Nhiếp ảnh gia</label><input id="booking-photographer" type="text" value="Tuấn" readonly></div>
+              <div class="field"><label for="booking-room">Phòng chụp</label><input id="booking-room" type="text" value="Phòng B" readonly></div>
+              <div class="field"><label for="booking-code">Mã booking</label><input id="booking-code" type="text" value="GS-1024" readonly></div>
+              <div class="field"><label for="booking-total">Tổng giá</label><input id="booking-total" type="text" value="1.800.000đ" readonly></div>
+              <div class="field"><label for="booking-deposit">Cọc 30%</label><input id="booking-deposit" type="text" value="540.000đ" readonly></div>
+              <div class="field"><label for="booking-remainder">Còn lại 70%</label><input id="booking-remainder" type="text" value="1.260.000đ" readonly></div>
+            </div>
+            <div class="studio-form-footer"><p class="note">Thông tin đang hiển thị là lịch đã thống nhất. Booking mới có trạng thái Chờ cọc 30%; chưa giữ chỗ.</p><p class="note" id="role-change-note">Sau khi tạo, chuyển sang góc nhìn của Linh để xem lịch và khoản cọc.</p><button class="button" type="submit" aria-describedby="role-change-note">Tạo booking →</button></div>
+          </form>
+        </section>
+      </div>
+      <aside class="studio-resources stack" aria-labelledby="resources-title">
+        <section class="panel stack"><div><p class="eyebrow">Lịch tài nguyên</p><h2 id="resources-title">24/10/2026</h2></div>
+          <p class="notice notice-error"><strong>09:00: trùng lịch.</strong> Mai có lịch 08:00–12:00, không thể makeup cho Linh vào giờ yêu cầu ban đầu.</p>
+          <ul class="studio-resource-list">
+            <li><strong>Mai · Makeup</strong><span>08:00–12:00: lịch khác, không khả dụng.</span><span>13:00–14:00: có thể phục vụ Linh.</span></li>
+            <li><strong>Tuấn · Nhiếp ảnh gia</strong><span>14:00–16:00: có thể chụp Tốt nghiệp cá nhân cho Linh.</span></li>
+            <li><strong>Phòng B</strong><span>14:00–16:00: có thể dùng cho Gói Tốt nghiệp Premium của Linh.</span></li>
+          </ul>
+          <p class="note">Các khoảng có thể phục vụ chưa được giữ cho GS-1024; kiểm tra lại khi thanh toán cọc.</p>
+        </section>
+        <section class="panel stack" aria-labelledby="suggested-title"><p class="eyebrow">Gợi ý giờ phù hợp</p><h2 id="suggested-title">Lịch đã chọn</h2><div class="studio-slot"><strong>14:00 · Đã chọn</strong><p>Makeup 13:00–14:00 với Mai.<br>Chụp 14:00–16:00 với Tuấn, Phòng B.</p><span>Linh đã đồng ý trong chat.</span></div><p class="note">Đổi lịch và kiểm tra tự động sẽ có ở mốc sau.</p></section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="shell studio-shell footer-inner"><p>GradStudio · Không gian quản lý studio</p><a class="footer-link" href="index.html">Về trang dịch vụ →</a></div></footer>
+</body>
+</html>

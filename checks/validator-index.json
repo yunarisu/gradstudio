@@ -1,0 +1,15 @@
+{
+  "producer": "Assistant-run W3C Nu multipart File upload",
+  "checked_at_utc": "2026-11-05T02:15:49.590139+00:00",
+  "endpoint": "https://validator.w3.org/nu/?out=json",
+  "filename": "index.html",
+  "sha256": "aa5cd9b94ff6c4e32d726e51dd6f1e6dd52d8d03be57843df695eae73fec954d",
+  "errors": 0,
+  "warnings": 0,
+  "response": {
+    "url": "index.html",
+    "version": "26.11.4",
+    "messages": [],
+    "language": "vi"
+  }
+}
