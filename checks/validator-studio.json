@@ -1,0 +1,13 @@
+{
+  "producer": "Assistant-run Nu Html Checker (validator.nu fallback) multipart File upload",
+  "checked_at_utc": "2026-11-05T01:33:13.034319+00:00",
+  "endpoint": "https://validator.nu/?out=json",
+  "filename": "studio.html",
+  "sha256": "6c75fbe86716c996bfb146b421589f4e7bacec0d8781620bd226ea207fada672",
+  "errors": 0,
+  "warnings": 0,
+  "response": {
+    "url": "studio.html",
+    "messages": []
+  }
+}

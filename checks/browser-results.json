@@ -1,0 +1,2192 @@
+{
+  "producer": "Assistant-run Edge CDP checks; not independent student review",
+  "date": "2026-11-05",
+  "checkedAtUtc": "2026-11-05T01:35:06.178Z",
+  "sources": {
+    "index.html": "0387a87c61f5dae30493499f66621ca761c59e0d1572cab55a683ca0329728b3",
+    "studio.html": "6c75fbe86716c996bfb146b421589f4e7bacec0d8781620bd226ea207fada672",
+    "booking.html": "58b8fdb17108ba624dbde32d6e455c86e1cc19bb023b12f01062a5decf53bb02",
+    "styles.css": "03eb8630b1a19e612069a73d36df08e46c7562fd6565d0c37804fc33b7fefc59",
+    "assets/graduation.svg": "4086d169d99fc6b14336871bbf440e6a70a5e5652dd3e4804730bbbfc757e0b8",
+    "assets/portrait.svg": "f71e379463d373f23bb949efb23e3d5542d600fd17b31e73984abefa387ccb20",
+    "assets/yearbook.svg": "4ae7a498f559ba309e72bff71a29ed1509a58eadb7c99f19bfbee38c9f140c09"
+  },
+  "browser": "Edg/156.0.4314.58",
+  "javascriptDisabled": true,
+  "protocol": "file:",
+  "samples": [
+    {
+      "page": "index",
+      "width": 360,
+      "scrollWidth": 360,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lưu lại ngày\nra trường,\ntheo cách của bạn."
+        },
+        {
+          "level": 2,
+          "text": "Những buổi chụp đáng nhớ"
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung/CV"
+        },
+        {
+          "level": 2,
+          "text": "Mình cùng lên lịch nhé."
+        },
+        {
+          "level": 3,
+          "text": "Trao đổi & chọn gói"
+        },
+        {
+          "level": 3,
+          "text": "Thống nhất thời gian"
+        },
+        {
+          "level": 3,
+          "text": "Đặt cọc & giữ lịch"
+        },
+        {
+          "level": 3,
+          "text": "Tư vấn cùng GradStudio"
+        },
+        {
+          "level": 2,
+          "text": "Một lời nhắn nhỏ"
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "Lịch chụp của tôi",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Gửi tin nhắn",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Dành cho Admin: mở hội thoại của Linh\n→",
+          "height": 70.78125,
+          "disabled": false
+        },
+        {
+          "text": "Xem lịch chụp của tôi →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [
+        {
+          "id": "customer-message",
+          "labels": [
+            "Tin nhắn mới"
+          ],
+          "readonly": false,
+          "disabled": true
+        }
+      ],
+      "links": [
+        "booking.html",
+        "studio.html",
+        "booking.html"
+      ],
+      "forms": [],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(119, 82, 31)",
+        "rgb(41, 37, 31)|rgb(238, 232, 221)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)"
+      ],
+      "fullFormVisible": false,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng chính"
+        },
+        {
+          "role": "link",
+          "name": "Xem lịch chụp của tôi →"
+        },
+        {
+          "role": "link",
+          "name": "Lịch chụp của tôi"
+        },
+        {
+          "role": "heading",
+          "name": "Lưu lại ngày ra trường, theo cách của bạn."
+        },
+        {
+          "role": "heading",
+          "name": "Những buổi chụp đáng nhớ"
+        },
+        {
+          "role": "heading",
+          "name": "Mình cùng lên lịch nhé."
+        },
+        {
+          "role": "heading",
+          "name": "Một lời nhắn nhỏ"
+        },
+        {
+          "role": "heading",
+          "name": "Kỷ yếu lớp"
+        },
+        {
+          "role": "heading",
+          "name": "Tốt nghiệp"
+        },
+        {
+          "role": "heading",
+          "name": "Chân dung/CV"
+        },
+        {
+          "role": "heading",
+          "name": "Tư vấn cùng GradStudio"
+        },
+        {
+          "role": "textbox",
+          "name": "Tin nhắn mới"
+        },
+        {
+          "role": "button",
+          "name": "Gửi tin nhắn"
+        },
+        {
+          "role": "link",
+          "name": "Dành cho Admin: mở hội thoại của Linh"
+        },
+        {
+          "role": "heading",
+          "name": "Trao đổi & chọn gói"
+        },
+        {
+          "role": "heading",
+          "name": "Thống nhất thời gian"
+        },
+        {
+          "role": "heading",
+          "name": "Đặt cọc & giữ lịch"
+        }
+      ]
+    },
+    {
+      "page": "index",
+      "width": 768,
+      "scrollWidth": 768,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lưu lại ngày\nra trường,\ntheo cách của bạn."
+        },
+        {
+          "level": 2,
+          "text": "Những buổi chụp đáng nhớ"
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung/CV"
+        },
+        {
+          "level": 2,
+          "text": "Mình cùng lên lịch nhé."
+        },
+        {
+          "level": 3,
+          "text": "Trao đổi & chọn gói"
+        },
+        {
+          "level": 3,
+          "text": "Thống nhất thời gian"
+        },
+        {
+          "level": 3,
+          "text": "Đặt cọc & giữ lịch"
+        },
+        {
+          "level": 3,
+          "text": "Tư vấn cùng GradStudio"
+        },
+        {
+          "level": 2,
+          "text": "Một lời nhắn nhỏ"
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "Lịch chụp của tôi",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Gửi tin nhắn",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Dành cho Admin: mở hội thoại của Linh\n→",
+          "height": 70.78125,
+          "disabled": false
+        },
+        {
+          "text": "Xem lịch chụp của tôi →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [
+        {
+          "id": "customer-message",
+          "labels": [
+            "Tin nhắn mới"
+          ],
+          "readonly": false,
+          "disabled": true
+        }
+      ],
+      "links": [
+        "booking.html",
+        "studio.html",
+        "booking.html"
+      ],
+      "forms": [],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(119, 82, 31)",
+        "rgb(41, 37, 31)|rgb(238, 232, 221)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)"
+      ],
+      "fullFormVisible": false,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng chính"
+        },
+        {
+          "role": "link",
+          "name": "Xem lịch chụp của tôi →"
+        },
+        {
+          "role": "link",
+          "name": "Lịch chụp của tôi"
+        },
+        {
+          "role": "heading",
+          "name": "Lưu lại ngày ra trường, theo cách của bạn."
+        },
+        {
+          "role": "heading",
+          "name": "Những buổi chụp đáng nhớ"
+        },
+        {
+          "role": "heading",
+          "name": "Mình cùng lên lịch nhé."
+        },
+        {
+          "role": "heading",
+          "name": "Một lời nhắn nhỏ"
+        },
+        {
+          "role": "heading",
+          "name": "Kỷ yếu lớp"
+        },
+        {
+          "role": "heading",
+          "name": "Tốt nghiệp"
+        },
+        {
+          "role": "heading",
+          "name": "Chân dung/CV"
+        },
+        {
+          "role": "heading",
+          "name": "Tư vấn cùng GradStudio"
+        },
+        {
+          "role": "textbox",
+          "name": "Tin nhắn mới"
+        },
+        {
+          "role": "button",
+          "name": "Gửi tin nhắn"
+        },
+        {
+          "role": "link",
+          "name": "Dành cho Admin: mở hội thoại của Linh"
+        },
+        {
+          "role": "heading",
+          "name": "Trao đổi & chọn gói"
+        },
+        {
+          "role": "heading",
+          "name": "Thống nhất thời gian"
+        },
+        {
+          "role": "heading",
+          "name": "Đặt cọc & giữ lịch"
+        }
+      ]
+    },
+    {
+      "page": "index",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lưu lại ngày\nra trường,\ntheo cách của bạn."
+        },
+        {
+          "level": 2,
+          "text": "Những buổi chụp đáng nhớ"
+        },
+        {
+          "level": 3,
+          "text": "Kỷ yếu lớp"
+        },
+        {
+          "level": 3,
+          "text": "Tốt nghiệp"
+        },
+        {
+          "level": 3,
+          "text": "Chân dung/CV"
+        },
+        {
+          "level": 2,
+          "text": "Mình cùng lên lịch nhé."
+        },
+        {
+          "level": 3,
+          "text": "Trao đổi & chọn gói"
+        },
+        {
+          "level": 3,
+          "text": "Thống nhất thời gian"
+        },
+        {
+          "level": 3,
+          "text": "Đặt cọc & giữ lịch"
+        },
+        {
+          "level": 3,
+          "text": "Tư vấn cùng GradStudio"
+        },
+        {
+          "level": 2,
+          "text": "Một lời nhắn nhỏ"
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "Lịch chụp của tôi",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Gửi tin nhắn",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Dành cho Admin: mở hội thoại của Linh\n→",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Xem lịch chụp của tôi →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [
+        {
+          "id": "customer-message",
+          "labels": [
+            "Tin nhắn mới"
+          ],
+          "readonly": false,
+          "disabled": true
+        }
+      ],
+      "links": [
+        "booking.html",
+        "studio.html",
+        "booking.html"
+      ],
+      "forms": [],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(119, 82, 31)",
+        "rgb(41, 37, 31)|rgb(238, 232, 221)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)"
+      ],
+      "fullFormVisible": false,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng chính"
+        },
+        {
+          "role": "link",
+          "name": "Xem lịch chụp của tôi →"
+        },
+        {
+          "role": "link",
+          "name": "Lịch chụp của tôi"
+        },
+        {
+          "role": "heading",
+          "name": "Lưu lại ngày ra trường, theo cách của bạn."
+        },
+        {
+          "role": "heading",
+          "name": "Những buổi chụp đáng nhớ"
+        },
+        {
+          "role": "heading",
+          "name": "Mình cùng lên lịch nhé."
+        },
+        {
+          "role": "heading",
+          "name": "Một lời nhắn nhỏ"
+        },
+        {
+          "role": "heading",
+          "name": "Kỷ yếu lớp"
+        },
+        {
+          "role": "heading",
+          "name": "Tốt nghiệp"
+        },
+        {
+          "role": "heading",
+          "name": "Chân dung/CV"
+        },
+        {
+          "role": "heading",
+          "name": "Tư vấn cùng GradStudio"
+        },
+        {
+          "role": "textbox",
+          "name": "Tin nhắn mới"
+        },
+        {
+          "role": "button",
+          "name": "Gửi tin nhắn"
+        },
+        {
+          "role": "link",
+          "name": "Dành cho Admin: mở hội thoại của Linh"
+        },
+        {
+          "role": "heading",
+          "name": "Trao đổi & chọn gói"
+        },
+        {
+          "role": "heading",
+          "name": "Thống nhất thời gian"
+        },
+        {
+          "role": "heading",
+          "name": "Đặt cọc & giữ lịch"
+        }
+      ]
+    },
+    {
+      "page": "studio",
+      "width": 360,
+      "scrollWidth": 360,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Từ trao đổi đến lịch hẹn."
+        },
+        {
+          "level": 2,
+          "text": "Khách hàng"
+        },
+        {
+          "level": 2,
+          "text": "Hội thoại với Linh"
+        },
+        {
+          "level": 2,
+          "text": "Booking mới"
+        },
+        {
+          "level": 2,
+          "text": "24/10/2026"
+        },
+        {
+          "level": 2,
+          "text": "Lịch đã chọn"
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "G\nGrad\nStudio",
+          "height": 44.796875,
+          "disabled": false
+        },
+        {
+          "text": "Dịch vụ",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Gửi tin nhắn",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Tạo booking →",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Về trang dịch vụ →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [
+        {
+          "id": "admin-message",
+          "labels": [
+            "Tin nhắn mới cho Linh"
+          ],
+          "readonly": false,
+          "disabled": true
+        },
+        {
+          "id": "booking-customer",
+          "labels": [
+            "Khách hàng"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-type",
+          "labels": [
+            "Loại chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-package",
+          "labels": [
+            "Gói chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-date",
+          "labels": [
+            "Ngày chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-time",
+          "labels": [
+            "Giờ chụp đã thống nhất"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-makeup",
+          "labels": [
+            "Makeup với Mai"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-photographer",
+          "labels": [
+            "Nhiếp ảnh gia"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-room",
+          "labels": [
+            "Phòng chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-code",
+          "labels": [
+            "Mã booking"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-total",
+          "labels": [
+            "Tổng giá"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-deposit",
+          "labels": [
+            "Cọc 30%"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-remainder",
+          "labels": [
+            "Còn lại 70%"
+          ],
+          "readonly": true,
+          "disabled": false
+        }
+      ],
+      "links": [
+        "index.html",
+        "index.html",
+        "index.html"
+      ],
+      "forms": [
+        {
+          "action": "booking.html",
+          "method": "get"
+        }
+      ],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(240, 230, 212)",
+        "rgb(50, 92, 67)|rgb(233, 240, 231)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(119, 82, 31)",
+        "rgb(41, 37, 31)|rgb(238, 232, 221)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)",
+        "rgb(41, 37, 31)|rgb(246, 242, 233)",
+        "rgb(134, 63, 50)|rgb(250, 238, 232)"
+      ],
+      "selectedHour": "14:00 · Đã chọn\n\nMakeup 13:00–14:00 với Mai.\nChụp 14:00–16:00 với Tuấn, Phòng B.\n\nLinh đã đồng ý trong chat.",
+      "bookingDisabled": false,
+      "fullFormVisible": true,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "link",
+          "name": "Grad Studio"
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng studio"
+        },
+        {
+          "role": "heading",
+          "name": "Từ trao đổi đến lịch hẹn."
+        },
+        {
+          "role": "link",
+          "name": "Về trang dịch vụ →"
+        },
+        {
+          "role": "link",
+          "name": "Dịch vụ"
+        },
+        {
+          "role": "heading",
+          "name": "Khách hàng"
+        },
+        {
+          "role": "heading",
+          "name": "Hội thoại với Linh"
+        },
+        {
+          "role": "textbox",
+          "name": "Tin nhắn mới cho Linh"
+        },
+        {
+          "role": "button",
+          "name": "Gửi tin nhắn"
+        },
+        {
+          "role": "heading",
+          "name": "Booking mới"
+        },
+        {
+          "role": "textbox",
+          "name": "Khách hàng"
+        },
+        {
+          "role": "textbox",
+          "name": "Loại chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Gói chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Ngày chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Giờ chụp đã thống nhất"
+        },
+        {
+          "role": "textbox",
+          "name": "Makeup với Mai"
+        },
+        {
+          "role": "textbox",
+          "name": "Nhiếp ảnh gia"
+        },
+        {
+          "role": "textbox",
+          "name": "Phòng chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Mã booking"
+        },
+        {
+          "role": "textbox",
+          "name": "Tổng giá"
+        },
+        {
+          "role": "textbox",
+          "name": "Cọc 30%"
+        },
+        {
+          "role": "textbox",
+          "name": "Còn lại 70%"
+        },
+        {
+          "role": "button",
+          "name": "Tạo booking →"
+        },
+        {
+          "role": "heading",
+          "name": "24/10/2026"
+        },
+        {
+          "role": "heading",
+          "name": "Lịch đã chọn"
+        }
+      ]
+    },
+    {
+      "page": "studio",
+      "width": 768,
+      "scrollWidth": 768,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Từ trao đổi đến lịch hẹn."
+        },
+        {
+          "level": 2,
+          "text": "Khách hàng"
+        },
+        {
+          "level": 2,
+          "text": "Hội thoại với Linh"
+        },
+        {
+          "level": 2,
+          "text": "Booking mới"
+        },
+        {
+          "level": 2,
+          "text": "24/10/2026"
+        },
+        {
+          "level": 2,
+          "text": "Lịch đã chọn"
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "G\nGrad\nStudio",
+          "height": 44.796875,
+          "disabled": false
+        },
+        {
+          "text": "Dịch vụ",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Gửi tin nhắn",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Tạo booking →",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Về trang dịch vụ →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [
+        {
+          "id": "admin-message",
+          "labels": [
+            "Tin nhắn mới cho Linh"
+          ],
+          "readonly": false,
+          "disabled": true
+        },
+        {
+          "id": "booking-customer",
+          "labels": [
+            "Khách hàng"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-type",
+          "labels": [
+            "Loại chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-package",
+          "labels": [
+            "Gói chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-date",
+          "labels": [
+            "Ngày chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-time",
+          "labels": [
+            "Giờ chụp đã thống nhất"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-makeup",
+          "labels": [
+            "Makeup với Mai"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-photographer",
+          "labels": [
+            "Nhiếp ảnh gia"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-room",
+          "labels": [
+            "Phòng chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-code",
+          "labels": [
+            "Mã booking"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-total",
+          "labels": [
+            "Tổng giá"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-deposit",
+          "labels": [
+            "Cọc 30%"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-remainder",
+          "labels": [
+            "Còn lại 70%"
+          ],
+          "readonly": true,
+          "disabled": false
+        }
+      ],
+      "links": [
+        "index.html",
+        "index.html",
+        "index.html"
+      ],
+      "forms": [
+        {
+          "action": "booking.html",
+          "method": "get"
+        }
+      ],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(240, 230, 212)",
+        "rgb(50, 92, 67)|rgb(233, 240, 231)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(119, 82, 31)",
+        "rgb(41, 37, 31)|rgb(238, 232, 221)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)",
+        "rgb(41, 37, 31)|rgb(246, 242, 233)",
+        "rgb(134, 63, 50)|rgb(250, 238, 232)"
+      ],
+      "selectedHour": "14:00 · Đã chọn\n\nMakeup 13:00–14:00 với Mai.\nChụp 14:00–16:00 với Tuấn, Phòng B.\n\nLinh đã đồng ý trong chat.",
+      "bookingDisabled": false,
+      "fullFormVisible": true,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "link",
+          "name": "Grad Studio"
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng studio"
+        },
+        {
+          "role": "heading",
+          "name": "Từ trao đổi đến lịch hẹn."
+        },
+        {
+          "role": "link",
+          "name": "Về trang dịch vụ →"
+        },
+        {
+          "role": "link",
+          "name": "Dịch vụ"
+        },
+        {
+          "role": "heading",
+          "name": "Khách hàng"
+        },
+        {
+          "role": "heading",
+          "name": "Hội thoại với Linh"
+        },
+        {
+          "role": "textbox",
+          "name": "Tin nhắn mới cho Linh"
+        },
+        {
+          "role": "button",
+          "name": "Gửi tin nhắn"
+        },
+        {
+          "role": "heading",
+          "name": "Booking mới"
+        },
+        {
+          "role": "textbox",
+          "name": "Khách hàng"
+        },
+        {
+          "role": "textbox",
+          "name": "Loại chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Gói chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Ngày chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Giờ chụp đã thống nhất"
+        },
+        {
+          "role": "textbox",
+          "name": "Makeup với Mai"
+        },
+        {
+          "role": "textbox",
+          "name": "Nhiếp ảnh gia"
+        },
+        {
+          "role": "textbox",
+          "name": "Phòng chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Mã booking"
+        },
+        {
+          "role": "textbox",
+          "name": "Tổng giá"
+        },
+        {
+          "role": "textbox",
+          "name": "Cọc 30%"
+        },
+        {
+          "role": "textbox",
+          "name": "Còn lại 70%"
+        },
+        {
+          "role": "button",
+          "name": "Tạo booking →"
+        },
+        {
+          "role": "heading",
+          "name": "24/10/2026"
+        },
+        {
+          "role": "heading",
+          "name": "Lịch đã chọn"
+        }
+      ]
+    },
+    {
+      "page": "studio",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Từ trao đổi đến lịch hẹn."
+        },
+        {
+          "level": 2,
+          "text": "Khách hàng"
+        },
+        {
+          "level": 2,
+          "text": "Hội thoại với Linh"
+        },
+        {
+          "level": 2,
+          "text": "Booking mới"
+        },
+        {
+          "level": 2,
+          "text": "24/10/2026"
+        },
+        {
+          "level": 2,
+          "text": "Lịch đã chọn"
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "G\nGrad\nStudio",
+          "height": 44.796875,
+          "disabled": false
+        },
+        {
+          "text": "Dịch vụ",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Gửi tin nhắn",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Tạo booking →",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Về trang dịch vụ →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [
+        {
+          "id": "admin-message",
+          "labels": [
+            "Tin nhắn mới cho Linh"
+          ],
+          "readonly": false,
+          "disabled": true
+        },
+        {
+          "id": "booking-customer",
+          "labels": [
+            "Khách hàng"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-type",
+          "labels": [
+            "Loại chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-package",
+          "labels": [
+            "Gói chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-date",
+          "labels": [
+            "Ngày chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-time",
+          "labels": [
+            "Giờ chụp đã thống nhất"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-makeup",
+          "labels": [
+            "Makeup với Mai"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-photographer",
+          "labels": [
+            "Nhiếp ảnh gia"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-room",
+          "labels": [
+            "Phòng chụp"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-code",
+          "labels": [
+            "Mã booking"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-total",
+          "labels": [
+            "Tổng giá"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-deposit",
+          "labels": [
+            "Cọc 30%"
+          ],
+          "readonly": true,
+          "disabled": false
+        },
+        {
+          "id": "booking-remainder",
+          "labels": [
+            "Còn lại 70%"
+          ],
+          "readonly": true,
+          "disabled": false
+        }
+      ],
+      "links": [
+        "index.html",
+        "index.html",
+        "index.html"
+      ],
+      "forms": [
+        {
+          "action": "booking.html",
+          "method": "get"
+        }
+      ],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(240, 230, 212)",
+        "rgb(50, 92, 67)|rgb(233, 240, 231)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(119, 82, 31)",
+        "rgb(41, 37, 31)|rgb(238, 232, 221)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)",
+        "rgb(41, 37, 31)|rgb(246, 242, 233)",
+        "rgb(134, 63, 50)|rgb(250, 238, 232)"
+      ],
+      "selectedHour": "14:00 · Đã chọn\n\nMakeup 13:00–14:00 với Mai.\nChụp 14:00–16:00 với Tuấn, Phòng B.\n\nLinh đã đồng ý trong chat.",
+      "bookingDisabled": false,
+      "fullFormVisible": true,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "link",
+          "name": "Grad Studio"
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng studio"
+        },
+        {
+          "role": "heading",
+          "name": "Từ trao đổi đến lịch hẹn."
+        },
+        {
+          "role": "link",
+          "name": "Về trang dịch vụ →"
+        },
+        {
+          "role": "link",
+          "name": "Dịch vụ"
+        },
+        {
+          "role": "heading",
+          "name": "Khách hàng"
+        },
+        {
+          "role": "heading",
+          "name": "Hội thoại với Linh"
+        },
+        {
+          "role": "textbox",
+          "name": "Tin nhắn mới cho Linh"
+        },
+        {
+          "role": "button",
+          "name": "Gửi tin nhắn"
+        },
+        {
+          "role": "heading",
+          "name": "Booking mới"
+        },
+        {
+          "role": "textbox",
+          "name": "Khách hàng"
+        },
+        {
+          "role": "textbox",
+          "name": "Loại chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Gói chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Ngày chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Giờ chụp đã thống nhất"
+        },
+        {
+          "role": "textbox",
+          "name": "Makeup với Mai"
+        },
+        {
+          "role": "textbox",
+          "name": "Nhiếp ảnh gia"
+        },
+        {
+          "role": "textbox",
+          "name": "Phòng chụp"
+        },
+        {
+          "role": "textbox",
+          "name": "Mã booking"
+        },
+        {
+          "role": "textbox",
+          "name": "Tổng giá"
+        },
+        {
+          "role": "textbox",
+          "name": "Cọc 30%"
+        },
+        {
+          "role": "textbox",
+          "name": "Còn lại 70%"
+        },
+        {
+          "role": "button",
+          "name": "Tạo booking →"
+        },
+        {
+          "role": "heading",
+          "name": "24/10/2026"
+        },
+        {
+          "role": "heading",
+          "name": "Lịch đã chọn"
+        }
+      ]
+    },
+    {
+      "page": "booking",
+      "width": 360,
+      "scrollWidth": 360,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Tháng 10, 2026"
+        },
+        {
+          "level": 3,
+          "text": "Đã đổi sang buổi chiều"
+        },
+        {
+          "level": 3,
+          "text": "Makeup với Mai"
+        },
+        {
+          "level": 3,
+          "text": "Chụp cùng Tuấn · Phòng B"
+        },
+        {
+          "level": 2,
+          "text": "Buổi chụp của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Bạn đã chốt giờ."
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "G\nGrad\nStudio",
+          "height": 44.796875,
+          "disabled": false
+        },
+        {
+          "text": "Dịch vụ",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Thanh toán cọc 30%",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Về trang dịch vụ →",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Khám phá dịch vụ →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [],
+      "links": [
+        "index.html",
+        "index.html",
+        "index.html",
+        "index.html"
+      ],
+      "forms": [],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(41, 37, 31)",
+        "rgb(93, 66, 28)|rgb(240, 230, 212)",
+        "rgb(41, 37, 31)|rgb(240, 230, 212)",
+        "rgb(99, 91, 80)|rgb(240, 230, 212)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)"
+      ],
+      "fullFormVisible": false,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "link",
+          "name": "Grad Studio"
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng chính"
+        },
+        {
+          "role": "heading",
+          "name": "Lịch chụp của tôi"
+        },
+        {
+          "role": "link",
+          "name": "Khám phá dịch vụ →"
+        },
+        {
+          "role": "link",
+          "name": "Dịch vụ"
+        },
+        {
+          "role": "heading",
+          "name": "Tháng 10, 2026"
+        },
+        {
+          "role": "heading",
+          "name": "Buổi chụp của bạn"
+        },
+        {
+          "role": "button",
+          "name": "Thanh toán cọc 30%"
+        },
+        {
+          "role": "heading",
+          "name": "Bạn đã chốt giờ."
+        },
+        {
+          "role": "link",
+          "name": "Về trang dịch vụ →"
+        },
+        {
+          "role": "heading",
+          "name": "Đã đổi sang buổi chiều"
+        },
+        {
+          "role": "heading",
+          "name": "Makeup với Mai"
+        },
+        {
+          "role": "heading",
+          "name": "Chụp cùng Tuấn · Phòng B"
+        }
+      ]
+    },
+    {
+      "page": "booking",
+      "width": 768,
+      "scrollWidth": 768,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Tháng 10, 2026"
+        },
+        {
+          "level": 3,
+          "text": "Đã đổi sang buổi chiều"
+        },
+        {
+          "level": 3,
+          "text": "Makeup với Mai"
+        },
+        {
+          "level": 3,
+          "text": "Chụp cùng Tuấn · Phòng B"
+        },
+        {
+          "level": 2,
+          "text": "Buổi chụp của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Bạn đã chốt giờ."
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "G\nGrad\nStudio",
+          "height": 44.796875,
+          "disabled": false
+        },
+        {
+          "text": "Dịch vụ",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Thanh toán cọc 30%",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Về trang dịch vụ →",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Khám phá dịch vụ →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [],
+      "links": [
+        "index.html",
+        "index.html",
+        "index.html",
+        "index.html"
+      ],
+      "forms": [],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(41, 37, 31)",
+        "rgb(93, 66, 28)|rgb(240, 230, 212)",
+        "rgb(41, 37, 31)|rgb(240, 230, 212)",
+        "rgb(99, 91, 80)|rgb(240, 230, 212)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)"
+      ],
+      "fullFormVisible": false,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "link",
+          "name": "Grad Studio"
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng chính"
+        },
+        {
+          "role": "heading",
+          "name": "Lịch chụp của tôi"
+        },
+        {
+          "role": "link",
+          "name": "Khám phá dịch vụ →"
+        },
+        {
+          "role": "link",
+          "name": "Dịch vụ"
+        },
+        {
+          "role": "heading",
+          "name": "Tháng 10, 2026"
+        },
+        {
+          "role": "heading",
+          "name": "Buổi chụp của bạn"
+        },
+        {
+          "role": "button",
+          "name": "Thanh toán cọc 30%"
+        },
+        {
+          "role": "heading",
+          "name": "Bạn đã chốt giờ."
+        },
+        {
+          "role": "link",
+          "name": "Về trang dịch vụ →"
+        },
+        {
+          "role": "heading",
+          "name": "Đã đổi sang buổi chiều"
+        },
+        {
+          "role": "heading",
+          "name": "Makeup với Mai"
+        },
+        {
+          "role": "heading",
+          "name": "Chụp cùng Tuấn · Phòng B"
+        }
+      ]
+    },
+    {
+      "page": "booking",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "bodyFont": "16px",
+      "viewport": "width=device-width, initial-scale=1",
+      "overflow": [],
+      "clippedRegions": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Lịch chụp của tôi"
+        },
+        {
+          "level": 2,
+          "text": "Tháng 10, 2026"
+        },
+        {
+          "level": 3,
+          "text": "Đã đổi sang buổi chiều"
+        },
+        {
+          "level": 3,
+          "text": "Makeup với Mai"
+        },
+        {
+          "level": 3,
+          "text": "Chụp cùng Tuấn · Phòng B"
+        },
+        {
+          "level": 2,
+          "text": "Buổi chụp của bạn"
+        },
+        {
+          "level": 2,
+          "text": "Bạn đã chốt giờ."
+        }
+      ],
+      "landmarks": [
+        "HEADER",
+        "NAV",
+        "MAIN",
+        "FOOTER"
+      ],
+      "controls": [
+        {
+          "text": "G\nGrad\nStudio",
+          "height": 44.796875,
+          "disabled": false
+        },
+        {
+          "text": "Dịch vụ",
+          "height": 44,
+          "disabled": false
+        },
+        {
+          "text": "Thanh toán cọc 30%",
+          "height": 48.390625,
+          "disabled": true
+        },
+        {
+          "text": "Về trang dịch vụ →",
+          "height": 48.390625,
+          "disabled": false
+        },
+        {
+          "text": "Khám phá dịch vụ →",
+          "height": 44,
+          "disabled": false
+        }
+      ],
+      "fields": [],
+      "links": [
+        "index.html",
+        "index.html",
+        "index.html",
+        "index.html"
+      ],
+      "forms": [],
+      "missingAlt": 0,
+      "brokenImages": [],
+      "textColors": [
+        "rgb(41, 37, 31)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(255, 253, 249)",
+        "rgb(99, 91, 80)|rgb(255, 253, 249)",
+        "rgb(119, 82, 31)|rgb(240, 230, 212)",
+        "rgb(119, 82, 31)|rgb(250, 247, 241)",
+        "rgb(41, 37, 31)|rgb(250, 247, 241)",
+        "rgb(99, 91, 80)|rgb(250, 247, 241)",
+        "rgb(103, 71, 25)|rgb(240, 230, 212)",
+        "rgb(255, 255, 255)|rgb(41, 37, 31)",
+        "rgb(93, 66, 28)|rgb(240, 230, 212)",
+        "rgb(41, 37, 31)|rgb(240, 230, 212)",
+        "rgb(99, 91, 80)|rgb(240, 230, 212)",
+        "rgb(94, 85, 72)|rgb(231, 224, 212)"
+      ],
+      "fullFormVisible": false,
+      "accessibility": [
+        {
+          "role": "banner",
+          "name": ""
+        },
+        {
+          "role": "main",
+          "name": ""
+        },
+        {
+          "role": "contentinfo",
+          "name": ""
+        },
+        {
+          "role": "link",
+          "name": "Grad Studio"
+        },
+        {
+          "role": "navigation",
+          "name": "Điều hướng chính"
+        },
+        {
+          "role": "heading",
+          "name": "Lịch chụp của tôi"
+        },
+        {
+          "role": "link",
+          "name": "Khám phá dịch vụ →"
+        },
+        {
+          "role": "link",
+          "name": "Dịch vụ"
+        },
+        {
+          "role": "heading",
+          "name": "Tháng 10, 2026"
+        },
+        {
+          "role": "heading",
+          "name": "Buổi chụp của bạn"
+        },
+        {
+          "role": "button",
+          "name": "Thanh toán cọc 30%"
+        },
+        {
+          "role": "heading",
+          "name": "Bạn đã chốt giờ."
+        },
+        {
+          "role": "link",
+          "name": "Về trang dịch vụ →"
+        },
+        {
+          "role": "heading",
+          "name": "Đã đổi sang buổi chiều"
+        },
+        {
+          "role": "heading",
+          "name": "Makeup với Mai"
+        },
+        {
+          "role": "heading",
+          "name": "Chụp cùng Tuấn · Phòng B"
+        }
+      ]
+    }
+  ],
+  "navigation": [
+    "Customer → Admin via real role-labelled link: passed",
+    "Admin → customer via native GET submit with JavaScript disabled: passed"
+  ],
+  "labelFocus": [
+    "booking-customer: label click focuses control",
+    "booking-package: label click focuses control"
+  ],
+  "keyboard": [
+    {
+      "page": "index",
+      "firstTab": {
+        "tag": "A",
+        "text": "Lịch chụp của tôi",
+        "visible": true
+      }
+    },
+    {
+      "page": "studio",
+      "firstTab": {
+        "tag": "A",
+        "text": "G\nGrad\nStudio",
+        "visible": true
+      }
+    },
+    {
+      "page": "booking",
+      "firstTab": {
+        "tag": "A",
+        "text": "G\nGrad\nStudio",
+        "visible": true
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "fg": "rgb(41, 37, 31)",
+      "bg": "rgb(255, 253, 249)",
+      "ratio": 14.99
+    },
+    {
+      "fg": "rgb(119, 82, 31)",
+      "bg": "rgb(255, 253, 249)",
+      "ratio": 6.86
+    },
+    {
+      "fg": "rgb(99, 91, 80)",
+      "bg": "rgb(255, 253, 249)",
+      "ratio": 6.58
+    },
+    {
+      "fg": "rgb(119, 82, 31)",
+      "bg": "rgb(240, 230, 212)",
+      "ratio": 5.64
+    },
+    {
+      "fg": "rgb(119, 82, 31)",
+      "bg": "rgb(250, 247, 241)",
+      "ratio": 6.52
+    },
+    {
+      "fg": "rgb(41, 37, 31)",
+      "bg": "rgb(250, 247, 241)",
+      "ratio": 14.24
+    },
+    {
+      "fg": "rgb(99, 91, 80)",
+      "bg": "rgb(250, 247, 241)",
+      "ratio": 6.25
+    },
+    {
+      "fg": "rgb(103, 71, 25)",
+      "bg": "rgb(240, 230, 212)",
+      "ratio": 6.81
+    },
+    {
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(119, 82, 31)",
+      "ratio": 6.97
+    },
+    {
+      "fg": "rgb(41, 37, 31)",
+      "bg": "rgb(238, 232, 221)",
+      "ratio": 12.49
+    },
+    {
+      "fg": "rgb(94, 85, 72)",
+      "bg": "rgb(231, 224, 212)",
+      "ratio": 5.58
+    },
+    {
+      "fg": "rgb(41, 37, 31)",
+      "bg": "rgb(240, 230, 212)",
+      "ratio": 12.31
+    },
+    {
+      "fg": "rgb(50, 92, 67)",
+      "bg": "rgb(233, 240, 231)",
+      "ratio": 6.58
+    },
+    {
+      "fg": "rgb(41, 37, 31)",
+      "bg": "rgb(246, 242, 233)",
+      "ratio": 13.63
+    },
+    {
+      "fg": "rgb(134, 63, 50)",
+      "bg": "rgb(250, 238, 232)",
+      "ratio": 6.66
+    },
+    {
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(41, 37, 31)",
+      "ratio": 15.23
+    },
+    {
+      "fg": "rgb(93, 66, 28)",
+      "bg": "rgb(240, 230, 212)",
+      "ratio": 7.51
+    },
+    {
+      "fg": "rgb(99, 91, 80)",
+      "bg": "rgb(240, 230, 212)",
+      "ratio": 5.4
+    }
+  ],
+  "passed": true
+}

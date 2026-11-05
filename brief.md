@@ -1,46 +1,109 @@
-# PA2 brief — template
+# PA2 GradStudio — actual assistant request
 
-> Replace the bracketed text and provide the actual PA1 screens before sending this prompt. This file must contain the prompt actually given to the assistant, not a retrospective summary. Delete or revise this note once the brief is finalized. Add later prompts verbatim in chronological order.
+The following user message was supplied before implementation on 2026-11-05 and preserved during this session. It is the actual request, not the unused scaffold prompt. Authorship and executed checks are reported separately in PROTOTYPE.md and checks/README.md.
 
-## Initial prompt
+## Actual user message — 2026-11-05
 
-Build a static, responsive prototype of the three screens in our PA1 main flow. Use the actual PA1 submissions listed below as the visual and functional references; do not replace them with an unrelated template. Read `AGENTS.md` and follow the constraints below.
+PLEASE IMPLEMENT THIS PLAN:
+# Kế hoạch PA2 GradStudio cho nhóm A/B/C
 
-### Project and reference screens
+### 1. Mục tiêu và nguyên tắc
 
-- Project name and purpose: [describe the project].
-- PA1 screen 1: `docs/pa1/[actual file]`.
-- PA1 screen 2: `docs/pa1/[actual file]`.
-- PA1 screen 3: `docs/pa1/[actual file]`.
+- Hoàn thành ba trang `index.html` → `studio.html` → `booking.html`, mở trực tiếp từ thư mục và hoạt động khi tắt JavaScript.
+- Bắt đầu trên nhánh `pa2-rework` hiện tại: repo sạch, có khung tài liệu và ảnh PA1, chưa có HTML/CSS.
+- Lấy **thông báo mới và brief GradStudio** làm căn cứ về nội dung, trạng thái và hạn **11/11/2026, 22:00**. Khi ảnh minh họa khác mô tả, ưu tiên mục **Fix these**.
+- Giữ repo, lịch sử và ảnh PA1 cũ. Không triển khai backend, đăng nhập, chat thật, thanh toán thật hoặc các chức năng PA3–PA6.
+- Dùng HTML/CSS thuần, CSS chung; spacing **4/8/12/16/24/32 px**, breakpoint **768/1024 px**. Giao diện tiếng Việt, tài liệu nhóm tiếng Anh.
+- Theo hướng hình ảnh GradStudio: nền kem, chữ tối, điểm nhấn nâu vàng; font hệ thống, không phụ thuộc mạng. Dùng minh họa SVG cục bộ và avatar chữ viết tắt, tránh vấn đề quyền ảnh người.
 
-### Pages and main flow
+### 2. Chuẩn bị và phân công
 
-1. `index.html`: [describe screen 1, its content, and what the user does]. The [action] goes to `[page-2].html`.
-2. `[page-2].html`: [describe screen 2, its content, and what the user does]. The [action] goes to `[page-3].html`.
-3. `[page-3].html`: [describe screen 3 and its content and actions].
+| Người | Công việc chính | Kiểm tra chéo |
+|---|---|---|
+| **A — bạn** | Chốt rules, brief và nền CSS; làm trang dịch vụ/chat; tổng hợp tài liệu và tích hợp. | Review màn Admin của B. |
+| **B** | Làm màn Admin; chủ trì lượt sửa responsive sau tích hợp. | Review màn lịch chụp của C. |
+| **C** | Làm màn lịch chụp; chủ trì semantic, validator và thu bằng chứng. | Review màn dịch vụ/chat của A. |
 
-Controls outside these three screens to leave for a later milestone: [list them]. Document them as not wired yet. Describe each actual change from PA1 and its reason in `PROTOTYPE.md`.
+**Trước khi dựng trang:**
 
-### Technical and design choices
+- Cập nhật `AGENTS.md`: thay phạm vi PA1 riêng bằng GradStudio, ghi ba tên trang, dữ liệu chung, trạng thái và quy tắc điều khiển.
+- Ghi yêu cầu thực sự giao assistant vào brief theo thứ tự; không trình bày prompt mẫu chưa gửi như prompt đã dùng.
+- Lưu brief và ba màn tham chiếu GradStudio riêng với ảnh PA1; ghi nguồn, trang PDF tương ứng.
+- A quản lý phần CSS nền và component chung. B/C dùng tiền tố lớp riêng cho màn của mình; thay đổi component chung được A tích hợp để tránh ghi đè.
+- Giữ đầy đủ các mục tài liệu hiện có; chỉ điền thông tin thành viên khi nhóm cung cấp đúng họ tên/MSSV.
 
-- Stack: static HTML and [plain CSS / the one chosen CSS framework].
-- If a framework is used: [name it, specify its CSS file and whether a network connection is needed]. The pages must open directly without a build step.
-- Spacing scale: [list the values the team has chosen].
-- Mobile-first breakpoints: [list the values the team has chosen].
-- Project-specific content: [supply realistic placeholder content and at least one long Vietnamese item].
-- Do not add dependencies or a JavaScript framework. All page content and the main flow must work with JavaScript disabled.
-- Use relative links to actual HTML files or form actions for navigation, not `onclick`, `#`, root-relative paths, or folder paths.
-- Use semantic landmarks, exactly one `h1` per page, a logical heading hierarchy, visible associated input labels, appropriate image alt text, and real buttons for actions.
-- Avoid fixed widths that cause overflow, hidden overflow, and `!important` in our CSS. Use a consistent spacing scale and no more than one CSS framework.
+### 3. Triển khai ba màn
 
-### Definition of done
+**Dữ liệu thống nhất**
 
-- Check each page directly from the folder, with JavaScript disabled, at 360, 768, and 1280 px. Check viewport size, horizontal overflow, cut-off content, overlap, and the long item.
-- At 360 px, buttons and stand-alone links are at least 44 px tall. Body text is at least 16 px; body text and buttons meet 4.5:1 contrast.
-- Check semantic structure in the browser Accessibility pane and validate each page via W3C Nu File upload with zero errors.
-- Save one full-page screenshot per page and width with JavaScript disabled, plus one validator result per page. Name them as specified in `README.md`.
-- List the files changed, any departures from PA1, what you actually verified, and anything that remains incomplete. Do not claim checks that were not run.
+Khách Linh, Admin Thảo, makeup Mai, nhiếp ảnh gia Tuấn; ngày **24/10/2026**. Mai bận **08:00–12:00**, nên chuyển sang makeup **13:00–14:00**, chụp **14:00–16:00 tại Phòng B**. Booking **GS-1024**, **Gói Tốt nghiệp Premium**, loại **Tốt nghiệp cá nhân**, 2 giờ, 30 ảnh chỉnh sửa; giá **1.800.000đ**, cọc **540.000đ**, còn lại **1.260.000đ**.
 
-## Later prompts
+**A — dịch vụ và chat khách hàng**
 
-Add each actual follow-up prompt here in order, including its date. Do not invent prompts or outcomes.
+- Có header, giới thiệu studio, ảnh mẫu minh họa, đánh giá mẫu và quy trình đặt lịch.
+- Hiển thị ba dịch vụ: Kỷ yếu lớp **từ 350.000đ/người**, Tốt nghiệp **từ 1.800.000đ**, Chân dung/CV **từ 690.000đ**.
+- Chat hiển thị câu hỏi: “Gói tốt nghiệp có makeup còn lịch 24/10 lúc 09:00 không?” và phản hồi studio sẽ kiểm tra.
+- Chat nằm trong luồng bố cục, không nổi che nội dung.
+- Link **“Dành cho Admin: mở hội thoại của Linh”** dẫn đến màn B. Nút gửi tin nhắn bị vô hiệu hóa, có ghi chú.
+- Quy trình ghi rõ chỉ giữ chỗ sau khi cọc thành công và kiểm tra lại tài nguyên.
+
+**B — tư vấn và xử lý trùng lịch**
+
+- Có đủ danh sách hội thoại, chat với form **Booking mới** phía dưới, lịch tài nguyên và giờ gợi ý.
+- Chat thể hiện đề xuất lịch mới và Linh đã đồng ý; trạng thái **Đã chốt lịch**, giờ **14:00 đã chọn**.
+- Nêu bằng chữ nguyên nhân không chọn 09:00: **Mai bận 08:00–12:00**.
+- Form hiển thị đủ dữ liệu chung; **Tạo booking** được bật và chuyển đến màn C bằng form GET với action tương đối.
+- Các giá trị form phản ánh trạng thái đã chốt; không cho thay đổi tùy ý rồi chuyển sang một booking khác dữ liệu.
+- Chat và toàn bộ form đọc được bằng cuộn trang. Lịch dùng nhãn đầy đủ; ở màn nhỏ chuyển thành danh sách tài nguyên/khung giờ, không cắt chữ hoặc chỉ dùng màu báo trùng.
+
+**C — xem lịch và chờ cọc**
+
+- Có tiêu đề **Lịch chụp của tôi**, tuần **19–25/10/2026**, đánh dấu ngày 24/10.
+- Timeline gạch giờ yêu cầu **09:00**, giải thích xung đột; hiển thị makeup và lịch chụp mới.
+- Thẻ GS-1024 có trạng thái **Đã thống nhất lịch · Chờ cọc 30%**, đầy đủ gói, nhân sự, phòng và ba khoản tiền.
+- Nút **Thanh toán cọc 30%** bị vô hiệu hóa, kèm ghi chú chức năng thanh toán dành cho mốc sau. Không yêu cầu khách xác nhận giờ lần nữa.
+- Có link về trang dịch vụ.
+
+**Áp dụng cho cả ba màn**
+
+- Bỏ toàn bộ điều khiển demo. Các mục ngoài phạm vi được bỏ; chỉ giữ hành động cần thiết dưới dạng vô hiệu hóa có giải thích.
+- Không dùng link `#`, link tới file thiếu hoặc sự kiện JavaScript để chuyển trang.
+- Dùng đúng bộ trạng thái hội thoại và booking trong brief.
+- Layout: một cột trên điện thoại; từ 768 px chia cột khi đủ chỗ; từ 1024 px màn Admin có ba vùng. Không giới hạn chiều cao khiến nội dung bị khuất.
+
+### 4. Kiểm tra và hoàn thiện hồ sơ
+
+**Điều kiện nghiệm thu**
+
+- Chạy đủ **3 trang × 360/768/1280 px**, mở bằng `file://`, JavaScript tắt.
+- Kiểm tra luồng hai lần đổi vai, form Tạo booking, mọi link và tài nguyên cục bộ.
+- Không tràn ngang, cắt chữ, chồng lấn; không dùng `overflow-x: hidden` để che lỗi. Có nội dung tiếng Việt dài để kiểm tra xuống dòng.
+- Nút/link độc lập cao ít nhất **44 px** tại 360 px; chữ body ≥16 px; tương phản chữ và nút ≥4.5:1.
+- Mỗi trang có đúng một `h1`, heading hợp lý, landmarks, label nhìn thấy được, alt phù hợp; kiểm tra bàn phím và Accessibility pane.
+- W3C Nu **File upload: 0 errors** cho từng trang.
+
+**Bằng chứng và tài liệu**
+
+- Lưu **9 ảnh toàn trang**, JS tắt, theo mẫu `<page>-360/768/1280.png`; lưu **3 kết quả validator** tương ứng.
+- Hoàn thiện `PROTOTYPE.md`: thành viên, cách mở, bảng ba màn và link, cải tiến so với GradStudio gốc, phần chưa hoạt động, CSS và nguồn hình.
+- Giữ mục thay đổi từ PA1, giải thích chuyển đề theo thông báo; bổ sung bảng đối chiếu từng lỗi **Fix these** với cách xử lý.
+- Assistant đề xuất nội dung AI log để bạn review và cập nhật, ghi đúng công cụ, yêu cầu, phần giữ/sửa/bỏ và kiểm tra đã chạy. Phân biệt kiểm tra của assistant với kiểm tra của thành viên.
+- Lấy rubric PA2 cập nhật trước khi chốt bảng tự chấm; không coi tên tiêu chí và phân bổ điểm của PDF cũ là đã được xác nhận.
+- Sau mọi sửa đổi ảnh hưởng giao diện, chạy lại kiểm tra và thay bằng chứng liên quan.
+
+### 5. Tiến độ, Git và nộp bài
+
+| Thời gian | Kết quả cần đạt |
+|---|---|
+| **05–06/11** | Chốt nguồn yêu cầu, dữ liệu, rules, brief và CSS nền; A hoàn thiện màn 1. |
+| **07–08/11** | B/C hoàn thiện hai màn còn lại; A tích hợp và nối luồng. |
+| **09/11** | Kiểm tra chéo, sửa responsive, semantic và luồng không JS. |
+| **10/11** | Chốt giao diện, validator, 9 ảnh và tài liệu. |
+| **11/11** | Chốt tự chấm theo rubric mới, kiểm tra ZIP và nộp trước 22:00. |
+
+- Giữ lịch sử hiện có; dự kiến commit riêng cho cập nhật yêu cầu, từng màn, lượt responsive và bằng chứng cuối. Tác giả phản ánh người thực hiện.
+- Bạn/nhóm chủ động commit; assistant không tự commit, push hoặc đổi cấu hình Git khi chưa được yêu cầu.
+- Chỉ đóng gói khi đủ trang, thông tin thành viên, bằng chứng và điểm tự chấm. ZIP chứa `.git`, không chứa `node_modules`; tên dùng MSSV tăng dần và tổng điểm đúng báo cáo.
+- Mở thử bản giải nén, kiểm tra đủ file và luồng trước khi nộp; xác nhận **Turn in** bằng tài khoản sinh viên.
+
+**Giả định:** giữ phân công A/B/C như trên. Câu hỏi hành vi ngoài brief gửi dưới bài chung của product owners và dẫn nguồn quyết định nếu sử dụng; câu hỏi rubric, thư mục hồ sơ và hạn nộp gửi giảng viên.
