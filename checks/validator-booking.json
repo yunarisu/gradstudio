@@ -1,0 +1,13 @@
+{
+  "producer": "Assistant-run Nu Html Checker (validator.nu fallback) multipart File upload",
+  "checked_at_utc": "2026-11-05T02:16:50.204009+00:00",
+  "endpoint": "https://validator.nu/?out=json",
+  "filename": "booking.html",
+  "sha256": "58b8fdb17108ba624dbde32d6e455c86e1cc19bb023b12f01062a5decf53bb02",
+  "errors": 0,
+  "warnings": 0,
+  "response": {
+    "url": "booking.html",
+    "messages": []
+  }
+}

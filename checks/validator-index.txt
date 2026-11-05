@@ -1,8 +1,8 @@
-W3C Nu HTML Checker, vnu 26.11.1
-File upload: index.html
-Assistant-run check: 2026-11-02
-
-The document validates according to the specified schema(s).
-Used the schema for HTML + SVG + MathML + RDFa.
-Used the HTML parser.
-Total execution time 6 milliseconds.
+W3C Nu — multipart File upload
+Endpoint: https://validator.w3.org/nu/?out=json
+File: index.html
+Producer: assistant, not student
+Checked UTC: 2026-11-05T02:15:49.590139+00:00
+SHA256: aa5cd9b94ff6c4e32d726e51dd6f1e6dd52d8d03be57843df695eae73fec954d
+Errors: 0
+Warnings: 0

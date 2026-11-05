@@ -27,3 +27,30 @@ overflow and control heights at the three widths, inspected the accessibility
 tree and calculated text/button contrast. W3C Nu File upload reported valid HTML.
 The assistant saved three screenshots and the validator result. Links to
 job.html and activity.html remain unverified because those pages are pending.
+
+## 2026-11-05 — GradStudio PA2 implementation
+
+Tool: Codex, GPT-6.1 Sol
+
+Asked for: Implement index.html, studio.html and booking.html
+according to the approved GradStudio plan and project brief.
+
+Kept: The three static pages, shared plain CSS, local SVG
+illustrations and relative navigation that works without JavaScript.
+
+Changed: Removed an inappropriate aria-label from the calendar
+after Nu reported a warning and used a semantic time element.
+Revalidation returned zero errors and warnings.
+
+Rejected: None.
+
+By hand: Confirmed the scope, CSS choices and A/B/C responsibilities.
+The assistant generated the implementation and ran the automated checks.
+
+Checks: The assistant tested all three pages at 360/768/1280 px
+with JavaScript disabled, checked navigation and the GET form,
+and captured nine full-page screenshots. All three HTML files
+returned zero errors and warnings: index.html at validator.w3.org,
+studio.html and booking.html at validator.nu. W3C validation for
+the latter two remains pending because the service returned HTTP 403.
+
