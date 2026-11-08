@@ -1,8 +1,10 @@
-W3C Nu — multipart File upload
-Endpoint: https://validator.w3.org/nu/?out=json
+﻿Tool: W3C Nu HTML Checker
+URL: https://validator.w3.org/nu/
+Method: File upload
 File: index.html
-Producer: assistant, not student
-Checked UTC: 2026-11-05T02:15:49.590139+00:00
-SHA256: aa5cd9b94ff6c4e32d726e51dd6f1e6dd52d8d03be57843df695eae73fec954d
+Checked local time: 2026-11-08 15:15:32 +07:00
+SHA256: 0387A87C61F5DAE30493499F66621CA761C59E0D1572CAB55A683CA0329728B3
 Errors: 0
 Warnings: 0
+Result: Document checking completed. No errors or warnings to show.
+Validation performed manually by student.

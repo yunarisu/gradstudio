@@ -54,3 +54,18 @@ returned zero errors and warnings: index.html at validator.w3.org,
 studio.html and booking.html at validator.nu. W3C validation for
 the latter two remains pending because the service returned HTTP 403.
 
+## 2026-11-08 — GradStudio PA2 manual QA and evidence verification
+
+Tool: ChatGPT (GPT-6).
+
+Asked for: Guide member C through manual verification of the three GradStudio pages, including responsive behavior, accessibility, HTML validation, CSS design checks, and evidence consistency.
+
+Kept: The DevTools inspection procedures, PowerShell verification commands, and QA checklist used to review index.html, studio.html, and booking.html.
+
+Changed: The existing index.html validator evidence referenced a SHA256 hash that did not match the current file. I uploaded the current index.html to the W3C Nu HTML Checker, confirmed zero errors and warnings, and updated checks/validator-index.txt with the current file hash and validation result.
+
+Rejected: Treating the older index.html validation record as proof for the current version. Also avoided copying different-hash HTML/CSS files into the team repository before checking their contents.
+
+By hand: Used Microsoft Edge DevTools to inspect responsive layouts at 360, 768, and 1280 px; checked selected semantic elements, accessible names, keyboard interactions, touch-target heights, typography, and text contrast. Ran PowerShell commands to inspect CSS, confirm evidence files, and compare SHA256 hashes. Performed the updated W3C validation for index.html.
+
+Checks: Nine responsive screenshots were present in screenshots/. Console checks reported no horizontal overflow at the tested viewport widths. The inspected text contrast ratios exceeded 4.5:1. CSS inspection found the agreed spacing variables, 768/1024 px breakpoints, and no !important declarations. The current index.html passed W3C validation with zero errors and warnings; studio.html and booking.html matched the previously validated hashes. These are targeted checks, not a complete accessibility audit.
