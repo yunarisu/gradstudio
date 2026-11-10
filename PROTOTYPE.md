@@ -122,7 +122,7 @@ The GET form in `studio.html` only demonstrates navigation to Linh's static book
 - Responsive breakpoints: 768 px and 1024 px.
 - Base body font size: 16 px.
 - Auxiliary `.eyebrow` labels: 12 px.
-- Font families: Arial/Helvetica for body text and Georgia for selected headings.
+- Font families: Arial/Helvetica for body text and Cambria with Georgia and Times New Roman fallbacks for headings, the GradStudio wordmark, and selected customer-facing emphasis. Heading letter spacing remains normal for Vietnamese readability.
 - No `!important` declarations detected.
 - No external CSS framework or script tags detected in the three HTML files.
 

@@ -15,9 +15,9 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { line-height: 1.15; overflow-wrap: anywhere; }
-h1, h2, .brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
-h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); letter-spacing: -.045em; }
-h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); letter-spacing: -.025em; }
+h1, h2, .brand { font-family: Cambria, Georgia, 'Times New Roman', serif; font-weight: 400; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 h3 { font-size: 1.125rem; }
 img { display: block; width: 100%; max-width: 100%; height: auto; }
 hr { width: 100%; margin: 0; border: 0; border-top: 1px solid var(--line); }
@@ -83,7 +83,7 @@ button:disabled { opacity: 1; cursor: not-allowed; }
 .home-services { display: grid; gap: var(--space-6); }
 .home-service { display: grid; align-content: start; gap: var(--space-4); }
 .home-service img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
-.home-service h3 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 400; }
+.home-service h3 { font-family: Cambria, Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 400; }
 .home-price { color: var(--accent); font-weight: 700; }
 .home-chat-layout { display: grid; align-items: start; gap: var(--space-8); }
 .home-chat-context { display: grid; gap: var(--space-6); }
@@ -92,7 +92,7 @@ button:disabled { opacity: 1; cursor: not-allowed; }
 .home-steps li::before { content: '0' counter(steps); font-family: Georgia,serif; font-size: 1.75rem; color: var(--accent); line-height: 1.2; }
 .home-steps h3 { margin-bottom: var(--space-2); }
 .home-review { margin: 0; padding: var(--space-6); border-block: 1px solid var(--line); }
-.home-review blockquote { margin: 0 0 var(--space-4); font-family: Georgia,serif; font-size: 1.5rem; }
+.home-review blockquote { margin: 0 0 var(--space-4); font-family: Cambria, Georgia, 'Times New Roman', serif; font-size: 1.5rem; }
 .home-review figcaption { color: var(--muted); }
 /* B: the admin workspace. No fixed-height chat or form scroll regions. */
 .studio-shell { max-width: 1440px; }
