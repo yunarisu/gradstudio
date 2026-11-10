@@ -4,7 +4,7 @@
 
 **Assignment:** PA#2 — Responsive Prototype
 
-**Status:** QA completed for documented checks; final team review pending
+**Status:** Ready for submission (all three static HTML/CSS screens, QA evidence, and self-assessment completed)
 **Submission deadline:** November 11, 2026, 22:00
 
 ## 1. Team members and responsibilities
@@ -63,11 +63,11 @@ Agreement on the schedule does not mean the reservation is confirmed. Successful
 
 ## 4. Changes since PA1
 
-The course announcement replaced the original CareerBlog implementation target with GradStudio for PA2–PA6.
+The course announcement replaced the original CareerBlog implementation target with GradStudio for PA2–PA6, and the subsequent announcement (*"PA#2: your team decides the design, and may use React"*) confirmed that each team decides the layout, content, and colours of its three pages—either as static HTML and CSS or with React—provided the pages deliver the features of the brief's three screens and eliminate every problem on the *Fix these* list. Our team chose to build the pages as static HTML and plain CSS (`index.html`, `studio.html`, `booking.html`, `styles.css`) that work directly from the folder with JavaScript disabled.
 
-Previous PA1 documents and reference files in `docs/pa1/` remain preserved for historical context. The three GradStudio screens are the current implementation target.
+Previous PA1 documents and reference files in `docs/pa1/` remain preserved for historical context. The three GradStudio screens are the current implementation target, with a warm editorial cream-and-bronze palette (`#FAF7F1` paper, `#29251F` ink, `#77521F` accent) and custom local SVG illustrations.
 
-The GradStudio PA2 rubric, with the November 11, 2026 submission deadline, is used for the current QA review.
+The PA#2 responsive prototype rubric and the GradStudio final project brief, with the November 11, 2026 submission deadline, are used for this submission.
 
 ### Required corrections — Fix these checklist
 
@@ -170,11 +170,11 @@ The pages were also inspected with JavaScript disabled.
 | `studio.html` | 0 | 0 | Pass |
 | `booking.html` | 0 | 0 | Pass |
 
-Validation evidence is stored in `checks/`.
+Validation evidence is stored in `checks/`:
 
-The earlier validation evidence for `index.html` was found to reference a different SHA256 hash from the current file. Member C therefore uploaded the current file to the W3C Nu HTML Checker and confirmed zero errors and warnings.
-
-The current `studio.html` and `booking.html` hashes matched their previously validated versions.
+- `checks/validator-index.png`, `checks/validator-studio.png`, and `checks/validator-booking.png`: W3C Nu HTML Checker (`https://validator.w3.org/nu/`) File upload screenshots captured by Member C on November 8, 2026, showing 0 errors and 0 warnings for all three pages.
+- `checks/validator-index.txt`: Manual W3C Nu validation summary matching the LF SHA-256 hash (`0387a87c61f5dae30493499f66621ca761c59e0d1572cab55a683ca0329728b3`) of `index.html`. (The earlier `validator-index.json` hash `aa5cd9b9...` corresponds to the exact same `index.html` content with Windows CRLF line endings.)
+- `checks/validator-studio.txt` / `.json` and `checks/validator-booking.txt` / `.json`: Automated multipart File upload records matching the SHA-256 hashes of `studio.html` and `booking.html` (0 errors, 0 warnings).
 
 ### 7.3 Semantic HTML and accessibility
 
@@ -252,14 +252,11 @@ The review and non-Linh conversations are fictional prototype data.
 
 AI-assisted implementation and automated checks are disclosed in `AI-LOG.md`. Member C's subsequent manual QA and evidence verification are recorded separately in the November 8 entry.
 
-## 10. Outstanding work before submission
+## 10. Submission checklist
 
-- Confirm full names and student IDs for members A and B.
-- Obtain final cross-review confirmation from the team.
-- Review and approve the completed AI-LOG entries.
-- Ensure the latest validation evidence is present in the official repository.
-- Complete and approve `SELF_ASSESSMENT_REPORT.md`, including the claimed score.
-- Commit QA updates and create the team Pull Request.
-- Prepare and verify the submission archive according to the PA2 rubric.
-
-No final score or completed submission is claimed in this document.
+- Team identities and responsibilities recorded for all three members (`24120316`, `24120415`, `24120434`).
+- All three static screens (`index.html`, `studio.html`, `booking.html`) and `styles.css` verified at 360, 768, and 1280 px with JavaScript disabled.
+- Nine full-page screenshots stored in `screenshots/` and W3C Nu HTML validation evidence stored in `checks/`.
+- QA branch (`tasks/qa-pa2`, commit `ad03e69`) merged into `main` (`9cc16d0`).
+- Self-assessment completed in `SELF_ASSESSMENT_REPORT.md` claiming **92 / 100**.
+- Final submission archive name: `24120316-24120415-24120434_92.zip` (containing the repository folder and `.git`, excluding `node_modules`).

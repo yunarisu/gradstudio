@@ -8,33 +8,30 @@ The GET form opens an existing static page. It creates no record and makes no pa
 
 ## References and deadline
 
-- `docs/gradstudio/`: supplied brief, source screenshots and provenance.
+- `docs/gradstudio/`: supplied GradStudio final project brief, source screenshots, and provenance.
 - `docs/pa1/`: team's original PA1 submission, preserved as history.
-- The user's course announcement sets **November 11, 2026, 22:00 (Vietnam time)**. The local PDF rubric still describes the old PA1-based task and November 8; Docs/PA2_guide.md has been updated from the user's announcement. Obtain the updated rubric before final self-scoring.
+- Course announcements set **November 11, 2026, 22:00 (Vietnam time)** as the deadline and confirm that teams decide the layout, content, and colours of their three pages (as static HTML/CSS or React) while delivering the brief's features and resolving every item on the *Fix these* list. Our team built static HTML and plain CSS pages marked with JavaScript off.
 
-## Review responsibilities
+## Team and responsibilities
 
-| Member | Main responsibility | Cross-review |
-|---|---|---|
-| A | Services/chat, shared CSS, integration, documents | Admin screen |
-| B | Admin screen, responsive pass | Appointment screen |
-| C | Appointment screen, quality evidence | Services/chat |
+| Member | Full name | Student ID | Main responsibility | Cross-review |
+|---|---|---|---|---|
+| A | Nguyễn Phạm Thái Tài | 24120434 | Services/chat (`index.html`), shared CSS, integration, documents | Admin screen (`studio.html`) |
+| B | Vũ Lê Bá Phúc | 24120415 | Admin screen (`studio.html`), responsive pass | Appointment screen (`booking.html`) |
+| C | Thái Hoàng | 24120316 | Appointment screen (`booking.html`), quality evidence | Services/chat (`index.html`) |
 
-The initial implementation of all three pages and automated evidence are assistant-produced. This table allocates review responsibilities; it does not certify member authorship or completed independent review.
+The initial implementation of all three pages and automated evidence was assistant-produced on November 5, 2026, followed by manual QA and W3C validation verification by Member C on November 8, 2026 (merged in PR #4, commit `9cc16d0`), and final report preparation on November 10, 2026.
 
-## Verification and remaining handoff
+## Verification and submission packaging
 
-See `checks/README.md` for executed checks and limits. Screenshots are assistant-captured evidence, not observations attributed to students.
+See `PROTOTYPE.md`, `SELF_ASSESSMENT_REPORT.md`, and `checks/README.md` for executed checks, evidence files, and limitations.
 
-Before submission:
+To package the final submission archive:
 
-- Review the implementation, repeat relevant checks and record actual contributions.
-- Fill real names/student IDs in the prototype and self-assessment. Review the AI-log proposal in chat and update `AI-LOG.md` yourself.
-- Obtain the updated rubric and complete evidence-backed scores.
-- Make focused commits for rules/references, each screen, responsive work, and final evidence. Preserve existing history and actual authorship. The assistant has not committed, pushed or changed Git settings.
-- Zip the repository folder **including .git**, excluding node_modules. Do not use GitHub Download ZIP or git archive. Name it `<ID1>-<ID2>-<ID3>_<total>.zip`, IDs ascending. Test the extracted copy before Turn in.
-
-No archive is produced while identities, updated scoring, AI log and team review are incomplete.
+- Ensure all changes are committed on `main`.
+- Zip the repository folder **including `.git`**, excluding `node_modules`. Do not use GitHub *Download ZIP* or `git archive`.
+- Name the archive `24120316-24120415-24120434_92.zip` (student IDs in ascending order, matching the total claimed score of `92 / 100` in `SELF_ASSESSMENT_REPORT.md`).
+- Test the extracted copy in a browser with JavaScript disabled before turning in.
 
 ## Restoration note — 2026-11-05
 

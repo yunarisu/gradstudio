@@ -2,7 +2,7 @@
 
 ## Project and scope
 
-- Build GradStudio from `docs/gradstudio/GradStudio-final-project-brief.pdf`, especially sections 3 and 5. The user's announcement replaces the old PA1-based assignment and sets November 11, 2026, 22:00 Vietnam time as the deadline. Preserve original PA1 files and Git history.
+- Build GradStudio from `docs/gradstudio/GradStudio-final-project-brief.pdf`, especially sections 3 and 5. Course announcements replace the old PA1-based assignment, allow teams to decide the layout, content, and colours of the three pages (as static HTML/CSS or React) provided all brief features and *Fix these* items are addressed, and set November 11, 2026, 22:00 Vietnam time as the deadline. Preserve original PA1 files and Git history.
 - Use exactly `index.html` (customer services/chat), `studio.html` (Admin advice/booking), and `booking.html` (customer appointment/deposit). The brief's text and Fix these list override screenshot details.
 - Use plain HTML and local `styles.css`, spacing 4/8/12/16/24/32 px, mobile-first breakpoints at 768/1024 px, system fonts and original local SVG illustrations or initials. No remote dependencies.
 - Shared story: Linh, Admin Thảo, Mai (makeup), Tuấn (photographer), October 24, 2026. Mai is busy 08:00–12:00. Agreed makeup 13:00–14:00, shoot 14:00–16:00 in Phòng B. GS-1024, Gói Tốt nghiệp Premium, Tốt nghiệp cá nhân, 2 hours, 30 edited photos, total 1.800.000đ, deposit 540.000đ, remainder 1.260.000đ.

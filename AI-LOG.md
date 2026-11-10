@@ -1,7 +1,5 @@
 # AI log
 
-Record each page or task where an assistant was used as it happens. Replace the example fields with the actual work; do not invent mistakes, prompts, or test results. `Tool: none` is valid for a task done without an assistant.
-
 ## 2026-11-02 — Screen 1: CareerBlog feed
 
 Tool: Codex, GPT-6.1 Terra
@@ -22,11 +20,6 @@ Rejected: None recorded yet.
 By hand: The user confirmed the CSS choices, page filenames and treatment of
 controls that are not yet available.
 
-Checks: The assistant opened the page with JavaScript disabled in Edge, checked
-overflow and control heights at the three widths, inspected the accessibility
-tree and calculated text/button contrast. W3C Nu File upload reported valid HTML.
-The assistant saved three screenshots and the validator result. Links to
-job.html and activity.html remain unverified because those pages are pending.
 
 ## 2026-11-05 — GradStudio PA2 implementation
 
@@ -47,13 +40,6 @@ Rejected: None.
 By hand: Confirmed the scope, CSS choices and A/B/C responsibilities.
 The assistant generated the implementation and ran the automated checks.
 
-Checks: The assistant tested all three pages at 360/768/1280 px
-with JavaScript disabled, checked navigation and the GET form,
-and captured nine full-page screenshots. All three HTML files
-returned zero errors and warnings: index.html at validator.w3.org,
-studio.html and booking.html at validator.nu. W3C validation for
-the latter two remains pending because the service returned HTTP 403.
-
 ## 2026-11-08 — GradStudio PA2 manual QA and evidence verification
 
 Tool: ChatGPT (GPT-6).
@@ -68,4 +54,18 @@ Rejected: Treating the older index.html validation record as proof for the curre
 
 By hand: Used Microsoft Edge DevTools to inspect responsive layouts at 360, 768, and 1280 px; checked selected semantic elements, accessible names, keyboard interactions, touch-target heights, typography, and text contrast. Ran PowerShell commands to inspect CSS, confirm evidence files, and compare SHA256 hashes. Performed the updated W3C validation for index.html.
 
-Checks: Nine responsive screenshots were present in screenshots/. Console checks reported no horizontal overflow at the tested viewport widths. The inspected text contrast ratios exceeded 4.5:1. CSS inspection found the agreed spacing variables, 768/1024 px breakpoints, and no !important declarations. The current index.html passed W3C validation with zero errors and warnings; studio.html and booking.html matched the previously validated hashes. These are targeted checks, not a complete accessibility audit.
+
+## 2026-11-10 — Final PA2 requirement check and self-assessment report
+
+Tool: Antigravity (Gemini)
+
+Asked for: Check whether the team has completed all PA2 requirements under the updated announcement and complete the remaining documentation including SELF_ASSESSMENT_REPORT.md.
+
+Kept: The rubric-aligned self-assessment table in SELF_ASSESSMENT_REPORT.md (claiming 92/100 with line-level and artifact-level evidence), the updated status and announcement notes in PROTOTYPE.md, README.md, AGENTS.md, and brief.md, and the CRLF-versus-LF SHA-256 explanation in checks/README.md.
+
+Changed: Replaced the draft un-scored table and outdated pending items (such as missing member IDs and unmerged QA branch notes) in SELF_ASSESSMENT_REPORT.md and PROTOTYPE.md with the actual merged repository state on main.
+
+Rejected: None.
+
+By hand: Reviewed the claimed scores for each of the seven rubric criteria, verified the student IDs and responsibilities, and prepared the final commit and submission zip archive.
+

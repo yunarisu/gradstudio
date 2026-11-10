@@ -162,3 +162,12 @@ The following actual user request was provided before the initial GradStudio imp
 > hãy cài đặt lại những gì đã làm trong plan mới nãy lại vào nhánh hiện tại
 
 Restore the previously generated three-screen GradStudio implementation on the current branch. The restored pages remain assistant-generated work, with A/B/C review responsibilities pending. Preserve the existing AI log and Git history. Browser/validator evidence must be regenerated for the restored source.
+
+## Actual final review and report completion request — 2026-11-10
+
+> PA#2: your team decides the design, and may use React
+>
+> In PA#2 your team decides the layout, the content and the colours of your three pages. The screens in the brief are a starting point, not a picture to copy. Together your pages must deliver the features the brief gives its three screens, and none of the problems on the Fix these list may appear in them. A difference from the brief's screens does not cost marks.
+>
+> You may build the pages as static HTML and CSS, or with React. If you use React, also hand in the built dist/ folder and list the path of each screen in PROTOTYPE.md; we open it through a local server with JavaScript on. Static pages are marked as before. The brief and the rubric attached to the PA#2 assignment are updated. The deadline does not change. This replaces the line "You do not design your own three screens" in the earlier announcement.
+> Kiểm tra xem nhóm tôi đã hoàn thành các yêu cầu của PA2 chưa và hoàn thành nó giúp tôi bào gồm cả report

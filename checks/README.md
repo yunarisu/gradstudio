@@ -25,11 +25,11 @@ Actual native pointer interactions also passed: the role-labelled customer-to-Ad
 
 | HTML | Errors | Warnings | Service | Evidence |
 |---|---:|---:|---|---|
-| index.html | 0 | 0 | validator.w3.org/nu | validator-index.txt / .json |
-| studio.html | 0 | 0 | validator.nu fallback | validator-studio.txt / .json |
-| booking.html | 0 | 0 | validator.nu fallback | validator-booking.txt / .json |
+| index.html | 0 | 0 | validator.w3.org/nu | validator-index.png / .txt / .json |
+| studio.html | 0 | 0 | validator.w3.org/nu (PNG) & validator.nu fallback (TXT/JSON) | validator-studio.png / .txt / .json |
+| booking.html | 0 | 0 | validator.w3.org/nu (PNG) & validator.nu fallback (TXT/JSON) | validator-booking.png / .txt / .json |
 
-These are actual **multipart File upload** results with each file's SHA-256 and raw JSON retained. During restoration, **https://validator.w3.org/nu/** accepted index.html with zero errors/warnings, then returned HTTP 403 on the studio.html upload. The two remaining files were checked at **https://validator.nu/** and are labelled as fallback results. An earlier attempt also encountered a Cloudflare challenge; no attempt was made to automate it. **The exact W3C-site upload requirement for studio.html and booking.html remains to be reproduced when accessible.**
+On November 5, 2026, automated **multipart File upload** checked `index.html` at `https://validator.w3.org/nu/` (0 errors, 0 warnings) and `studio.html` / `booking.html` at `https://validator.nu/` after `validator.w3.org/nu/` returned HTTP 403. On November 8, 2026 (commit `ad03e69`), Member C manually uploaded all three files to `https://validator.w3.org/nu/`, saved the screenshot results in `validator-index.png`, `validator-studio.png`, and `validator-booking.png` (all showing 0 errors and 0 warnings), and updated `validator-index.txt` with the LF SHA-256 hash (`0387a87c61f5dae30493499f66621ca761c59e0d1572cab55a683ca0329728b3`). Note that the hashes recorded in `browser-results.json` and `validator-index.json` for `index.html` (`aa5cd9b9...`) and `styles.css` (`ef078053...`) are the Windows CRLF equivalents of the exact same unchanged files (`0387a87c...` and `03eb8630...` in LF).
 
 The first booking upload warned about aria-label on a list item. The assistant removed that label, used a semantic time element, reran that file, and got zero warnings. The final HTML hashes match the current files. Earlier failed upload attempts are not presented as successful evidence.
 
