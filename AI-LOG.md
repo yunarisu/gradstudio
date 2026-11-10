@@ -55,17 +55,17 @@ Rejected: Treating the older index.html validation record as proof for the curre
 By hand: Used Microsoft Edge DevTools to inspect responsive layouts at 360, 768, and 1280 px; checked selected semantic elements, accessible names, keyboard interactions, touch-target heights, typography, and text contrast. Ran PowerShell commands to inspect CSS, confirm evidence files, and compare SHA256 hashes. Performed the updated W3C validation for index.html.
 
 
-## 2026-11-10 — Final PA2 requirement check and self-assessment report
+## 2026-11-10 — Final PA2 requirement check, screenshot regeneration, and self-assessment report
 
 Tool: Antigravity (Gemini)
 
-Asked for: Check whether the team has completed all PA2 requirements under the updated announcement and complete the remaining documentation including SELF_ASSESSMENT_REPORT.md.
+Asked for: Check whether the team has completed all PA2 requirements under the updated announcement and brief, regenerate the responsive evidence after commit 701e1c2, and complete the remaining documentation including SELF_ASSESSMENT_REPORT.md.
 
-Kept: The rubric-aligned self-assessment table in SELF_ASSESSMENT_REPORT.md (claiming 92/100 with line-level and artifact-level evidence), the updated status and announcement notes in PROTOTYPE.md, README.md, AGENTS.md, and brief.md, and the CRLF-versus-LF SHA-256 explanation in checks/README.md.
+Kept: The rubric-aligned self-assessment table in SELF_ASSESSMENT_REPORT.md (claiming 92/100 with line-level and artifact-level evidence), the updated GradStudio brief PDF in docs/gradstudio/GradStudio-final-project-brief.pdf, the regenerated nine screenshots in screenshots/ and checks/browser-results.json, and the synchronized documentation in PROTOTYPE.md, README.md, AGENTS.md, checks/README.md, and docs/gradstudio/SOURCES.md.
 
-Changed: Replaced the draft un-scored table and outdated pending items (such as missing member IDs and unmerged QA branch notes) in SELF_ASSESSMENT_REPORT.md and PROTOTYPE.md with the actual merged repository state on main.
+Changed: Re-ran checks/browser-check.cjs with headless Chrome for Testing 157.0.8103.38 (JavaScript disabled) after Member B's commit 701e1c2 updated the heading font stack in styles.css, replacing the older November 5 screenshots and browser-results.json so that all nine screenshots and recorded SHA-256 hashes match the final CSS (5396505b...). Replaced the older GradStudio brief PDF in docs/gradstudio/ with the updated version (233c3e8a...) and removed outdated pending-status statements from checks/README.md, PROTOTYPE.md, and SELF_ASSESSMENT_REPORT.md.
 
-Rejected: None.
+Rejected: Keeping the November 5 responsive screenshots and browser-results.json whose styles.css hash no longer matched after the typography fix in commit 701e1c2.
 
-By hand: Reviewed the claimed scores for each of the seven rubric criteria, verified the student IDs and responsibilities, and prepared the final commit and submission zip archive.
+By hand: Reviewed the claimed scores for each of the seven rubric criteria, verified the updated brief and rubric PDFs, confirmed the student IDs and responsibilities, and verified the final commit and submission zip archive.
 

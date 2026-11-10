@@ -15,9 +15,7 @@
 | Vũ Lê Bá Phúc | 24120415 | Admin screen, responsive layout | Booking screen |
 | Thái Hoàng | 24120316 | Booking screen, accessibility, QA and evidence review | Services/chat screen |
 
-The initial implementation of the three HTML pages and automated evidence was generated with AI assistance on November 5, 2026, as disclosed in `AI-LOG.md`.
-
-The responsibility table describes task allocation, not independent authorship of the initial implementation. Member C subsequently carried out documented manual QA. Independent cross-review sign-off by all team members remains pending.
+The initial implementation of the three HTML pages and automated evidence was generated with AI assistance on November 5, 2026, as disclosed in `AI-LOG.md`. Member C subsequently carried out documented manual QA and W3C validation (`ad03e69`), Member B fixed Vietnamese heading typography in `styles.css` (`701e1c2`), and all nine responsive screenshots and browser measurements were regenerated against the final CSS on November 10, 2026.
 
 ## 2. How to open the prototype
 
@@ -61,13 +59,20 @@ The prototype uses the following scenario across all three screens:
 
 Agreement on the schedule does not mean the reservation is confirmed. Successful deposit payment and a resource availability re-check are required before holding the slot.
 
-## 4. Changes since PA1
+## 4. Your design choices (and changes since PA1)
 
-The course announcement replaced the original CareerBlog implementation target with GradStudio for PA2–PA6, and the subsequent announcement (*"PA#2: your team decides the design, and may use React"*) confirmed that each team decides the layout, content, and colours of its three pages—either as static HTML and CSS or with React—provided the pages deliver the features of the brief's three screens and eliminate every problem on the *Fix these* list. Our team chose to build the pages as static HTML and plain CSS (`index.html`, `studio.html`, `booking.html`, `styles.css`) that work directly from the folder with JavaScript disabled.
+The updated PA#2 rubric and GradStudio brief (*"PA#2: your team decides the design, and may use React"*) state that each team chooses the layout, content, colours, and file names of its three pages—either as static HTML and CSS or with React—provided the pages deliver the features of the brief's three screens and eliminate every problem on the *Fix these* list.
 
-Previous PA1 documents and reference files in `docs/pa1/` remain preserved for historical context. The three GradStudio screens are the current implementation target, with a warm editorial cream-and-bronze palette (`#FAF7F1` paper, `#29251F` ink, `#77521F` accent) and custom local SVG illustrations.
+Our team chose to build the pages as static HTML and plain CSS (`index.html`, `studio.html`, `booking.html`, `styles.css`) that work directly from the folder with JavaScript disabled. Previous PA1 documents (`docs/pa1/`) are preserved for historical context.
 
-The PA#2 responsive prototype rubric and the GradStudio final project brief, with the November 11, 2026 submission deadline, are used for this submission.
+Key design choices compared with the brief's reference screens (`docs/gradstudio/`):
+
+- **Editorial warm palette and typography:** Uses `#FAF7F1` paper background, `#FFFDF9` cards, `#29251F` ink text, and `#77521F` bronze accent with `Cambria, Georgia, 'Times New Roman', serif` headings and `Arial, Helvetica, sans-serif` body text for clear Vietnamese diacritic rendering and contrast ≥ 5.40:1.
+- **Custom SVG illustrations and initials:** Replaces identifiable photos of real people with local vector artwork (`assets/graduation.svg`, `assets/yearbook.svg`, `assets/portrait.svg`) and initial badges (`L`, `T`).
+- **In-flow chat and full-height forms:** Places the customer chat (`index.html`) and Admin chat + `Booking mới` form (`studio.html`) in the normal document flow so nothing floats over content or gets clipped inside an internal scroll box at 360, 768, or 1280 px.
+- **Readable resource schedule:** Displays full staff and room availability in text cards (`studio.html`) rather than truncated calendar bars (`Linh · yê...`), explaining the 09:00 conflict in text (`Mai có lịch 08:00–12:00`).
+
+The updated PA#2 responsive prototype rubric and GradStudio final project brief, with the November 11, 2026, 22:00 submission deadline, are used for this submission.
 
 ### Required corrections — Fix these checklist
 
@@ -156,11 +161,9 @@ The following viewport widths were tested:
 | `studio.html` | Checked | Checked | Checked |
 | `booking.html` | Checked | Checked | Checked |
 
-All nine screenshot files are stored in `screenshots/`.
+All nine screenshot files are stored in `screenshots/` and were regenerated on November 10, 2026 (`Chrome/157.0.8103.38`, JavaScript disabled) after commit `701e1c2` so that both `screenshots/*.png` and `checks/browser-results.json` match the exact final `styles.css` hash (`5396505b30a92df80d256309093fb8196948b5c95db9822f5e9097e3cad2052c`).
 
-Browser Console checks at the tested viewport widths reported no horizontal overflow.
-
-The pages were also inspected with JavaScript disabled.
+Browser Console and CDP checks at all tested viewport widths reported zero horizontal overflow (`scrollWidth === clientWidth`) and zero clipped regions.
 
 ### 7.2 HTML validation
 

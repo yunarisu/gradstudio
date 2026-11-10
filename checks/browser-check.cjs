@@ -51,7 +51,7 @@ const base = `http://127.0.0.1:${port}`;
   }
   const samples = [];
   const sources = Object.fromEntries(['index.html','studio.html','booking.html','styles.css',...fs.readdirSync(path.join(root,'assets')).map(n=>'assets/'+n)].map(n=>[n,createHash('sha256').update(fs.readFileSync(path.join(root,n))).digest('hex')]));
-  const report = { producer: 'Assistant-run Edge CDP checks; not independent student review', date: '2026-11-05', checkedAtUtc: new Date().toISOString(), sources, browser: (await (await fetch(`${base}/json/version`)).json()).Browser, javascriptDisabled: true, protocol: 'file:', samples, navigation: [], labelFocus: [], keyboard: [] };
+  const report = { producer: 'Assistant-run Chrome for Testing CDP checks; not independent student review', date: '2026-11-10', checkedAtUtc: new Date().toISOString(), sources, browser: (await (await fetch(`${base}/json/version`)).json()).Browser, javascriptDisabled: true, protocol: 'file:', samples, navigation: [], labelFocus: [], keyboard: [] };
   try {
     await call('Page.enable'); await call('Runtime.enable');
     await call('Emulation.setScriptExecutionDisabled', { value: true });

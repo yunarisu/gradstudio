@@ -1,17 +1,17 @@
 {
-  "producer": "Assistant-run Edge CDP checks; not independent student review",
-  "date": "2026-11-05",
-  "checkedAtUtc": "2026-11-05T02:16:51.282Z",
+  "producer": "Assistant-run Chrome for Testing CDP checks; not independent student review",
+  "date": "2026-11-10",
+  "checkedAtUtc": "2026-11-10T13:28:52.626Z",
   "sources": {
-    "index.html": "aa5cd9b94ff6c4e32d726e51dd6f1e6dd52d8d03be57843df695eae73fec954d",
+    "index.html": "0387a87c61f5dae30493499f66621ca761c59e0d1572cab55a683ca0329728b3",
     "studio.html": "6c75fbe86716c996bfb146b421589f4e7bacec0d8781620bd226ea207fada672",
     "booking.html": "58b8fdb17108ba624dbde32d6e455c86e1cc19bb023b12f01062a5decf53bb02",
-    "styles.css": "ef07805313a4304a8ad6912bbdba0ee3b45713831a8053be8f28ca97e58ca94c",
+    "styles.css": "5396505b30a92df80d256309093fb8196948b5c95db9822f5e9097e3cad2052c",
     "assets/graduation.svg": "4086d169d99fc6b14336871bbf440e6a70a5e5652dd3e4804730bbbfc757e0b8",
     "assets/portrait.svg": "f71e379463d373f23bb949efb23e3d5542d600fd17b31e73984abefa387ccb20",
     "assets/yearbook.svg": "4ae7a498f559ba309e72bff71a29ed1509a58eadb7c99f19bfbee38c9f140c09"
   },
-  "browser": "Edg/156.0.4314.58",
+  "browser": "Chrome/157.0.8103.38",
   "javascriptDisabled": true,
   "protocol": "file:",
   "samples": [
