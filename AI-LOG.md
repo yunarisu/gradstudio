@@ -69,3 +69,18 @@ Rejected: Keeping the November 5 responsive screenshots and browser-results.json
 
 By hand: Reviewed the claimed scores for each of the seven rubric criteria, verified the updated brief and rubric PDFs, confirmed the student IDs and responsibilities, and verified the final commit and submission zip archive.
 
+## PA#3
+
+### 2026-11-24 — Catalogue & auth API contracts and FRONTEND.md draft
+
+Tool: Antigravity (Gemini)
+
+Asked for: Guide and create the PA#3 contract handoff files (`FRONTEND.md`, `docs/api/01-catalog.md`, `docs/api/02-auth.md`) on a separate branch, verify the JSON payloads and `Demo accounts` table structure against `contract-check.mjs`, and outline the conversation/proposal fields required by the customer screens.
+
+Kept: The `tasks/pa3-tai-api-contracts` branch and the three files (`FRONTEND.md`, `docs/api/01-catalog.md`, `docs/api/02-auth.md`) matching the team's agreed PA#3 specification and `contract-check.mjs` format requirements.
+
+Changed: None — the generated contracts, JSON examples, and `Demo accounts` table passed validation as written.
+
+Rejected: None.
+
+By hand: Reviewed the staged diff, confirmed the agreed conversation and proposal fields for the customer screens with teammates, and committed/pushed the contract handoff branch for review.
