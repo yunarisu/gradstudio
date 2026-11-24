@@ -1,0 +1,72 @@
+import { rows, id, fail, missing, owned, route, syncJobs } from './jobs.mjs';
+import { syncReminder } from './reminders.mjs';
+
+const publicPayment = ({ id, bookingId, kind, amount, status, failureReason }) =>
+  ({ id, bookingId, kind, amount, status, failureReason });
+function allowed(store, booking, kind) {
+  if (kind === 'DEPOSIT') return booking.status === 'PENDING_DEPOSIT' && booking.paymentStatus === 'UNPAID';
+  const shoots = booking.segments?.filter(s => s.kind === 'SHOOT') ?? [];
+  return booking.status === 'CONFIRMED' && booking.paymentStatus === 'DEPOSIT_PAID'
+    && shoots.length > 0 && shoots.every(s => Date.parse(s.endAt) <= Date.now())
+    && rows(store, 'selections').some(s => s.bookingId === booking.id && s.previewIds?.length > 0);
+}
+// Serialize callbacks per shared store, including the dynamic import boundary.
+const locks = new WeakMap();
+async function settle(context) {
+  const { user, params, body, store } = context;
+  const payment = rows(store, 'payments').find(p => p.id === params.paymentId);
+  const booking = payment && owned(store, user, payment.bookingId);
+  if (!booking) return missing();
+  const token = body?.resultToken;
+  if (typeof token !== 'string' || token.length < 1 || token.length > 2048
+    || ![`demo-${payment.id}-succeeded`, `demo-${payment.id}-failed`].includes(token))
+    return fail(400, 'INVALID_PAYMENT_RESULT', 'Kết quả thanh toán không hợp lệ.');
+  if (payment.status !== 'PENDING') return payment.resultToken === token
+    ? { status: 200, body: { payment: publicPayment(payment), booking } }
+    : fail(409, 'PAYMENT_ALREADY_SETTLED', 'Thanh toán đã được xử lý.');
+  let reason = null;
+  if (token.endsWith('-failed')) reason = 'Thanh toán thử thất bại.';
+  else if (!allowed(store, booking, payment.kind)) reason = 'Booking không còn cho phép thanh toán này.';
+  else {
+    // No substitute booking mutations: Phuc owns resource checks and transitions.
+    const transitions = await import('./bookings.mjs');
+    const current = owned(store, user, payment.bookingId);
+    const result = !current || !allowed(store, current, payment.kind)
+      ? { ok: false, message: 'Booking không còn cho phép thanh toán này.' }
+      : await transitions[payment.kind === 'DEPOSIT' ? 'confirmDeposit' : 'markBalancePaid'](store, booking.id);
+    if (!result.ok) reason = result.message || result.code;
+    else if (payment.kind === 'DEPOSIT') {
+      syncJobs(store, result.booking);
+      syncReminder(store, result.booking);
+    }
+  }
+  payment.status = reason ? 'FAILED' : 'SUCCEEDED';
+  payment.failureReason = reason;
+  payment.resultToken = token;
+  return { status: 200, body: { payment: publicPayment(payment),
+    booking: owned(store, user, payment.bookingId) } };
+}
+export const routes = [
+  route('POST', '/api/bookings/:bookingId/payments', ['customer'], ({ user, params, body, store }) => {
+    const booking = owned(store, user, params.bookingId);
+    if (!booking) return missing();
+    if (!['DEPOSIT', 'BALANCE'].includes(body?.kind)) return fail(400, 'VALIDATION_ERROR', 'Loại thanh toán không hợp lệ.');
+    if (!allowed(store, booking, body.kind)) return fail(409, 'PAYMENT_NOT_ALLOWED', 'Chưa thể thanh toán.');
+    if (rows(store, 'payments').some(p => p.bookingId === booking.id && p.kind === body.kind && p.status === 'PENDING'))
+      return fail(409, 'PAYMENT_PENDING', 'Đang có thanh toán chờ xử lý.');
+    const payment = { id: id('pay'), bookingId: booking.id, kind: body.kind,
+      amount: booking.money[body.kind === 'DEPOSIT' ? 'deposit' : 'balance'], status: 'PENDING', failureReason: null };
+    rows(store, 'payments').push(payment);
+    return { status: 201, body: { payment: publicPayment(payment), checkoutUrl: `/payments/test/${payment.id}` } };
+  }),
+  route('GET', '/api/payments/:paymentId', ['customer'], ({ user, params, store }) => {
+    const payment = rows(store, 'payments').find(p => p.id === params.paymentId);
+    return payment && owned(store, user, payment.bookingId)
+      ? { status: 200, body: { payment: publicPayment(payment) } } : missing();
+  }),
+  route('POST', '/api/payments/:paymentId/result', ['customer'], context => {
+    const next = (locks.get(context.store) ?? Promise.resolve()).then(() => settle(context));
+    locks.set(context.store, next.catch(() => {}));
+    return next;
+  }),
+];

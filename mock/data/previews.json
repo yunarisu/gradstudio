@@ -1,0 +1,250 @@
+[
+    {
+        "id":  "seed-gs1023-preview-1",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 1 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-1/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-2",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 2 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-2/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-3",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 3 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-3/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-4",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 4 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-4/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-5",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 5 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-5/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-6",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 6 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-6/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-7",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 7 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-7/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-8",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 8 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-8/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-9",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 9 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-9/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-10",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 10 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-10/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-11",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 11 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-11/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-12",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 12 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-12/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-13",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 13 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-13/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-14",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 14 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-14/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-15",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 15 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-15/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-16",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 16 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-16/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-17",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 17 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-17/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-18",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 18 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-18/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-19",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 19 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-19/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-20",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 20 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-20/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-21",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 21 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-21/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-22",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 22 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-22/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-23",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 23 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-23/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-24",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 24 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-24/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-25",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 25 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-25/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-26",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 26 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-26/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-27",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 27 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-27/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-28",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 28 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-28/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-29",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 29 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-29/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-30",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 30 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-30/file"
+    },
+    {
+        "id":  "seed-gs1023-preview-31",
+        "bookingId":  "GS-1023",
+        "dataBase64":  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9XcAAAAASUVORK5CYII=",
+        "alt":  "Ảnh mẫu giả lập 31 — kiểm thử lựa chọn, không phải ảnh khách hàng",
+        "contentType":  "image/png",
+        "url":  "/api/bookings/GS-1023/previews/seed-gs1023-preview-31/file"
+    }
+]
