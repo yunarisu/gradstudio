@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 export const rows = (store, key) => (store[key] ??= []);
 export const id = prefix => `${prefix}-${randomUUID()}`;
 export const fail = (status, code, message, fields) => ({ status, body: {
-  error: { code, message, ...(fields ? { fields } : {}) },
+  error: { code, message, fields: fields ?? {} },
 } });
 export const missing = () => fail(404, 'NOT_FOUND', 'Không tìm thấy dữ liệu.');
 export const owned = (store, user, bookingId) => rows(store, 'bookings')
@@ -14,7 +14,7 @@ export const owned = (store, user, bookingId) => rows(store, 'bookings')
 export const assigned = (booking, user) => booking?.segments?.some(s => s.staffId === user?.id);
 export const route = (method, path, roles, handle) => ({ method, path, roles,
   handle: context => !context.user
-    ? fail(401, 'UNAUTHORIZED', 'Vui lòng đăng nhập.')
+    ? fail(401, 'UNAUTHENTICATED', 'Vui lòng đăng nhập.')
     : !roles.includes(context.user.role)
       ? fail(403, 'FORBIDDEN', 'Bạn không có quyền thực hiện.') : handle(context),
 });

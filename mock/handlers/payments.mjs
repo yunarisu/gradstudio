@@ -1,13 +1,17 @@
 import { rows, id, fail, missing, owned, route, syncJobs } from './jobs.mjs';
 import { syncReminder } from './reminders.mjs';
 
+// PA#3 fixed clock. Replace with Phuc's shared mock clock when available;
+// no server clock or additional store field is required by these handlers.
+const MOCK_PAYMENT_NOW_MS = Date.parse('2026-10-25T12:00:00+07:00');
+
 const publicPayment = ({ id, bookingId, kind, amount, status, failureReason }) =>
   ({ id, bookingId, kind, amount, status, failureReason });
 function allowed(store, booking, kind) {
   if (kind === 'DEPOSIT') return booking.status === 'PENDING_DEPOSIT' && booking.paymentStatus === 'UNPAID';
   const shoots = booking.segments?.filter(s => s.kind === 'SHOOT') ?? [];
   return booking.status === 'CONFIRMED' && booking.paymentStatus === 'DEPOSIT_PAID'
-    && shoots.length > 0 && shoots.every(s => Date.parse(s.endAt) <= Date.now())
+    && shoots.length > 0 && shoots.every(s => Date.parse(s.endAt) <= MOCK_PAYMENT_NOW_MS)
     && rows(store, 'selections').some(s => s.bookingId === booking.id && s.previewIds?.length > 0);
 }
 // Serialize callbacks per shared store, including the dynamic import boundary.
@@ -50,7 +54,8 @@ export const routes = [
   route('POST', '/api/bookings/:bookingId/payments', ['customer'], ({ user, params, body, store }) => {
     const booking = owned(store, user, params.bookingId);
     if (!booking) return missing();
-    if (!['DEPOSIT', 'BALANCE'].includes(body?.kind)) return fail(400, 'VALIDATION_ERROR', 'Loại thanh toán không hợp lệ.');
+    if (!['DEPOSIT', 'BALANCE'].includes(body?.kind)) return fail(400, 'VALIDATION_ERROR', 'Loại thanh toán không hợp lệ.',
+      { kind: 'Chọn loại thanh toán DEPOSIT hoặc BALANCE.' });
     if (!allowed(store, booking, body.kind)) return fail(409, 'PAYMENT_NOT_ALLOWED', 'Chưa thể thanh toán.');
     if (rows(store, 'payments').some(p => p.bookingId === booking.id && p.kind === body.kind && p.status === 'PENDING'))
       return fail(409, 'PAYMENT_PENDING', 'Đang có thanh toán chờ xử lý.');
