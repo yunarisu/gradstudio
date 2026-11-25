@@ -98,3 +98,17 @@ Changed: None — `node --check` and the in-memory verification covering all 6 d
 Rejected: None.
 
 By hand: Specified the exact contract requirements, branch scope, and verification checks; reviewed the generated files and test output before preparing the branch for review.
+
+### 2026-11-24 — Phúc API contracts
+
+Tool: Copilot SDK in VS Code
+
+Asked for: Complete Phúc’s API-contract handoff for conversations, availability, proposals, bookings, Admin accounts, settings, and final delivery links; keep the contract work separate from the mock work.
+
+Kept: The endpoint index and seven API contracts on `tasks/pa3-phuc-api-contract` (commit `23b9779`).
+
+Changed: Added the contract documentation and recorded the PA#3 task prompt in `brief.md`.
+
+Rejected: None.
+
+By hand: The user chose separate contract and mock commits after reviewing the proposed file breakdown. The branch remains local; it was not pushed.
