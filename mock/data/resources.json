@@ -1,0 +1,17 @@
+{
+  "staff": [
+    { "id": "u-mai", "name": "Mai", "kinds": ["MAKEUP"] },
+    { "id": "u-tuan", "name": "Tuấn", "kinds": ["SHOOT"] }
+  ],
+  "rooms": [
+    { "id": "room-b", "name": "Phòng B" }
+  ],
+  "busy": [
+    {
+      "staffId": "u-mai",
+      "startAt": "2026-10-24T08:00:00+07:00",
+      "endAt": "2026-10-24T12:00:00+07:00",
+      "reason": "Mai bận 08:00–12:00."
+    }
+  ]
+}
