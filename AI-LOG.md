@@ -69,3 +69,65 @@ Rejected: Keeping the November 5 responsive screenshots and browser-results.json
 
 By hand: Reviewed the claimed scores for each of the seven rubric criteria, verified the updated brief and rubric PDFs, confirmed the student IDs and responsibilities, and verified the final commit and submission zip archive.
 
+
+
+## PA#3
+
+### Thái Hoàng (24120316) — 2026-11-24
+
+#### API contracts and Git checkpoint
+
+- Tool: ChatGPT; PowerShell and Git for local verification.
+- Asked for: Help preparing the five assigned API contracts from section 8 of the team plan.
+- Kept: The team's English contract text for payments, reminders, jobs, gallery/selection and delivery (11 endpoints).
+- Changed: The first PowerShell extraction attempt could not locate the payments block. Used the five files extracted from the uploaded plan instead.
+- Rejected: The failed extraction produced no usable contract files.
+- By hand: Checked the staged diff and committed the five documents on the contract branch. Evidence: `2b9c6da`, five new files, 280 insertions.
+
+#### Mock implementation and review
+
+- Tool: Codex in VS Code; ChatGPT for review.
+- Asked for: Implement the five resource handlers and preview fixture using Node built-ins, then exercise the eleven routes before integration.
+- Kept: Separate handler modules, booking-transition calls delegated to the booking owner, and isolated handler tests. The first reported suite passed 94 assertions using temporary booking stubs.
+- Changed: Isolated the handler tests from the missing server and booking module using a temporary copy. The temporary test script lived outside the repository.
+- Rejected: Treating these results as end-to-end HTTP or course-checker evidence.
+- By hand: Reviewed the assistant's test transcript and checked the generated preview fixture in the local repository.
+
+#### Defect 1 — Preview seed occupied the new booking
+
+- Tool: ChatGPT for cross-checking; Codex for repair.
+- Asked for: Separate the 31-photo limit fixture from the booking created in the main flow. Verify both bookings in the same store.
+- Kept: The 31 preview images and the selection limit of 30.
+- Changed: The generated fixture initially placed all 31 images on GS-1024 and already used preview-1. A direct Node inspection returned “Total: 31”, “GS-1024: 31” and “First ID: preview-1”. Asked Codex to move them to GS-1023 and reserve preview-1 for the first upload. A second review against the seed table corrected the IDs to preview-1023-01 through preview-1023-31 and updated their URLs.
+- Rejected: Accepting a passing 31-photo test on GS-1024 as proof that a newly created booking starts empty.
+- By hand: Ran the Node inspection in PowerShell. Reviewed the subsequent test output: empty GS-1024 gallery, first upload preview-1, second preview-2; GS-1023 accepted 30 and rejected 31 without losing the saved selection.
+- Git evidence: af0f396 — mock/data/previews.json.
+
+#### Defect 2 — Incomplete JSON error responses
+
+- Tool: Codex for route-level tests; ChatGPT for comparison with the shared contract.
+- Asked for: Check whether both generic errors and field-specific validation errors include code, message and fields.
+- Kept: Field feedback for invalid selections and missing uploads.
+- Changed: The audit reproduced a 404 without error.fields. Asked Codex to repair the shared helper and replace the old assertion with route checks for a 404 with an empty fields object and a 400 with a field map.
+- Rejected: Counting an audit assertion that expected the missing key as a compliance pass.
+- By hand: Compared the test transcript with the API rules. A subsequent review also flagged UNAUTHORIZED versus UNAUTHENTICATED and missing feedback on invalid payment kind. A correction was requested; the final assertion count for that follow-up was not recorded in the shared transcript.
+- Git evidence: af0f396 — mock/handlers/jobs.mjs.
+
+#### Defect 3 — Balance eligibility depended on the machine clock
+
+- Tool: Codex for implementation and regression tests; ChatGPT for review.
+- Asked for: Use the agreed mock instant for both payment creation and settlement. Recheck eligibility when the callback arrives.
+- Kept: The booking owner's transition helpers and the requirement for a completed shoot and saved selection.
+- Changed: The audit demonstrated that changing Date.now() changed the same booking's eligibility. With no shared clock available on the branch, the payment module used 2026-10-25T12:00:00+07:00. Tests with host clocks in 2020 and 2099 agreed: an 11:00 shoot end allowed payment, while a 13:00 end blocked it. Rescheduling past the cutoff between creation and callback failed the attempt and preserved DEPOSIT_PAID.
+- Rejected: Using the workstation's current date for a deterministic course fixture.
+- By hand: Reviewed the reported 169 handler assertions and five successful Node syntax checks. Three booking transitions still used stubs; routing, real booking transitions and the course checker await team integration.
+- Git evidence: af0f396 — mock/handlers/payments.mjs.
+
+#### G7 frontend readiness
+
+- Tool: Codex in VS Code.
+- Asked for: Connect the customer booking, deposit and reminder screens to the documented API.
+- Kept: A separate G7 branch and the plan to reuse the team's React scaffold, router, session and API client.
+- Changed: Deferred frontend implementation after the branch inspection found the shared dependencies unavailable.
+- Rejected: Creating a second React application or hardcoding bookings to simulate integration.
+- By hand: Coordinated the next steps while waiting for the frontend baseline. No G7 implementation or browser acceptance result is claimed here.
