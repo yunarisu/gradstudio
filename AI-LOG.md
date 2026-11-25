@@ -125,4 +125,4 @@ Changed: Fixed a race found in Firefox where the route guard sent a signed-out u
 
 Rejected: None recorded.
 
-By hand:  manual review and verification.
+By hand: Manual review and verification.
