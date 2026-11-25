@@ -81,6 +81,11 @@ export const routes = [
     if (booking.status !== 'CONFIRMED' || booking.paymentStatus !== 'DEPOSIT_PAID'
       || rows(store, 'payments').some(p => p.bookingId === booking.id && p.kind === 'BALANCE' && p.status === 'PENDING'))
       return fail(409, 'SELECTION_NOT_ALLOWED', 'Hiện không thể thay đổi lựa chọn ảnh.');
+    if (!body || typeof body !== 'object' || Array.isArray(body)
+      || Object.keys(body).some(key => key !== 'previewIds')) {
+      return fail(400, 'VALIDATION_ERROR', 'Lựa chọn ảnh không hợp lệ.',
+        { body: 'Chỉ hỗ trợ trường previewIds.' });
+    }
     const ids = body?.previewIds;
     const valid = new Set(rows(store, 'previews').filter(p => p.bookingId === booking.id).map(p => p.id));
     if (!Array.isArray(ids) || !ids.length || ids.length > booking.photoLimit

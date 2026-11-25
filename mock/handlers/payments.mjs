@@ -21,6 +21,13 @@ async function settle(context) {
   const payment = rows(store, 'payments').find(p => p.id === params.paymentId);
   const booking = payment && owned(store, user, payment.bookingId);
   if (!booking) return missing();
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return fail(400, 'INVALID_PAYMENT_RESULT', 'Kết quả thanh toán không hợp lệ.');
+  }
+  if (Object.keys(body).some(key => key !== 'resultToken')) {
+    return fail(400, 'VALIDATION_ERROR', 'Yêu cầu xác nhận thanh toán có trường không được hỗ trợ.',
+      { body: 'Chỉ hỗ trợ trường resultToken.' });
+  }
   const token = body?.resultToken;
   if (typeof token !== 'string' || token.length < 1 || token.length > 2048
     || ![`demo-${payment.id}-succeeded`, `demo-${payment.id}-failed`].includes(token))
@@ -54,12 +61,18 @@ export const routes = [
   route('POST', '/api/bookings/:bookingId/payments', ['customer'], ({ user, params, body, store }) => {
     const booking = owned(store, user, params.bookingId);
     if (!booking) return missing();
+    if (!body || typeof body !== 'object' || Array.isArray(body)
+      || Object.keys(body).some(key => key !== 'kind')) {
+      return fail(400, 'VALIDATION_ERROR', 'Thông tin thanh toán không hợp lệ.', {
+        body: 'Chỉ hỗ trợ trường kind.',
+      });
+    }
     if (!['DEPOSIT', 'BALANCE'].includes(body?.kind)) return fail(400, 'VALIDATION_ERROR', 'Loại thanh toán không hợp lệ.',
       { kind: 'Chọn loại thanh toán DEPOSIT hoặc BALANCE.' });
     if (!allowed(store, booking, body.kind)) return fail(409, 'PAYMENT_NOT_ALLOWED', 'Chưa thể thanh toán.');
     if (rows(store, 'payments').some(p => p.bookingId === booking.id && p.kind === body.kind && p.status === 'PENDING'))
       return fail(409, 'PAYMENT_PENDING', 'Đang có thanh toán chờ xử lý.');
-    const payment = { id: id('pay'), bookingId: booking.id, kind: body.kind,
+    const payment = { id: id('pay', store), bookingId: booking.id, kind: body.kind,
       amount: booking.money[body.kind === 'DEPOSIT' ? 'deposit' : 'balance'], status: 'PENDING', failureReason: null };
     rows(store, 'payments').push(payment);
     return { status: 201, body: { payment: publicPayment(payment), checkoutUrl: `/payments/test/${payment.id}` } };
