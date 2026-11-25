@@ -84,3 +84,17 @@ Changed: None — the generated contracts, JSON examples, and `Demo accounts` ta
 Rejected: None.
 
 By hand: Reviewed the staged diff, confirmed the agreed conversation and proposal fields for the customer screens with teammates, and committed/pushed the contract handoff branch for review.
+
+### 2026-11-25 — Catalogue & auth mock handlers and seed data
+
+Tool: Antigravity (Gemini)
+
+Asked for: Create branch `tasks/pa3-tai-mock` from `main` and implement the PA#3 catalogue and auth mock (`mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`, `mock/data/catalog.json`, `mock/data/accounts.json`) using Node.js built-ins only, exporting `routes`, `resolveUser(store, token)` with deterministic restart-safe tokens for all 6 demo accounts, and `addAdminAccount(store, input)` starting at `u-admin2` with duplicate email checks, then verify with `node --check` and an in-memory Node test.
+
+Kept: All four files (`mock/data/catalog.json`, `mock/data/accounts.json`, `mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`) matching `docs/api/01-catalog.md`, `docs/api/02-auth.md`, `FRONTEND.md`, and the team's `mock/handlers/` interface.
+
+Changed: None — `node --check` and the in-memory verification covering all 6 demo accounts, restart-safe token resolution, validation/auth error cases, and `addAdminAccount` passed on the first run.
+
+Rejected: None.
+
+By hand: Specified the exact contract requirements, branch scope, and verification checks; reviewed the generated files and test output before preparing the branch for review.
