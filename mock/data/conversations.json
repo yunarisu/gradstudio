@@ -1,0 +1,18 @@
+[
+  {
+    "id": "conv-1023",
+    "customerId": "u-linh",
+    "customerName": "Linh",
+    "status": "SCHEDULED",
+    "bookingRequest": null,
+    "proposal": null,
+    "bookingId": "GS-1023",
+    "messages": [
+      {
+        "id": "msg-1023",
+        "senderId": "u-linh",
+        "text": "Em xem lại lịch hẹn của mình."
+      }
+    ]
+  }
+]
