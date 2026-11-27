@@ -3,6 +3,7 @@ import { CatalogPage } from '../features/catalog/CatalogPage.jsx';
 import { SignInPage } from '../features/auth/SignInPage.jsx';
 import { ConversationsPage } from '../features/customer/conversations/ConversationsPage.jsx';
 import { ConversationPage } from '../features/customer/conversations/ConversationPage.jsx';
+import { AdminConversationsPage, AdminConversationPage } from '../features/admin/conversations/AdminConversations.jsx';
 import { CustomerHome, RoleHome } from '../features/home/RoleHome.jsx';
 import { useSession } from '../shared/session/SessionProvider.jsx';
 import { AppLayout } from './AppLayout.jsx';
@@ -15,7 +16,10 @@ const roleScreens = {
     { path: paths.customerConversations, element: <ConversationsPage /> },
     { path: paths.customerConversation, element: <ConversationPage /> },
   ],
-  admin: [{ path: paths.adminHome, element: <RoleHome title="Hội thoại của studio" /> }],
+  admin: [
+    { path: paths.adminHome, element: <AdminConversationsPage /> },
+    { path: paths.adminConversation, element: <AdminConversationPage /> },
+  ],
   staff: [{ path: paths.staffHome, element: <RoleHome title="Công việc được giao" /> }],
   superadmin: [{ path: paths.superadminHome, element: <RoleHome title="Tài khoản quản trị" /> }],
 };
