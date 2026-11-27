@@ -112,3 +112,17 @@ Changed: Added the contract documentation and recorded the PA#3 task prompt in `
 Rejected: None.
 
 By hand: The user chose separate contract and mock commits after reviewing the proposed file breakdown. The branch remains local; it was not pushed.
+
+### 2026-11-27 — PA#3 frontend milestone (Tài)
+
+Tool: Codex (GPT-6)
+
+Asked for: Deliver the public catalogue (G1), sign-in and sign-out for all four roles (G2), Customer conversations and booking requests (G3), and Customer proposal decisions (G6). Build the shared React shell, router, session, API client, CSS, and Vite proxy for Phúc and Hoàng. Run the available checks against the documented contracts. The original prompt is in `brief.md`.
+
+Kept: The contract-backed React client in commit `db82330`, with role guards, session restoration and expiry handling, the PA#2 illustrations, and Customer forms that retain input on failed writes. The conversation shows the proposal status and explains that the studio holds a slot after the deposit and resource recheck.
+
+Changed: Fixed a race found in Firefox where the route guard sent a signed-out user to sign-in. Clearing the session and navigating to the catalogue now share a React transition. `npm ci` and `npm run build` passed. Firefox checks in Vite dev and preview exercised the client against a temporary local fixture, including 360, 768, and 1280 px layouts, ownership, validation, and stale proposal decisions. The catalogue and auth contract examples passed against the existing handlers. The full contract check and booking handoff with Phúc’s integrated mock remain pending because `mock/server.mjs` and the required conversation, proposal, and booking handlers were absent.
+
+Rejected: None recorded.
+
+By hand:  manual review and verification.
