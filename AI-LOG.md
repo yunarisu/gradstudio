@@ -117,7 +117,7 @@ By hand: The user chose separate contract and mock commits after reviewing the p
 
 Tool: Codex (GPT-6)
 
-Asked for: Implement Tài’s November 27 GradStudio PA#3 milestone on `tasks/pa3-tai-frontend`. Deliver the public catalogue (G1), sign-in and sign-out for all four roles (G2), Customer conversations and booking requests (G3), and Customer proposal decisions (G6). Build the shared React shell, router, session, API client, CSS, and Vite proxy for Phúc and Hoàng. Run the available checks against the documented contracts. The original prompt is in `brief.md`.
+Asked for: Deliver the public catalogue (G1), sign-in and sign-out for all four roles (G2), Customer conversations and booking requests (G3), and Customer proposal decisions (G6). Build the shared React shell, router, session, API client, CSS, and Vite proxy for Phúc and Hoàng. Run the available checks against the documented contracts. The original prompt is in `brief.md`.
 
 Kept: The contract-backed React client in commit `db82330`, with role guards, session restoration and expiry handling, the PA#2 illustrations, and Customer forms that retain input on failed writes. The conversation shows the proposal status and explains that the studio holds a slot after the deposit and resource recheck.
 
@@ -125,4 +125,4 @@ Changed: Fixed a race found in Firefox where the route guard sent a signed-out u
 
 Rejected: None recorded.
 
-By hand: Pending Tài’s manual review and verification.
+By hand:  manual review and verification.
