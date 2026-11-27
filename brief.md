@@ -14,3 +14,62 @@ Prompts used for PA#3 in chronological order. Earlier PA#2 prompts are preserved
 ## 2026-11-25 — Phúc API contracts and mock implementation
 
 > first of all, create new branches for my part, named like the others, just with my name (Phuc) instead. then do the work of yesterday, and today. set up a plan first, wait for fconfirmation then proceed
+
+## 2026-11-27 — PA#3 frontend milestone (Tài)
+
+~~~~text
+\# Implement Tài’s November 27 GradStudio PA#3 frontend milestone\
+
+I have already pulled the latest \`main\` and created \`tasks/pa3-tai-frontend\` from it. Work on that existing branch in \`gradstudio/\`, using its current HEAD as the baseline. Implement the feature and run the available checks. Leave the changes uncommitted for my review.\
+
+\## Scope and references\
+
+Deliver G1 (public catalogue), G2 (sign-in and sign-out for all four roles), G3 (Customer conversations and booking requests), and the Customer decision in G6. Also deliver the shared React shell, router, session, API client, base CSS, and Vite proxy that Phúc and Hoàng will build on.\
+
+\- Read \`FRONTEND.md\`, \`docs/api/README.md\`, \`01-catalog.md\`, \`02-auth.md\`, \`03-conversations.md\`, and \`05-proposals.md\` under \`docs/api/\`. Use \`FRONTEND.md\` for the planned routes and demo accounts. Read the November 27 milestone and shared frontend conventions in \`../Docs/pa3/team-pa3-plan.md\` if available.\
+\- Build the PA#3 app in \`client/\` with React, Vite, React Router, and plain CSS. Use the PA#2 prototype as a visual reference for its layout, local illustrations, and responsive behavior. Keep other dependencies subject to team approval.\
+\- Treat \`docs/api/\` and \`mock/\` as read-only inputs. Use documented endpoints and payloads. If the mock and contract disagree or a field is missing, report the exact endpoint, expected behavior, and observed behavior. Continue with the parts that can be implemented against the contract.\
+\- Phúc owns Admin conversations, scheduling, proposals, and booking creation. Hoàng owns appointments, reminders, payments, Staff jobs, and the gallery. Keep their route integration limited to the role homes needed for G2. Full registration of their feature routes belongs to the November 29 milestone.\
+
+\## Shared frontend and G2\
+
+\- Organize the code by feature, with reusable modules for the app layout, API calls, session state, and route guards. Include the npm lockfile and working \`dev\`, \`build\`, and \`preview\` scripts. Check the available Node and npm versions against the chosen Vite version before installing dependencies.\
+\- Use \`BrowserRouter\` and relative \`/api/...\` URLs. Configure both \`server.proxy\` and \`preview\.proxy\` in \`client/vite.config.js\` to forward \`/api\` to \`http://localhost:3001\`. Centralize JSON requests, Bearer headers on protected calls, and parsing of \`error.code\`, \`error.message\`, and \`error.fields\`.\
+\- Implement \`/sign-in\` using \`POST /api/auth/login\` with \`email\` and \`password\`. Keep the returned \`user\` and \`token\` in a React context backed by \`sessionStorage\`, restore the session after reload, and clear it on sign-out. Use \`user.role\` from the response to select the home route.\
+\- Wire the role homes at \`/customer\`, \`/admin/conversations\`, \`/staff/jobs\`, and \`/superadmin/admins\`. Use the real feature screen wherever it is available. Otherwise provide a simple role landing page with working navigation and sign-out.\
+\- Guard protected routes before rendering their screens or fetching their data. A signed-out visit should go to sign-in and return to the requested internal URL once the role is authorized. Provide Vietnamese screens for forbidden access and unknown URLs. Handle invalid credentials on the sign-in form, and handle an expired or invalid session on protected requests.\
+
+\## G1 — Public catalogue\
+
+\- At \`/\`, fetch \`GET /api/catalog\` and render services, packages, VND prices, add-ons, sample images, and reviews while signed out. Use the response data and identify fictional reviews in the UI.\
+\- Serve the existing illustrations from \`client/public/assets/\` so the API’s \`/assets/\*.svg\` URLs work in both dev and preview. Provide a working path from the catalogue to the Customer conversation flow, through sign-in when needed.\
+
+\## G3 — Customer conversations and booking requests\
+
+\- At \`/customer/conversations\`, use \`GET /api/conversations\` for the Customer’s list. Use \`GET /api/catalog\` for the service and add-on choices.\
+\- Create a conversation with \`POST /api/conversations\`. Support a message by itself and a message with \`bookingRequest: { serviceId, preferredStartAt, extraIds }\`. Validate trimmed message length and the chosen service and add-ons against the contract. Serialize the requested time in the studio’s \`Asia/Ho_Chi_Minh\` timezone with an explicit offset. The documented October demo date must remain usable.\
+\- Navigate to \`/customer/conversations/:conversationId\` using the returned \`conversation.id\`. Fetch the conversation there and show its status, messages, and booking request when present. Send follow-up messages with \`POST /api/conversations/:conversationId/messages\` and \`{ "text": "..." }\`. Update from the response or refetch after a write.\
+\- Handle nullable \`bookingRequest\`, \`proposal\`, and \`bookingId\`, as well as empty message lists. Use the documented not-found response for a missing conversation or one owned by another Customer.\
+
+\## G6 — Customer proposal decision\
+
+\- Show the current proposal’s schedule and status inside the conversation. Use the Vietnamese status labels in \`docs/api/README.md\` and the fields available to the Customer. \`GET /api/resources\` is Admin-only.\
+\- Show \*\*Đồng ý\*\* and \*\*Từ chối\*\* when the current proposal is \`PENDING\`. Call \`POST /api/conversations/:conversationId/proposals/:proposalId/decision\` with \`{ "decision": "ACCEPT" }\` or \`{ "decision": "DECLINE" }\`. Take both IDs from the current API response.\
+\- Render the returned state. Acceptance changes the proposal to \`ACCEPTED\` and the conversation to \`SCHEDULED\`. Declining changes the proposal to \`DECLINED\` and keeps the conversation \`CONSULTING\`. If the API returns \`409 PROPOSAL_NOT_PENDING\`, explain that the proposal has changed and reload the conversation. Tell the Customer that accepting confirms their agreement to the proposal. A reservation is confirmed after the deposit and resource recheck.\
+\- The handoff to Phúc is the current proposal in \`ACCEPTED\` state with \`bookingId\` still \`null\`. Phúc’s Admin flow creates the booking using that same conversation and proposal.\
+
+\## UX and acceptance checks\
+
+\- Use Vietnamese UI copy, semantic landmarks, visible form labels, keyboard-accessible controls, and mobile-first CSS. At 360 px, keep chat and forms in normal page flow, wrap long messages and labels, and check for horizontal overflow. Also check 768 and 1280 px.\
+\- Give API-backed views loading, empty, and error states where applicable, with an inline retry for failed loads. Show validation errors next to the relevant fields, including API \`400\` field errors. Keep the user’s input after a failed write and prevent duplicate submissions while a write is pending.\
+\- Run \`npm ci\` and \`npm run build\` in \`client/\`. Verify \`npm run dev\` and the built app through \`npx vite preview\`. Check direct URLs, reload, Back, sign-out, all four role homes, a wrong-role visit, and an unknown path. Use \`/customer/conversations/conv-1023\` to test returning to a protected deep link after sign-in. Verify that \`customer2\` cannot open Linh’s conversation.\
+\- When Phúc’s integrated mock is available, start it from \`gradstudio/\` with \`MOCK_MODE=normal node mock/server.mjs\`. On a fresh instance, run \`node ../Docs/pa3/contract-check.mjs --repo . --base http\://localhost:3001\`. Review \`FAIL\` and \`note\` output. Restart the mock before the browser demo. Use \`slow\`, \`empty\`, and \`error\` to verify the corresponding UI states, then return to \`normal\` and verify Retry.\
+\- Run the handoff on one mock session. Linh requests graduation photography with makeup at 09:00 on October 24, 2026. Thảo proposes makeup at 13:00–14:00 and the shoot at 14:00–16:00. Test declining and verify that booking creation remains blocked. Have Thảo send a new proposal, accept it as Linh, and verify that Phúc’s flow can create \`GS-1024\` in \`PENDING_DEPOSIT\` (\`Chờ cọc 30%\`). Use Phúc’s screen or the documented Admin API examples to prepare proposals during testing.\
+\- If \`mock/server.mjs\` or any required handler is still missing, complete the contract-backed client and run the checks that are available. Report which browser scenarios are pending and exactly what is needed to run them.\
+
+\## Handoff\
+
+Review \`git status --short\`, \`git diff --check\`, and \`git diff HEAD -- docs/api mock\` before handing back the work. Summarize the implemented routes, how teammates should use the shared session and API client, the commands you actually ran and their results, and any remaining integration blockers. Give Hoàng reproducible browser checks and give Phúc the steps to reach an accepted proposal.\
+
+Record this exact prompt in a dated PA#3 entry in \`brief.md\`. Draft an \`AI-LOG.md\` entry for my review using the project’s \`Tool\`, \`Asked for\`, \`Kept\`, \`Changed\`, \`Rejected\`, and \`By hand\` fields. Base the draft on observed work and leave human verification for me to record.
+~~~~
