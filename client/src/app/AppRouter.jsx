@@ -4,6 +4,8 @@ import { SignInPage } from '../features/auth/SignInPage.jsx';
 import { ConversationsPage } from '../features/customer/conversations/ConversationsPage.jsx';
 import { ConversationPage } from '../features/customer/conversations/ConversationPage.jsx';
 import { AdminConversationsPage, AdminConversationPage } from '../features/admin/conversations/AdminConversations.jsx';
+import { AdminBookingsPage, AdminBookingPage } from '../features/admin/bookings/AdminBookings.jsx';
+import { SuperadminAccountsPage, SuperadminSettingsPage } from '../features/superadmin/SuperadminPages.jsx';
 import { CustomerHome, RoleHome } from '../features/home/RoleHome.jsx';
 import { useSession } from '../shared/session/SessionProvider.jsx';
 import { AppLayout } from './AppLayout.jsx';
@@ -19,9 +21,14 @@ const roleScreens = {
   admin: [
     { path: paths.adminHome, element: <AdminConversationsPage /> },
     { path: paths.adminConversation, element: <AdminConversationPage /> },
+    { path: paths.adminBookings, element: <AdminBookingsPage /> },
+    { path: paths.adminBooking, element: <AdminBookingPage /> },
   ],
   staff: [{ path: paths.staffHome, element: <RoleHome title="Công việc được giao" /> }],
-  superadmin: [{ path: paths.superadminHome, element: <RoleHome title="Tài khoản quản trị" /> }],
+  superadmin: [
+    { path: paths.superadminHome, element: <SuperadminAccountsPage /> },
+    { path: paths.superadminSettings, element: <SuperadminSettingsPage /> },
+  ],
 };
 
 function signInDestination(role, returnTo) {

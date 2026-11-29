@@ -53,6 +53,12 @@ export function AppLayout() {
                 {user.role === 'customer' && (
                   <NavLink to={paths.customerConversations}>Hội thoại</NavLink>
                 )}
+                {user.role === 'admin' && (
+                  <NavLink to={paths.adminBookings}>Booking</NavLink>
+                )}
+                {user.role === 'superadmin' && (
+                  <NavLink to={paths.superadminSettings}>Cài đặt studio</NavLink>
+                )}
               </>
             ) : (
               <NavLink to={paths.signIn}>Đăng nhập</NavLink>

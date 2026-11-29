@@ -1,0 +1,22 @@
+.superadmin-account-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superadmin-account-list li {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+}
+
+.superadmin-account-list span { color: var(--muted); }
+.superadmin-settings-grid { display: grid; gap: var(--space-4); }
+
+@media (min-width: 768px) {
+  .superadmin-settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
