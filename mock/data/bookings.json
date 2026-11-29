@@ -1,0 +1,44 @@
+[
+  {
+    "id": "GS-1022",
+    "conversationId": null,
+    "customerId": "u-customer2",
+    "packageId": "graduation-premium",
+    "packageName": "Gói Tốt nghiệp Premium",
+    "photoLimit": 30,
+    "segments": [
+      {
+        "kind": "SHOOT",
+        "startAt": "2026-10-24T09:00:00+07:00",
+        "endAt": "2026-10-24T11:00:00+07:00",
+        "staffId": "u-tuan",
+        "roomId": "room-b"
+      }
+    ],
+    "money": { "currency": "VND", "total": 1800000, "deposit": 540000, "balance": 1260000 },
+    "status": "PENDING_DEPOSIT",
+    "paymentStatus": "UNPAID",
+    "finalFileUrl": null
+  },
+  {
+    "id": "GS-1023",
+    "conversationId": "conv-1023",
+    "customerId": "u-linh",
+    "packageId": "graduation-premium",
+    "packageName": "Gói Tốt nghiệp Premium",
+    "photoLimit": 30,
+    "segments": [
+      {
+        "kind": "SHOOT",
+        "startAt": "2026-10-23T14:00:00+07:00",
+        "endAt": "2026-10-23T16:00:00+07:00",
+        "staffId": "u-tuan",
+        "roomId": "room-b"
+      }
+    ],
+    "money": { "currency": "VND", "total": 1800000, "deposit": 540000, "balance": 1260000 },
+    "status": "CONFIRMED",
+    "paymentStatus": "DEPOSIT_PAID",
+    "finalFileUrl": null
+  }
+]

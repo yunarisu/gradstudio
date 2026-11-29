@@ -113,6 +113,19 @@ Rejected: None.
 
 By hand: The user chose separate contract and mock commits after reviewing the proposed file breakdown. The branch remains local; it was not pushed.
 
+### 2026-11-25 — Phúc mock integration
+
+Tool: Copilot SDK in VS Code
+
+Asked for: Integrate the team’s mock handlers, run the contract checker against a fresh normal mock, and verify the booking-to-delivery flow.
+
+Kept: The integrated mock implementation on `tasks/pa3-phuc-mock` (commit `ba183b1`). `node --test mock/server.test.mjs` passed 4/4 tests; the contract checker answered 41/41 examples with 0 FAIL and covered 31/31 endpoints.
+
+Changed: Added Phúc’s mock handlers and seed data; aligned the shared G7–G9 handlers for integration, including request validation, predictable mock IDs, and reminder/delivery state handling.
+
+Rejected: None.
+
+By hand: The user selected separate commits for the contract and mock branches. The checker’s informational note for a PNG response was reviewed; it was not a failure. No browser UI check was performed for this mock task.
 ### 2026-11-27 — PA#3 frontend milestone (Tài)
 
 Tool: Codex (GPT-6)
