@@ -126,6 +126,7 @@ Changed: Added Phúc’s mock handlers and seed data; aligned the shared G7–G9
 Rejected: None.
 
 By hand: The user selected separate commits for the contract and mock branches. The checker’s informational note for a PNG response was reviewed; it was not a failure. No browser UI check was performed for this mock task.
+
 ### 2026-11-27 — PA#3 frontend milestone (Tài)
 
 Tool: Codex (GPT-6)
@@ -138,4 +139,18 @@ Changed: Fixed a race found in Firefox where the route guard sent a signed-out u
 
 Rejected: None recorded.
 
-By hand:  manual review and verification.
+By hand: Manual review and verification.
+
+### 2026-11-27 — Phúc Admin conversation and booking flow
+
+Tool: Copilot SDK in VS Code
+
+Asked for: Hoàn tất danh sách hội thoại, trả lời, báo lý do trùng lịch và gửi đề xuất. Kiểm tra Tạo booking bị khóa và có lời giải thích trước khi khách đồng ý. Tạo được GS-1024 ở trạng thái Chờ cọc 30% và bàn giao cho Hoàng thử cọc.
+
+Kept: The Admin conversation and booking flow on `tasks/pa3-phuc-conversation-booking`, with GS-1024 created as a pending-deposit booking for Hoàng's deposit test.
+
+Changed: Added the Admin conversation list and detail screens, replies, availability checks, conflict explanations, proposal sending, and agreement-gated booking creation. Updated `FRONTEND.md` with the flow and deposit-test handoff.
+
+Rejected: None.
+
+By hand: Browser-tested the Linh and Thảo flow, including the 09:00 conflict (Mai busy 08:00–12:00), the alternative schedule, customer acceptance, and booking creation. Verified GS-1024 is `PENDING_DEPOSIT` / `UNPAID` with a total of 1,800,000 VND, deposit of 540,000 VND, and balance of 1,260,000 VND. `npm run build` passed; `node --test mock/server.test.mjs` passed 4/4 tests. Checked for horizontal overflow at 360, 768, and 1280 px. No payment attempt was created; the running mock was left ready for Hoàng.

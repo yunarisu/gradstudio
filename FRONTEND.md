@@ -41,7 +41,7 @@ To verify the built app from `client/`, run `npm run build` and `npx vite previe
 
 ## Routes
 
-The November 27 client registers the catalogue, sign-in, the four role homes, and the two Customer conversation routes. The table also records the planned feature routes for November 29. A protected URL opened while signed out is saved for return after sign-in with the appropriate role.
+The client registers the catalogue, sign-in, the four role homes, Customer conversation routes, and Admin conversation list/detail routes. Remaining role-specific routes are listed as planned features. A protected URL opened while signed out is saved for return after sign-in with the appropriate role.
 
 | Browser URL | Role | Flow | API calls and prerequisites |
 | --- | --- | --- | --- |
@@ -55,8 +55,8 @@ The November 27 client registers the catalogue, sign-in, the four role homes, an
 | `/customer/bookings/GS-1023/gallery` | Customer | G9 | `GET /api/bookings/:bookingId`, `GET /api/bookings/:bookingId/previews`, `GET /api/bookings/:bookingId/previews/:previewId/file`, `PUT /api/bookings/:bookingId/selection`, `POST /api/bookings/:bookingId/payments`, `POST /api/bookings/:bookingId/receive` when ready |
 | `/payments/test/pay-1` | Customer | G7/G9 | `GET /api/payments/:paymentId`. Requires an attempt created by the booking payment action. Show a message if opened before that action. |
 | `/payments/return?paymentId=pay-1&resultToken=demo-pay-1-succeeded` | Customer | G7/G9 | `GET /api/payments/:paymentId`, `POST /api/payments/:paymentId/result`. Requires a checkout attempt and its provider result. Show a message when the prerequisites are missing. |
-| `/admin/conversations` | Admin | G2/G4 | Role landing for G2. G4 adds `GET /api/conversations`. |
-| `/admin/conversations/conv-1023` | Admin | G4–G6 | `GET /api/conversations/:conversationId`, `GET /api/catalog`, `GET /api/resources`, `POST /api/availability/check`, `POST /api/conversations/:conversationId/messages`, `POST /api/conversations/:conversationId/proposals`, `POST /api/bookings` when an accepted proposal exists |
+| `/admin/conversations` | Admin | G2/G4 | `GET /api/conversations`; filter by all four conversation statuses. |
+| `/admin/conversations/conv-1023` | Admin | G4–G6 | `GET /api/conversations/:conversationId`, `GET /api/catalog`, `GET /api/resources`, `POST /api/availability/check`, `POST /api/conversations/:conversationId/messages`, `POST /api/conversations/:conversationId/proposals`, `POST /api/bookings` only after the current proposal is accepted |
 | `/admin/bookings` | Admin | G10 | `GET /api/bookings` |
 | `/admin/bookings/GS-1023` | Admin | G10 | `GET /api/bookings/:bookingId`, `GET /api/resources`, `POST /api/availability/check`, `PATCH /api/bookings/:bookingId/schedule`, `POST /api/bookings/:bookingId/cancel`, `PUT /api/bookings/:bookingId/final-link` when eligible |
 | `/staff/jobs` | Staff | G2/G8 | Role landing for G2. G8 adds `GET /api/jobs`, `PATCH /api/jobs/:jobId`, `GET /api/bookings/:bookingId/previews`, `GET /api/bookings/:bookingId/previews/:previewId/file`, and `POST /api/bookings/:bookingId/previews` when assigned. |
@@ -86,26 +86,22 @@ React and React DOM render the app, Vite provides the dev server and build, and 
 4. Run the catalogue, sign-in, conversation form, and detail at 360, 768, and 1280 px. Check keyboard access and visible field labels. Add a long unbroken message and verify it wraps in chat. Use `document.documentElement.scrollWidth === document.documentElement.clientWidth` and check that the page scrolls through the chat and form.
 5. Restart the mock in `slow`, `empty`, and `error`. Check the catalogue, list, and detail for loading, empty lists or messages, and inline errors. Leave a failed screen open, restart in `normal`, and select **Thử lại**.
 
-## Proposal handoff for Phúc
+## Admin conversation and booking flow
 
-1. On a fresh normal mock, sign in as Linh and start a conversation with the message and booking request from [the conversation contract](docs/api/03-conversations.md). Select Tốt nghiệp and Trang điểm and enter 09:00 on 24/10/2026. Keep the conversation ID returned by the API.
-2. As Thảo, reply and send the proposal in [the proposal contract](docs/api/05-proposals.md) using the returned conversation ID. The schedule has makeup at 13:00–14:00 and the shoot at 14:00–16:00. Keep the returned proposal ID.
-3. As Linh, open the conversation, choose **Cập nhật hội thoại** if it was open during the Admin write, and choose **Từ chối**. Expect **Đã từ chối** and **Đang tư vấn**. Thảo's `POST /api/bookings` with those IDs should return `409 AGREEMENT_REQUIRED`.
-4. Have Thảo send a replacement proposal. Refresh the conversation and choose **Đồng ý** as Linh. Verify `proposal.status: ACCEPTED`, `status: SCHEDULED`, and `bookingId: null` in the response. Thảo can use those same current IDs in [the booking request](docs/api/06-bookings.md). Expect `201` with `GS-1024` in `PENDING_DEPOSIT` (**Chờ cọc 30%**) on the fresh fixture.
-5. To check stale decisions, have Thảo replace a pending proposal after Linh loaded it. Linh's next decision should return `409 PROPOSAL_NOT_PENDING`. The screen should explain the change and load the current proposal.
+1. Start a fresh normal mock and client. Sign in as Linh, open **Hội thoại**, and start a conversation with the message and booking request in [the conversation contract](docs/api/03-conversations.md): Tốt nghiệp, Trang điểm, 24/10/2026 at 09:00.
+2. Sign in as Thảo and open **Hội thoại studio**. Select the new conversation, reply, then use **Kiểm tra lịch**. The UI should report Mai's 08:00–12:00 conflict and offer makeup 13:00–14:00 with the shoot 14:00–16:00 in Phòng B. Use **Gửi lý do trùng lịch cho khách**, apply the alternative, check again, and send the proposal.
+3. Before Linh responds, confirm **Tạo booking** is disabled and explains that customer agreement is required. The server independently rejects a premature `POST /api/bookings` with `409 AGREEMENT_REQUIRED`.
+4. Sign in as Linh, refresh the conversation, and choose **Đồng ý**. As Thảo, refresh it; the booking button should now be enabled. Create the booking and expect **GS-1024**, `PENDING_DEPOSIT`, total 1,800,000 VND, deposit 540,000 VND, and balance 1,260,000 VND.
+5. To hand the pending booking to Hoàng for the deposit UI check, use the same running normal mock. The mock deposit endpoint is `POST /api/bookings/GS-1024/payments` with Linh's Bearer token and `{"kind":"DEPOSIT"}`. It creates a test attempt for 540,000 VND; this is not a real payment. The checkout return can be settled with the matching `demo-pay-<id>-succeeded` or `demo-pay-<id>-failed` token documented in [the payment contract](docs/api/09-payments.md). Do not settle the attempt before Hoàng tests the pending-payment UI.
+6. To check stale decisions, have Thảo replace a pending proposal after Linh loaded it. Linh's next decision should return `409 PROPOSAL_NOT_PENDING`; the screen should explain the change and reload the current proposal.
 
 ## Not done
 
-The November 27 branch baseline has no `mock/server.mjs` or conversation, proposal, and booking handlers. Starting the integrated mock returns `MODULE_NOT_FOUND`. The full course check and browser checks against Phúc's integrated service depend on that entry point, the handlers below, and the seeded `conv-1023` and booking sequence in the contract.
+The integrated mock and Admin conversation flow are implemented on the PA#3 feature branches. `node --test mock/server.test.mjs` covers the fresh conversation-to-booking flow, the pre-agreement `409 AGREEMENT_REQUIRED` guard, payment attempts, and deposit resource rechecks. Hoàng's customer booking/payment UI remains a separate handoff; do not claim a browser payment check until that UI is integrated and exercised.
 
 | Endpoint | Expected on the integrated mock | Observed at the branch baseline |
 | --- | --- | --- |
-| `GET /api/conversations` | `200 {items}` filtered to the Customer | Conversation handler and HTTP entry point absent |
-| `POST /api/conversations` | `201 {conversation}` with the new message and optional booking request | Conversation handler and HTTP entry point absent |
-| `GET /api/conversations/:conversationId` | `200 {conversation}` for its owner, `404 NOT_FOUND` for a missing or unowned record | Conversation handler and HTTP entry point absent |
-| `POST /api/conversations/:conversationId/messages` | `201 {conversation}` with the appended message | Conversation handler and HTTP entry point absent |
-| `POST /api/conversations/:conversationId/proposals` | `201 {conversation}` with the current pending proposal | Proposal handler and HTTP entry point absent |
-| `POST /api/conversations/:conversationId/proposals/:proposalId/decision` | `200 {conversation}` with the decision, or `409 PROPOSAL_NOT_PENDING` for a stale proposal | Proposal handler and HTTP entry point absent |
-| `POST /api/bookings` | `409 AGREEMENT_REQUIRED` after decline, `201 {booking}` after acceptance | Booking handler and HTTP entry point absent |
+| G7–G9 Customer booking and payment pages | Booking list/detail, mock deposit checkout and gallery flow | API contract and integrated mock are available; Hoàng's UI route integration and browser verification remain pending |
+| Browser handoff | End-to-end Admin create → Customer accept → Admin booking → Customer deposit test | API tests pass; browser verification on the integrated UI remains to be run |
 
 The Admin, Staff, and Superadmin features and G7–G9 routes are scheduled for the November 29 route integration.
