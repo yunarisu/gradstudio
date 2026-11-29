@@ -1,0 +1,78 @@
+.catalog-hero {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.catalog-intro { display: grid; gap: var(--space-4); }
+.catalog-intro h1 { max-width: 12ch; font-size: clamp(2.75rem, 7vw, 5.8rem); letter-spacing: -.035em; }
+.catalog-intro h1 em { color: var(--accent); font-weight: 400; }
+.catalog-intro > p { max-width: 32rem; }
+
+.catalog-hero-image {
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  object-position: center 56%;
+  border-radius: min(24vw, 10rem) min(24vw, 10rem) var(--radius) var(--radius);
+  background: #e7d7b8;
+}
+
+.catalog-section {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-8) 0;
+  border-top: 1px solid var(--line);
+}
+
+.catalog-section + .catalog-section { margin-top: var(--space-8); }
+.catalog-grid { display: grid; gap: var(--space-4); }
+
+.catalog-service {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.catalog-service img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .375rem;
+}
+
+.catalog-service h3 {
+  font: 1.75rem/1.15 var(--display-font);
+}
+
+.catalog-service-intro,
+.catalog-service-section { display: grid; gap: var(--space-2); }
+.catalog-service-section { padding-top: var(--space-3); border-top: 1px solid var(--line); }
+
+.catalog-package-list,
+.catalog-extras {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog-package-list li { display: grid; gap: var(--space-1); }
+.catalog-price { color: var(--accent); font-size: 1.25rem; font-weight: 700; }
+.catalog-extras li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.catalog-review { display: grid; align-content: start; gap: var(--space-2); }
+.catalog-review small { display: block; }
+.catalog-review blockquote { font: 1.35rem/1.4 var(--display-font); }
+.catalog-rating { color: var(--accent); font-weight: 700; }
+
+@media (min-width: 768px) {
+  .catalog-hero { grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: var(--space-8); }
+  .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .catalog-hero { padding-bottom: 3rem; }
+  .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+}
