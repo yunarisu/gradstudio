@@ -154,3 +154,17 @@ Changed: Added the Admin conversation list and detail screens, replies, availabi
 Rejected: None.
 
 By hand: Browser-tested the Linh and Thảo flow, including the 09:00 conflict (Mai busy 08:00–12:00), the alternative schedule, customer acceptance, and booking creation. Verified GS-1024 is `PENDING_DEPOSIT` / `UNPAID` with a total of 1,800,000 VND, deposit of 540,000 VND, and balance of 1,260,000 VND. `npm run build` passed; `node --test mock/server.test.mjs` passed 4/4 tests. Checked for horizontal overflow at 360, 768, and 1280 px. No payment attempt was created; the running mock was left ready for Hoàng.
+
+### 2026-11-29 — Admin operations and final-flow integration
+
+Tool: Codex (GPT-6)
+
+Asked for: Hoàn tất xem trạng thái thanh toán, kiểm tra trùng khi đổi lịch, hủy booking và gắn liên kết tệp cuối. Hoàn tất tạo tài khoản Admin, sửa giờ mở cửa và thời gian nhắc lịch. Thử tài khoản mới với Tài và luồng nhận ảnh với Hoàng.
+
+Kept: The Admin booking and Superadmin account/settings screens on `tasks/pa3-final-flow-integration`. Booking details show payment states, and the schedule editor checks availability before save and shows resource-specific conflicts. Superadmins can create Admin accounts and update studio hours and reminder lead time.
+
+Changed: Added the Admin booking list/detail routes and navigation, plus the Superadmin accounts and settings pages. The pages call the existing documented mock endpoints.
+
+Rejected: None.
+
+By hand: `npm run build` passed with non-blocking React Router module-directive warnings. `node --test mock/server.test.mjs` passed 4/4 tests, including Admin account creation and sign-in, booking cancellation and rescheduling conflict checks, image upload/selection, balance payment, final-link attachment, and delivery receipt. In the local browser, created and signed in as a new mock Admin; saved closing time 19:00 and reminder lead time 36 hours; checked payment status, the conflict with Tuấn and Phòng B, and cancellation of fixture GS-1022. No horizontal overflow was found at 360, 768, or 1280 px, and the browser console had no errors or warnings. These were local mock checks, not a live cross-check with Tài or Hoàng; the Customer/Staff photo-flow UI was not present on this branch.
