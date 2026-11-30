@@ -42,7 +42,13 @@ export function ConversationsPage() {
         <section className="panel stack" aria-labelledby="conversation-list-title">
           <h2 id="conversation-list-title">Các cuộc trao đổi</h2>
           {loading && <Loading>Đang tải hội thoại…</Loading>}
-          {error && <LoadError error={error} message="Không tải được danh sách hội thoại." onRetry={retry} />}
+          {error && (
+            <LoadError
+              error={error}
+              message="Không tải được danh sách hội thoại."
+              onRetry={retry}
+            />
+          )}
           {data && <ConversationList items={data.items} />}
         </section>
         <NewConversationForm catalog={catalog} />

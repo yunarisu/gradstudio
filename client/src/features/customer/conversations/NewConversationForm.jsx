@@ -43,7 +43,9 @@ export function NewConversationForm({ catalog }) {
   }
 
   function changeExtra(id, checked) {
-    setExtraIds((selected) => checked ? [...selected, id] : selected.filter((value) => value !== id));
+    setExtraIds((selected) =>
+      checked ? [...selected, id] : selected.filter((value) => value !== id),
+    );
     setErrors((current) => ({ ...current, extraIds: '' }));
   }
 
@@ -60,8 +62,10 @@ export function NewConversationForm({ catalog }) {
       const preferredStartAt = toStudioTimestamp(preferredStart);
       if (!service) nextErrors.serviceId = 'Chọn một dịch vụ trong danh mục.';
       if (!preferredStartAt) nextErrors.preferredStartAt = 'Chọn ngày và giờ hợp lệ.';
-      if (new Set(extraIds).size !== extraIds.length
-        || (service && extraIds.some((id) => !service.extras.some((extra) => extra.id === id)))) {
+      if (
+        new Set(extraIds).size !== extraIds.length ||
+        (service && extraIds.some((id) => !service.extras.some((extra) => extra.id === id)))
+      ) {
         nextErrors.extraIds = 'Chọn các dịch vụ bổ sung của loại chụp này.';
       }
       body.bookingRequest = { serviceId, preferredStartAt, extraIds };
@@ -74,7 +78,10 @@ export function NewConversationForm({ catalog }) {
     void submit('create', async (signal) => {
       try {
         const { conversation } = await request(conversationsEndpoint, {
-          protected: true, method: 'POST', body, signal,
+          protected: true,
+          method: 'POST',
+          body,
+          signal,
         });
         if (!signal.aborted) navigate(customerConversationPath(conversation.id));
       } catch (error) {
@@ -93,8 +100,13 @@ export function NewConversationForm({ catalog }) {
         <div className="field">
           <label htmlFor="new-message">Tin nhắn</label>
           <textarea
-            id="new-message" name="message" rows={4} required readOnly={busy}
-            value={message} onChange={(event) => setMessage(event.target.value)}
+            id="new-message"
+            name="message"
+            rows={4}
+            required
+            readOnly={busy}
+            value={message}
+            onChange={(event) => setMessage(event.target.value)}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? 'new-message-error' : undefined}
           />
@@ -102,9 +114,13 @@ export function NewConversationForm({ catalog }) {
         </div>
         <label className="checkbox-option">
           <input
-            type="checkbox" checked={includeBooking} disabled={busy}
+            type="checkbox"
+            checked={includeBooking}
+            disabled={busy}
             aria-controls={includeBooking ? 'request-fields' : undefined}
-            aria-describedby={includeBooking && errors.bookingRequest ? 'booking-request-error' : undefined}
+            aria-describedby={
+              includeBooking && errors.bookingRequest ? 'booking-request-error' : undefined
+            }
             onChange={(event) => setIncludeBooking(event.target.checked)}
           />
           <span>Thêm yêu cầu đặt lịch</span>
@@ -114,7 +130,11 @@ export function NewConversationForm({ catalog }) {
             <FieldError id="booking-request-error">{errors.bookingRequest}</FieldError>
             {catalog.loading && <Loading>Đang tải các loại chụp…</Loading>}
             {catalog.error && (
-              <LoadError error={catalog.error} message="Không tải được các loại chụp." onRetry={catalog.retry} />
+              <LoadError
+                error={catalog.error}
+                message="Không tải được các loại chụp."
+                onRetry={catalog.retry}
+              />
             )}
             {catalog.data && !services.length && (
               <p className="muted">Chưa có dịch vụ để chọn. Bạn vẫn có thể gửi riêng tin nhắn.</p>
@@ -123,13 +143,21 @@ export function NewConversationForm({ catalog }) {
               <div className="field">
                 <label htmlFor="request-service">Loại chụp</label>
                 <select
-                  id="request-service" name="serviceId" required disabled={busy}
-                  value={serviceId} onChange={changeService}
+                  id="request-service"
+                  name="serviceId"
+                  required
+                  disabled={busy}
+                  value={serviceId}
+                  onChange={changeService}
                   aria-invalid={Boolean(errors.serviceId)}
                   aria-describedby={errors.serviceId ? 'request-service-error' : undefined}
                 >
                   <option value="">Chọn loại chụp</option>
-                  {services.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+                  {services.map(({ id, name }) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
+                  ))}
                 </select>
                 <FieldError id="request-service-error">{errors.serviceId}</FieldError>
               </div>
@@ -137,30 +165,49 @@ export function NewConversationForm({ catalog }) {
             <div className="field">
               <label htmlFor="preferred-start">Ngày giờ mong muốn</label>
               <input
-                id="preferred-start" name="preferredStartAt" type="datetime-local" required readOnly={busy}
-                value={preferredStart} onChange={(event) => setPreferredStart(event.target.value)}
+                id="preferred-start"
+                name="preferredStartAt"
+                type="datetime-local"
+                required
+                readOnly={busy}
+                value={preferredStart}
+                onChange={(event) => setPreferredStart(event.target.value)}
                 aria-invalid={Boolean(errors.preferredStartAt)}
-                aria-describedby={errors.preferredStartAt ? 'studio-time request-start-error' : 'studio-time'}
+                aria-describedby={
+                  errors.preferredStartAt ? 'studio-time request-start-error' : 'studio-time'
+                }
               />
-              <p className="muted" id="studio-time">Giờ Việt Nam (UTC+7)</p>
+              <p className="muted" id="studio-time">
+                Giờ Việt Nam (UTC+7)
+              </p>
               <FieldError id="request-start-error">{errors.preferredStartAt}</FieldError>
             </div>
             {service && (
               <fieldset
-                className="field extra-options" disabled={busy}
+                className="field extra-options"
+                disabled={busy}
                 aria-invalid={Boolean(errors.extraIds)}
                 aria-describedby={errors.extraIds ? 'request-extras-error' : undefined}
               >
                 <legend>Dịch vụ bổ sung</legend>
-                {service.extras.length ? service.extras.map(({ id, name, price }) => (
-                  <label className="checkbox-option" key={id}>
-                    <input
-                      type="checkbox" name="extraIds" value={id} checked={extraIds.includes(id)}
-                      onChange={(event) => changeExtra(id, event.target.checked)}
-                    />
-                    <span>{name} · {formatVnd(price)}</span>
-                  </label>
-                )) : <p className="muted">Loại chụp này chưa có dịch vụ bổ sung.</p>}
+                {service.extras.length ? (
+                  service.extras.map(({ id, name, price }) => (
+                    <label className="checkbox-option" key={id}>
+                      <input
+                        type="checkbox"
+                        name="extraIds"
+                        value={id}
+                        checked={extraIds.includes(id)}
+                        onChange={(event) => changeExtra(id, event.target.checked)}
+                      />
+                      <span>
+                        {name} · {formatVnd(price)}
+                      </span>
+                    </label>
+                  ))
+                ) : (
+                  <p className="muted">Loại chụp này chưa có dịch vụ bổ sung.</p>
+                )}
                 <FieldError id="request-extras-error">{errors.extraIds}</FieldError>
               </fieldset>
             )}

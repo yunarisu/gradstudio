@@ -23,23 +23,23 @@ node checks/g9-media-check.cjs
 
 Run the second command on the same instance after the first. Both exited 0: 11 main checks plus 3 additional checks, **14 PASS / 0 FAIL** (12 browser checks and 2 HTTP setup/Admin items). These are automated local Edge checks, not manual team testing or GitHub Actions. [Main results](../../../../../checks/g9-browser-results.json), [media results](../../../../../checks/g9-media-results.json).
 
-| Case | Status | Evidence and boundary |
-| --- | --- | --- |
-| GS-1023 save 30, reject the 31st, reload exact IDs | PASS | Customer browser; real mock selection API |
-| Unselect/replace an image, failed save retains draft, retry saves | PASS | Browser; network disabled only for the failed write |
-| Unsaved changes prevent BALANCE action | PASS | Disabled payment action checked before saving |
-| Empty gallery | PASS | Real GS-1024 before Staff upload |
-| GS-1024 creation, deposit and first upload | PASS | HTTP setup using Linh, Thảo and Tuấn accounts; real endpoints, first upload preview-1 |
-| BALANCE failure → remaining debt → retry success | PASS | Customer UI through unchanged G7 checkout/return; 1,260,000 VND from API; two payment POSTs, one per attempt |
-| Fully paid but no final URL | PASS | Customer UI displays studio handoff waiting state |
-| Admin final link | PASS | HTTP PUT as Thảo, not Admin UI; `/assets/graduation.svg` local fixture |
-| Receive and reload completed | PASS | Customer UI POST receive; API-confirmed COMPLETED remains after reload |
-| customer2 opens Linh gallery | PASS | 404 booking message, no private image rendered |
-| Keyboard checkbox | PASS | Space unchecks a labeled selected image |
-| 360/768/1280 layout | PASS | No horizontal overflow; labels/links/buttons at least 44px tall, body 16px; screenshots visually inspected |
-| Private image error/retry | PASS | Browser blocks only file request, inline retry loads real mock image |
-| Blob cleanup on navigation | PASS | All created gallery URLs revoked |
-| Router integration on feature branch | BLOCKED | Tài applies the handoff patch |
+| Case                                                              | Status  | Evidence and boundary                                                                                        |
+| ----------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| GS-1023 save 30, reject the 31st, reload exact IDs                | PASS    | Customer browser; real mock selection API                                                                    |
+| Unselect/replace an image, failed save retains draft, retry saves | PASS    | Browser; network disabled only for the failed write                                                          |
+| Unsaved changes prevent BALANCE action                            | PASS    | Disabled payment action checked before saving                                                                |
+| Empty gallery                                                     | PASS    | Real GS-1024 before Staff upload                                                                             |
+| GS-1024 creation, deposit and first upload                        | PASS    | HTTP setup using Linh, Thảo and Tuấn accounts; real endpoints, first upload preview-1                        |
+| BALANCE failure → remaining debt → retry success                  | PASS    | Customer UI through unchanged G7 checkout/return; 1,260,000 VND from API; two payment POSTs, one per attempt |
+| Fully paid but no final URL                                       | PASS    | Customer UI displays studio handoff waiting state                                                            |
+| Admin final link                                                  | PASS    | HTTP PUT as Thảo, not Admin UI; `/assets/graduation.svg` local fixture                                       |
+| Receive and reload completed                                      | PASS    | Customer UI POST receive; API-confirmed COMPLETED remains after reload                                       |
+| customer2 opens Linh gallery                                      | PASS    | 404 booking message, no private image rendered                                                               |
+| Keyboard checkbox                                                 | PASS    | Space unchecks a labeled selected image                                                                      |
+| 360/768/1280 layout                                               | PASS    | No horizontal overflow; labels/links/buttons at least 44px tall, body 16px; screenshots visually inspected   |
+| Private image error/retry                                         | PASS    | Browser blocks only file request, inline retry loads real mock image                                         |
+| Blob cleanup on navigation                                        | PASS    | All created gallery URLs revoked                                                                             |
+| Router integration on feature branch                              | BLOCKED | Tài applies the handoff patch                                                                                |
 
 Screenshots: [360](../../../../../screenshots/g9-360.png), [768](../../../../../screenshots/g9-768.png), [1280](../../../../../screenshots/g9-1280.png). The uploaded PNG is an existing long static-page screenshot used as a fixture; the thumbnail preserves its aspect ratio. The final file is a local SVG fixture, not delivered customer photography.
 

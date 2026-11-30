@@ -69,7 +69,7 @@ No additional decision is recorded at contract handoff. Add the post and its eff
 
 ## Libraries
 
-React and React DOM render the app, Vite provides the dev server and build, and React Router's BrowserRouter handles direct URLs and role navigation. The app uses plain CSS and PA#2's local illustrations.
+React and React DOM render the app, Vite provides the dev server and build, and React Router's BrowserRouter handles direct URLs and role navigation. The app uses plain CSS and PA#2's local illustrations. For CI quality checks, `@biomejs/biome` (`2.6.9` in `devDependencies`) runs formatting verification (`format:check`) and recommended lint checks (`lint`) without runtime dependencies, and `test:ci` uses Node's built-in `node:test` runner with no extra test library.
 
 ## Shared client
 
