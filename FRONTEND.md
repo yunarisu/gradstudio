@@ -41,26 +41,26 @@ To verify the built app from `client/`, run `npm run build` and `npx vite previe
 
 ## Routes
 
-The client registers the catalogue, sign-in, the four role homes, Customer conversation routes, and Admin conversation list/detail routes. Remaining role-specific routes are listed as planned features. A protected URL opened while signed out is saved for return after sign-in with the appropriate role.
+The client registers all G1–G11 routes in `client/src/app/AppRouter.jsx` across the public catalogue, sign-in, Customer, Admin, Staff, and Superadmin role groups. A protected URL opened while signed out is saved for return after sign-in with the appropriate role.
 
 | Browser URL | Role | Flow | API calls and prerequisites |
 | --- | --- | --- | --- |
 | `/` | Public | G1 | `GET /api/catalog` |
 | `/sign-in` | Public | G2 | `POST /api/auth/login` |
-| `/customer` | Customer | G2/G7 | Customer home links to conversations. G7 adds `GET /api/reminders`. |
+| `/customer` | Customer | G2/G7 | Customer home links to conversations and bookings, and loads `GET /api/reminders`. |
 | `/customer/conversations` | Customer | G3 | `GET /api/catalog`, `GET /api/conversations`, `POST /api/conversations` |
 | `/customer/conversations/conv-1023` | Customer | G3/G6 | `GET /api/conversations/:conversationId`, `GET /api/catalog` to display service and package names, `POST /api/conversations/:conversationId/messages`, `POST /api/conversations/:conversationId/proposals/:proposalId/decision` when a proposal is pending |
 | `/customer/bookings` | Customer | G7 | `GET /api/bookings` |
-| `/customer/bookings/GS-1023` | Customer | G7/G9 | `GET /api/bookings/:bookingId`, `POST /api/bookings/:bookingId/payments` when the charge is available |
+| `/customer/bookings/GS-1023` | Customer | G7/G9 | `GET /api/bookings/:bookingId`, `POST /api/bookings/:bookingId/payments` when the charge is available, links to `/customer/bookings/:bookingId/gallery` |
 | `/customer/bookings/GS-1023/gallery` | Customer | G9 | `GET /api/bookings/:bookingId`, `GET /api/bookings/:bookingId/previews`, `GET /api/bookings/:bookingId/previews/:previewId/file`, `PUT /api/bookings/:bookingId/selection`, `POST /api/bookings/:bookingId/payments`, `POST /api/bookings/:bookingId/receive` when ready |
-| `/payments/test/pay-1` | Customer | G7/G9 | `GET /api/payments/:paymentId`. Requires an attempt created by the booking payment action. Show a message if opened before that action. |
-| `/payments/return?paymentId=pay-1&resultToken=demo-pay-1-succeeded` | Customer | G7/G9 | `GET /api/payments/:paymentId`, `POST /api/payments/:paymentId/result`. Requires a checkout attempt and its provider result. Show a message when the prerequisites are missing. |
+| `/payments/test/pay-1` (or `/payments/test` missing-ID fallback) | Customer | G7/G9 | `GET /api/payments/:paymentId`. Requires an attempt created by the booking payment action. Shows a fallback message if opened without an ID or before that action. |
+| `/payments/return?paymentId=pay-1&resultToken=demo-pay-1-succeeded` | Customer | G7/G9 | `GET /api/payments/:paymentId`, `POST /api/payments/:paymentId/result`. Requires a checkout attempt and its provider result. Shows a fallback message when the prerequisites are missing. |
 | `/admin/conversations` | Admin | G2/G4 | `GET /api/conversations`; filter by all four conversation statuses. |
 | `/admin/conversations/conv-1023` | Admin | G4–G6 | `GET /api/conversations/:conversationId`, `GET /api/catalog`, `GET /api/resources`, `POST /api/availability/check`, `POST /api/conversations/:conversationId/messages`, `POST /api/conversations/:conversationId/proposals`, `POST /api/bookings` only after the current proposal is accepted |
 | `/admin/bookings` | Admin | G10 | `GET /api/bookings` |
 | `/admin/bookings/GS-1023` | Admin | G10 | `GET /api/bookings/:bookingId`, `GET /api/resources`, `POST /api/availability/check`, `PATCH /api/bookings/:bookingId/schedule`, `POST /api/bookings/:bookingId/cancel`, `PUT /api/bookings/:bookingId/final-link` when eligible |
-| `/staff/jobs` | Staff | G2/G8 | Role landing for G2. G8 adds `GET /api/jobs`, `PATCH /api/jobs/:jobId`, `GET /api/bookings/:bookingId/previews`, `GET /api/bookings/:bookingId/previews/:previewId/file`, and `POST /api/bookings/:bookingId/previews` when assigned. |
-| `/superadmin/admins` | Superadmin | G2/G11 | Role landing for G2. G11 adds `GET /api/admin-accounts` and `POST /api/admin-accounts`. |
+| `/staff/jobs` | Staff | G8 | `GET /api/jobs`, `PATCH /api/jobs/:jobId`, `GET /api/bookings/:bookingId/previews`, `GET /api/bookings/:bookingId/previews/:previewId/file`, and `POST /api/bookings/:bookingId/previews` when assigned (optional `?bookingId=...` query opens that booking's gallery). |
+| `/superadmin/admins` | Superadmin | G11 | `GET /api/admin-accounts`, `POST /api/admin-accounts` |
 | `/superadmin/settings` | Superadmin | G11 | `GET /api/settings`, `PUT /api/settings` |
 
 ## Product owner decisions
@@ -97,11 +97,10 @@ React and React DOM render the app, Vite provides the dev server and build, and 
 
 ## Not done
 
-The integrated mock and Admin conversation flow are implemented on the PA#3 feature branches. `node --test mock/server.test.mjs` covers the fresh conversation-to-booking flow, the pre-agreement `409 AGREEMENT_REQUIRED` guard, payment attempts, and deposit resource rechecks. Hoàng's customer booking/payment UI remains a separate handoff; do not claim a browser payment check until that UI is integrated and exercised.
+All G1–G11 routes are integrated into `client/src/app/AppRouter.jsx` and wired to `mock/server.mjs`. Remaining PA#3 scope boundaries:
 
-| Endpoint | Expected on the integrated mock | Observed at the branch baseline |
+| Area | PA#3 boundary | Status |
 | --- | --- | --- |
-| G7–G9 Customer booking and payment pages | Booking list/detail, mock deposit checkout and gallery flow | API contract and integrated mock are available; Hoàng's UI route integration and browser verification remain pending |
-| Browser handoff | End-to-end Admin create → Customer accept → Admin booking → Customer deposit test | API tests pass; browser verification on the integrated UI remains to be run |
-
-The Admin, Staff, and Superadmin features and G7–G9 routes are scheduled for the November 29 route integration.
+| Backend persistence & external services | `mock/server.mjs` holds an in-memory store seeded from `mock/data/*.json` on startup, uses simulated payment checkout/return (`PAYMENT_MODE`), and models reminder emails without sending real mail (`EMAIL_MODE`). | Expected PA#3 mock scope; real backend persistence belongs to PA#4. |
+| Client unit test coverage | `npm run test:ci` runs 10 `node:test` cases against the shared API request layer (`client/src/shared/api/request.js`); React DOM rendering is verified through automated browser checks rather than unit tests. | `test:ci` passes 10/10; live route integration verified against `MOCK_MODE=normal node mock/server.mjs`. |
+| Remote GitHub Actions CI | Local `format:check`, `lint`, `test:ci`, and `build` ran cleanly on `tasks/pa3-tai-route-integration`; remote GitHub Actions runs on push/PR. | Pending push/PR to `main`. |
