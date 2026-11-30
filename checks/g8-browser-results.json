@@ -1,0 +1,445 @@
+{
+  "date": "2026-11-30T08:10:50.145Z",
+  "baseCommit": "ebc161974f6f54a5940284aa62758ec079991016",
+  "integration": "checks/g8-router-handoff.patch applied only in temporary worktree",
+  "javascript": true,
+  "checks": [
+    {
+      "name": "Empty Staff jobs",
+      "status": "PASS",
+      "evidence": "Công việc được giao\n\nLịch làm việc theo giờ Việt Nam. Chọn công việc để cập nhật tiến độ và tải ảnh của booking được phân công.\n\nChưa có công việc được phân công."
+    },
+    {
+      "name": "HTTP SETUP only: GS-1024 deposited",
+      "status": "PASS",
+      "evidence": "Conversation → proposal → ACCEPT → booking → DEPOSIT → successful callback"
+    },
+    {
+      "name": "Mai assigned makeup 13–14",
+      "status": "PASS",
+      "evidence": "Công việc được giao\n\nLịch làm việc theo giờ Việt Nam. Chọn công việc để cập nhật tiến độ và tải ảnh của booking được phân công.\n\nTrang điểm · GS-1024\n\n13:00 · 24/10/2026 – 14:00 · 24/10/2026\n\nĐịa điểm: Tại studio\n\nTiến độ: Được phân công\n\nBắt đầu công việc\nHoàn thành công việc\nẢnh của GS-1024"
+    },
+    {
+      "name": "API rejects stale backwards progress",
+      "status": "PASS",
+      "evidence": "HTTP setup changes Mai job to DONE; browser PATCH IN_PROGRESS gets real 409, displays reason and preserves previous ASSIGNED"
+    },
+    {
+      "name": "Tuan assigned shoot 14–16 in room B",
+      "status": "PASS",
+      "evidence": "Công việc được giao\n\nLịch làm việc theo giờ Việt Nam. Chọn công việc để cập nhật tiến độ và tải ảnh của booking được phân công.\n\nChụp ảnh · GS-1024\n\n14:00 · 24/10/2026 – 16:00 · 24/10/2026\n\nĐịa điểm: Phòng B\n\nTiến độ: Được phân công\n\nBắt đầu công việc\nHoàn thành công việc\nẢnh của GS-1024"
+    },
+    {
+      "name": "Progress persisted and duplicate submission blocked",
+      "status": "PASS",
+      "evidence": "One PATCH IN_PROGRESS; API response and reload agree"
+    },
+    {
+      "name": "Upload first preview and render private image after reload",
+      "status": "PASS",
+      "evidence": "preview-1, blob URL, naturalWidth > 0"
+    },
+    {
+      "name": "Reject wrong.txt",
+      "status": "PASS",
+      "evidence": "Adjacent field error, focus on input, no POST and still one preview"
+    },
+    {
+      "name": "Reject empty.png",
+      "status": "PASS",
+      "evidence": "Adjacent field error, focus on input, no POST and still one preview"
+    },
+    {
+      "name": "Reject large.png",
+      "status": "PASS",
+      "evidence": "Adjacent field error, focus on input, no POST and still one preview"
+    },
+    {
+      "name": "Exactly 5 MiB accepted",
+      "status": "PASS",
+      "evidence": "5242880 byte PNG → preview-2; actual image rendered"
+    },
+    {
+      "name": "Responsive 360/768/1280",
+      "status": "PASS",
+      "evidence": "No horizontal overflow; all measured controls >=44px; body 16px"
+    },
+    {
+      "name": "Keyboard navigation",
+      "status": "PASS",
+      "evidence": {
+        "text": "Tải ảnh lên",
+        "outline": "3px"
+      }
+    },
+    {
+      "name": "Object URL cleanup",
+      "status": "PASS",
+      "evidence": "All gallery blob URLs revoked when closing gallery"
+    },
+    {
+      "name": "Failed PATCH preserves progress",
+      "status": "PASS",
+      "evidence": "Offline network failure displays reason; remains IN_PROGRESS"
+    },
+    {
+      "name": "Jobs read error, retry and loading",
+      "status": "PASS",
+      "evidence": "Blocked only GET jobs; visible error/retry → loading → real API DONE"
+    },
+    {
+      "name": "Media transport",
+      "status": "PASS",
+      "evidence": "Private image GETs use Bearer; uploads use Bearer and browser-generated multipart boundary"
+    },
+    {
+      "name": "Staff role guard",
+      "status": "PASS",
+      "evidence": "Customer denied /staff/jobs"
+    }
+  ],
+  "responsive": [
+    {
+      "width": 360,
+      "scroll": 345,
+      "client": 345,
+      "targets": [
+        {
+          "label": "Hoàn thành công việc",
+          "height": 47.59375
+        },
+        {
+          "label": "Ảnh của GS-1024",
+          "height": 44
+        },
+        {
+          "label": "Đóng thư viện",
+          "height": 44
+        },
+        {
+          "label": "staff-file",
+          "height": 44
+        },
+        {
+          "label": "Tải ảnh lên",
+          "height": 47.59375
+        }
+      ],
+      "bodySize": "16px"
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "client": 753,
+      "targets": [
+        {
+          "label": "Hoàn thành công việc",
+          "height": 47.59375
+        },
+        {
+          "label": "Ảnh của GS-1024",
+          "height": 47.59375
+        },
+        {
+          "label": "Đóng thư viện",
+          "height": 44
+        },
+        {
+          "label": "staff-file",
+          "height": 44
+        },
+        {
+          "label": "Tải ảnh lên",
+          "height": 47.59375
+        }
+      ],
+      "bodySize": "16px"
+    },
+    {
+      "width": 1280,
+      "scroll": 1265,
+      "client": 1265,
+      "targets": [
+        {
+          "label": "Hoàn thành công việc",
+          "height": 47.59375
+        },
+        {
+          "label": "Ảnh của GS-1024",
+          "height": 47.59375
+        },
+        {
+          "label": "Đóng thư viện",
+          "height": 44
+        },
+        {
+          "label": "staff-file",
+          "height": 44
+        },
+        {
+          "label": "Tải ảnh lên",
+          "height": 47.59375
+        }
+      ],
+      "bodySize": "16px"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/catalog",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs/job-1",
+      "status": 409
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs/job-2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-2/file",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "status": 200
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "bearer": false,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog",
+      "bearer": false,
+      "contentType": ""
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "bearer": false,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:4173/api/jobs/job-1",
+      "bearer": true,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog",
+      "bearer": false,
+      "contentType": ""
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "bearer": false,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:4173/api/jobs/job-2",
+      "bearer": true,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "bearer": true,
+      "contentType": "multipart/form-data; boundary=----WebKitFormBoundaryC6vRddMqCoUob3TE"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "bearer": true,
+      "contentType": "multipart/form-data; boundary=----WebKitFormBoundaryj3nGHtDsaWhFWHaO"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-2/file",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:4173/api/jobs/job-2",
+      "bearer": true,
+      "contentType": "application/json"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/jobs",
+      "bearer": true,
+      "contentType": ""
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog",
+      "bearer": false,
+      "contentType": ""
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "bearer": false,
+      "contentType": "application/json"
+    }
+  ]
+}

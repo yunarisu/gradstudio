@@ -1,0 +1,23 @@
+diff --git a/client/src/app/AppRouter.jsx b/client/src/app/AppRouter.jsx
+index 909ccf3..b934e14 100644
+--- a/client/src/app/AppRouter.jsx
++++ b/client/src/app/AppRouter.jsx
+@@ -6,7 +6,8 @@ import { ConversationPage } from '../features/customer/conversations/Conversatio
+ import { AdminConversationsPage, AdminConversationPage } from '../features/admin/conversations/AdminConversations.jsx';
+ import { AdminBookingsPage, AdminBookingPage } from '../features/admin/bookings/AdminBookings.jsx';
+ import { SuperadminAccountsPage, SuperadminSettingsPage } from '../features/superadmin/SuperadminPages.jsx';
+-import { CustomerHome, RoleHome } from '../features/home/RoleHome.jsx';
++import { StaffJobsPage } from '../features/staff/StaffJobsPage.jsx';
++import { CustomerHome } from '../features/home/RoleHome.jsx';
+ import { useSession } from '../shared/session/SessionProvider.jsx';
+ import { AppLayout } from './AppLayout.jsx';
+ import { paths, roleHomePaths } from './paths.js';
+@@ -24,7 +25,7 @@ const roleScreens = {
+     { path: paths.adminBookings, element: <AdminBookingsPage /> },
+     { path: paths.adminBooking, element: <AdminBookingPage /> },
+   ],
+-  staff: [{ path: paths.staffHome, element: <RoleHome title="Công việc được giao" /> }],
++  staff: [{ path: paths.staffHome, element: <StaffJobsPage /> }],
+   superadmin: [
+     { path: paths.superadminHome, element: <SuperadminAccountsPage /> },
+     { path: paths.superadminSettings, element: <SuperadminSettingsPage /> },

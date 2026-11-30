@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-30T08:16:12.138Z",
+  "baseCommit": "ebc161974f6f54a5940284aa62758ec079991016",
+  "integration": "checks/g8-router-handoff.patch applied only in temporary worktree",
+  "javascript": true,
+  "checks": [
+    {
+      "name": "A to B while A pending, including late A response",
+      "status": "PASS",
+      "evidence": {
+        "events": [
+          {
+            "path": "/api/bookings/QA-A/previews",
+            "bearer": true
+          },
+          {
+            "path": "/api/bookings/QA-A/previews/photo/file",
+            "bearer": true
+          },
+          {
+            "aborted": "QA-A"
+          },
+          {
+            "path": "/api/bookings/QA-B/previews",
+            "bearer": true
+          },
+          {
+            "path": "/api/bookings/QA-B/previews/photo/file",
+            "bearer": true
+          },
+          {
+            "lateResponse": "QA-A",
+            "signalAborted": true
+          }
+        ],
+        "violations": [],
+        "displayed": [
+          "QA-B"
+        ]
+      }
+    },
+    {
+      "name": "Simulated image 401 after successful list and visible private image",
+      "status": "PASS",
+      "evidence": {
+        "session": null,
+        "privateImages": 0,
+        "loading": 0,
+        "account": false,
+        "revoked": [
+          "blob:http://127.0.0.1:4173/eb009a40-be80-4204-b27b-421ac2a986ed",
+          "blob:http://127.0.0.1:4173/77fdeeef-a9e3-4c44-af79-459a0799efbe"
+        ],
+        "events": [
+          {
+            "path": "/api/bookings/QA-A/previews",
+            "bearer": true
+          },
+          {
+            "path": "/api/bookings/QA-A/previews/photo/file",
+            "bearer": true
+          },
+          {
+            "aborted": "QA-A"
+          },
+          {
+            "path": "/api/bookings/QA-B/previews",
+            "bearer": true
+          },
+          {
+            "path": "/api/bookings/QA-B/previews/photo/file",
+            "bearer": true
+          },
+          {
+            "lateResponse": "QA-A",
+            "signalAborted": true
+          },
+          {
+            "path": "/api/bookings/QA-B/previews",
+            "bearer": true
+          },
+          {
+            "path": "/api/bookings/QA-B/previews/visible/file",
+            "bearer": true
+          },
+          {
+            "path": "/api/bookings/QA-B/previews/expired/file",
+            "bearer": true
+          },
+          {
+            "response": 401
+          }
+        ]
+      }
+    }
+  ],
+  "responsive": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:4173/api/auth/login",
+      "status": 200
+    }
+  ],
+  "setup": "Real normal mock login for Tuấn. Browser-only fetch fixtures QA-A/QA-B jobs, preview lists and PNG bytes; no real booking created. A delay intentionally ignores abort to deliver a late response. 401 is simulated at image fetch boundary. Built app and shared session/route guard are real."
+}
