@@ -3,8 +3,8 @@ export function getFieldErrors(error, aliases) {
 
   const fields = {};
   for (const [path, message] of Object.entries(error.fields ?? {})) {
-    const match = Object.keys(aliases).find((key) =>
-      path === key || path.startsWith(`${key}.`) || path.startsWith(`${key}[`),
+    const match = Object.keys(aliases).find(
+      (key) => path === key || path.startsWith(`${key}.`) || path.startsWith(`${key}[`),
     );
     if (match && typeof message === 'string') fields[aliases[match]] = message;
   }

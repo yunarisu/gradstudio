@@ -1,5 +1,9 @@
 import { FormError } from '../../../shared/Feedback.jsx';
-import { formatStudioClock, formatStudioDate, formatStudioDateTime } from '../../../shared/format.js';
+import {
+  formatStudioClock,
+  formatStudioDate,
+  formatStudioDateTime,
+} from '../../../shared/format.js';
 import { StatusBadge } from './StatusBadge.jsx';
 import { proposalStatuses } from './conversations.js';
 
@@ -22,12 +26,16 @@ export function BookingRequestCard({ bookingRequest, services }) {
         <div>
           <dt>Ngày giờ mong muốn</dt>
           <dd>
-            <time dateTime={bookingRequest.preferredStartAt}>{formatStudioDateTime(bookingRequest.preferredStartAt)}</time>
+            <time dateTime={bookingRequest.preferredStartAt}>
+              {formatStudioDateTime(bookingRequest.preferredStartAt)}
+            </time>
           </dd>
         </div>
         <div>
           <dt>Dịch vụ bổ sung</dt>
-          <dd><ExtraNames ids={bookingRequest.extraIds} service={service} /></dd>
+          <dd>
+            <ExtraNames ids={bookingRequest.extraIds} service={service} />
+          </dd>
         </div>
       </dl>
     </section>
@@ -47,9 +55,13 @@ function ProposalSchedule({ segments }) {
           <li key={kind}>
             <strong>{segmentLabels[kind] ?? kind}</strong>
             <p>
-              <time dateTime={startAt}>{sameDay ? formatStudioClock(startAt) : formatStudioDateTime(startAt)}</time>
+              <time dateTime={startAt}>
+                {sameDay ? formatStudioClock(startAt) : formatStudioDateTime(startAt)}
+              </time>
               {' – '}
-              <time dateTime={endAt}>{sameDay ? formatStudioClock(endAt) : formatStudioDateTime(endAt)}</time>
+              <time dateTime={endAt}>
+                {sameDay ? formatStudioClock(endAt) : formatStudioDateTime(endAt)}
+              </time>
             </p>
             {sameDay && <p className="muted">{formatStudioDate(startAt)}</p>}
           </li>
@@ -60,7 +72,9 @@ function ProposalSchedule({ segments }) {
 }
 
 export function ProposalCard({ proposal, bookingId, services, pending, error, onDecision }) {
-  const service = services.find((item) => item.packages.some(({ id }) => id === proposal.packageId));
+  const service = services.find((item) =>
+    item.packages.some(({ id }) => id === proposal.packageId),
+  );
   const packageInfo = service?.packages.find(({ id }) => id === proposal.packageId);
   const awaitingDecision = proposal.status === 'PENDING';
   const accepted = proposal.status === 'ACCEPTED';
@@ -79,7 +93,9 @@ export function ProposalCard({ proposal, bookingId, services, pending, error, on
         {proposal.extraIds.length > 0 && (
           <div>
             <dt>Dịch vụ bổ sung</dt>
-            <dd><ExtraNames ids={proposal.extraIds} service={service} /></dd>
+            <dd>
+              <ExtraNames ids={proposal.extraIds} service={service} />
+            </dd>
           </div>
         )}
       </dl>
@@ -99,10 +115,20 @@ export function ProposalCard({ proposal, bookingId, services, pending, error, on
         <>
           <FormError>{error}</FormError>
           <div className="actions">
-            <button className="button" type="button" onClick={() => onDecision('ACCEPT')} disabled={Boolean(pending)}>
+            <button
+              className="button"
+              type="button"
+              onClick={() => onDecision('ACCEPT')}
+              disabled={Boolean(pending)}
+            >
               {pending === 'ACCEPT' ? 'Đang gửi…' : 'Đồng ý'}
             </button>
-            <button className="button button-secondary" type="button" onClick={() => onDecision('DECLINE')} disabled={Boolean(pending)}>
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={() => onDecision('DECLINE')}
+              disabled={Boolean(pending)}
+            >
               {pending === 'DECLINE' ? 'Đang gửi…' : 'Từ chối'}
             </button>
           </div>

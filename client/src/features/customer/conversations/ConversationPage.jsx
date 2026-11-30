@@ -9,11 +9,17 @@ import { useSession } from '../../../shared/session/SessionProvider.jsx';
 import { useCatalog } from '../../catalog/catalog.js';
 import { BookingRequestCard, ProposalCard } from './ConversationSchedule.jsx';
 import { StatusBadge } from './StatusBadge.jsx';
-import { conversationEndpoint, conversationStatuses, messageError, proposalDecisionEndpoint } from './conversations.js';
+import {
+  conversationEndpoint,
+  conversationStatuses,
+  messageError,
+  proposalDecisionEndpoint,
+} from './conversations.js';
 import './conversations.css';
 
 function MessageList({ conversation }) {
-  if (!conversation.messages.length) return <p className="muted">Chưa có tin nhắn trong hội thoại này.</p>;
+  if (!conversation.messages.length)
+    return <p className="muted">Chưa có tin nhắn trong hội thoại này.</p>;
 
   return (
     <ol className="message-list" aria-label="Nội dung trao đổi">
@@ -57,7 +63,10 @@ function ConversationDetail({ id }) {
     void submit('message', async (signal) => {
       try {
         const updated = await request(`${conversationEndpoint(conversation.id)}/messages`, {
-          protected: true, method: 'POST', body: { text: trimmed }, signal,
+          protected: true,
+          method: 'POST',
+          body: { text: trimmed },
+          signal,
         });
         if (signal.aborted) return;
         detail.setData(updated);
@@ -84,7 +93,10 @@ function ConversationDetail({ id }) {
     void submit(decision, async (signal) => {
       try {
         const updated = await request(proposalDecisionEndpoint(conversation.id, proposal.id), {
-          protected: true, method: 'POST', body: { decision }, signal,
+          protected: true,
+          method: 'POST',
+          body: { decision },
+          signal,
         });
         if (!signal.aborted) detail.setData(updated);
       } catch (error) {
@@ -103,30 +115,53 @@ function ConversationDetail({ id }) {
   return (
     <div className="stack">
       <div className="conversation-heading">
-        <Link className="text-link" to={paths.customerConversations}>← Hội thoại của tôi</Link>
+        <Link className="text-link" to={paths.customerConversations}>
+          ← Hội thoại của tôi
+        </Link>
         <div className="panel-heading">
           <h1>
-            {detail.error?.status === 404
-              ? 'Không tìm thấy hội thoại'
-              : <>Hội thoại {conversation?.id}</>}
+            {detail.error?.status === 404 ? (
+              'Không tìm thấy hội thoại'
+            ) : (
+              <>Hội thoại {conversation?.id}</>
+            )}
           </h1>
-          {conversation && <StatusBadge status={conversation.status} labels={conversationStatuses} announce />}
+          {conversation && (
+            <StatusBadge status={conversation.status} labels={conversationStatuses} announce />
+          )}
         </div>
         {conversation && (
           <div className="actions">
-            <button className="button button-secondary" type="button" onClick={detail.retry} disabled={Boolean(pending)}>
+            <button
+              className="button button-secondary"
+              type="button"
+              onClick={detail.retry}
+              disabled={Boolean(pending)}
+            >
               Cập nhật hội thoại
             </button>
-            {proposal && <a className="text-link" href="#de-xuat">Xem đề xuất</a>}
+            {proposal && (
+              <a className="text-link" href="#de-xuat">
+                Xem đề xuất
+              </a>
+            )}
           </div>
         )}
       </div>
-      {decisionNotice && <p className="notice" role="status">{decisionNotice}</p>}
+      {decisionNotice && (
+        <p className="notice" role="status">
+          {decisionNotice}
+        </p>
+      )}
       {detail.loading && <Loading>Đang tải hội thoại…</Loading>}
       {detail.error && (
         <LoadError
           error={detail.error}
-          message={detail.error.status === 404 ? 'Hội thoại này không có trong danh sách của bạn.' : 'Không tải được hội thoại.'}
+          message={
+            detail.error.status === 404
+              ? 'Hội thoại này không có trong danh sách của bạn.'
+              : 'Không tải được hội thoại.'
+          }
           onRetry={detail.retry}
         />
       )}
@@ -142,8 +177,13 @@ function ConversationDetail({ id }) {
                 <div className="field">
                   <label htmlFor="follow-up">Tin nhắn mới</label>
                   <textarea
-                    id="follow-up" name="text" rows={3} required readOnly={Boolean(pending)}
-                    value={text} onChange={(event) => setText(event.target.value)}
+                    id="follow-up"
+                    name="text"
+                    rows={3}
+                    required
+                    readOnly={Boolean(pending)}
+                    value={text}
+                    onChange={(event) => setText(event.target.value)}
                     aria-invalid={Boolean(textError)}
                     aria-describedby={textError ? 'follow-up-error' : undefined}
                   />
@@ -161,16 +201,30 @@ function ConversationDetail({ id }) {
           {(bookingRequest || proposal || bookingId) && (
             <aside className="stack" aria-label="Thông tin đặt lịch">
               {catalog.error && (
-                <LoadError error={catalog.error} message="Không tải được tên dịch vụ và gói chụp." onRetry={catalog.retry} />
+                <LoadError
+                  error={catalog.error}
+                  message="Không tải được tên dịch vụ và gói chụp."
+                  onRetry={catalog.retry}
+                />
               )}
               {proposal && (
                 <ProposalCard
-                  proposal={proposal} bookingId={bookingId} services={services}
-                  error={decisionError} pending={pending} onDecision={decide}
+                  proposal={proposal}
+                  bookingId={bookingId}
+                  services={services}
+                  error={decisionError}
+                  pending={pending}
+                  onDecision={decide}
                 />
               )}
-              {bookingRequest && <BookingRequestCard bookingRequest={bookingRequest} services={services} />}
-              {bookingId && <p className="panel">Mã lịch hẹn <strong>{bookingId}</strong></p>}
+              {bookingRequest && (
+                <BookingRequestCard bookingRequest={bookingRequest} services={services} />
+              )}
+              {bookingId && (
+                <p className="panel">
+                  Mã lịch hẹn <strong>{bookingId}</strong>
+                </p>
+              )}
             </aside>
           )}
         </div>

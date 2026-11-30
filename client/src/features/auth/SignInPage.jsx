@@ -59,16 +59,24 @@ export function SignInPage() {
         <h1 id="sign-in-title">Đăng nhập</h1>
         <p className="muted">Đăng nhập vào tài khoản GradStudio của bạn.</p>
         {sessionExpired && (
-          <p className="notice" role="status">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</p>
+          <p className="notice" role="status">
+            Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.
+          </p>
         )}
       </div>
       <form className="panel stack" onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="email">Email</label>
           <input
-            id="email" name="email" type="email" autoComplete="username" required
-            value={email} onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined}
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="username"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
             readOnly={Boolean(pending)}
           />
           <FieldError id="email-error">{errors.email}</FieldError>
@@ -76,9 +84,15 @@ export function SignInPage() {
         <div className="field">
           <label htmlFor="password">Mật khẩu</label>
           <input
-            id="password" name="password" type="password" autoComplete="current-password" required
-            value={password} onChange={(event) => setPassword(event.target.value)}
-            aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? 'password-error' : undefined}
+            id="password"
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? 'password-error' : undefined}
             readOnly={Boolean(pending)}
           />
           <FieldError id="password-error">{errors.password}</FieldError>

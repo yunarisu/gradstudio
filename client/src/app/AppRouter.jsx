@@ -3,9 +3,15 @@ import { CatalogPage } from '../features/catalog/CatalogPage.jsx';
 import { SignInPage } from '../features/auth/SignInPage.jsx';
 import { ConversationsPage } from '../features/customer/conversations/ConversationsPage.jsx';
 import { ConversationPage } from '../features/customer/conversations/ConversationPage.jsx';
-import { AdminConversationsPage, AdminConversationPage } from '../features/admin/conversations/AdminConversations.jsx';
+import {
+  AdminConversationsPage,
+  AdminConversationPage,
+} from '../features/admin/conversations/AdminConversations.jsx';
 import { AdminBookingsPage, AdminBookingPage } from '../features/admin/bookings/AdminBookings.jsx';
-import { SuperadminAccountsPage, SuperadminSettingsPage } from '../features/superadmin/SuperadminPages.jsx';
+import {
+  SuperadminAccountsPage,
+  SuperadminSettingsPage,
+} from '../features/superadmin/SuperadminPages.jsx';
 import { CustomerHome, RoleHome } from '../features/home/RoleHome.jsx';
 import { useSession } from '../shared/session/SessionProvider.jsx';
 import { AppLayout } from './AppLayout.jsx';
@@ -38,8 +44,9 @@ function signInDestination(role, returnTo) {
   }
 
   const url = new URL(returnTo, window.location.origin);
-  const allowed = url.origin === window.location.origin
-    && roleScreens[role].some(({ path }) => matchPath(path, url.pathname));
+  const allowed =
+    url.origin === window.location.origin &&
+    roleScreens[role].some(({ path }) => matchPath(path, url.pathname));
 
   return allowed ? url.pathname + url.search + url.hash : home;
 }

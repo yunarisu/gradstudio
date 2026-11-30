@@ -1,5 +1,8 @@
 export class ApiError extends Error {
-  constructor(status, { code = 'REQUEST_FAILED', message = 'Không thể kết nối với studio.', fields = {} } = {}) {
+  constructor(
+    status,
+    { code = 'REQUEST_FAILED', message = 'Không thể kết nối với studio.', fields = {} } = {},
+  ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;

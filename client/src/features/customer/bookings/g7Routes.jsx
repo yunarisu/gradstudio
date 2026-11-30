@@ -1,4 +1,8 @@
-import { CustomerBookingHome, CustomerBookingsPage, CustomerBookingPage } from './CustomerBookings.jsx';
+import {
+  CustomerBookingHome,
+  CustomerBookingsPage,
+  CustomerBookingPage,
+} from './CustomerBookings.jsx';
 import { PaymentTestPage, PaymentReturnPage } from '../../payments/PaymentPages.jsx';
 import { bookingPaths } from './bookings.js';
 import { paths } from '../../../app/paths.js';

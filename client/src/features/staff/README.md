@@ -30,24 +30,24 @@ Run [the browser check](../../../../checks/g8-browser-check.cjs) from the reposi
 
 Final command `node checks/g8-browser-check.cjs`: exit 0, 18 PASS, 0 FAIL. [Machine-readable evidence](../../../../checks/g8-browser-results.json) separates HTTP setup from browser checks and records API response statuses and sanitized request metadata, without tokens.
 
-| Case | Result | Evidence source |
-| --- | --- | --- |
-| Fresh GS-1024 via conversation, accepted proposal, Admin booking and successful deposit | PASS | HTTP setup only |
-| Staff jobs empty before deposit | PASS | Browser |
-| Mai: makeup 13:00–14:00; Tuấn: shoot 14:00–16:00, Phòng B; no other staff's task | PASS | Browser |
-| Stale Mai state rejected by real 409; previous state retained, reason visible | PASS | Browser; HTTP setup advanced the server state |
-| Tuấn IN_PROGRESS; one PATCH while pending; persisted after reload | PASS | Browser |
-| Upload first PNG as preview-1; real blob image visible, including reload | PASS | Browser |
-| Wrong type, empty file, 5 MiB + 1 byte | PASS | Browser field error; no upload request; HTTP read confirms no new image |
-| Exactly 5 MiB PNG | PASS | Browser upload preview-2 and successful image decode |
-| 360/768/1280 layout and target sizes | PASS | Browser measurements and visually reviewed screenshots |
-| Keyboard Tab reaches upload button with visible focus | PASS | Browser |
-| Closing gallery revokes its object URLs | PASS | Browser URL lifecycle instrumentation |
-| Failed PATCH retains IN_PROGRESS | PASS | Browser network offline for the write |
-| GET jobs error → retry → loading → recovered current server state | PASS | Browser blocks only the jobs read, then restores it |
-| Bearer on private images; browser multipart boundary on upload | PASS | Browser network evidence |
-| Customer denied Staff route | PASS | Browser |
-| Feature route on the unpatched branch | BLOCKED | Tài must apply the router handoff |
+| Case                                                                                    | Result  | Evidence source                                                         |
+| --------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------- |
+| Fresh GS-1024 via conversation, accepted proposal, Admin booking and successful deposit | PASS    | HTTP setup only                                                         |
+| Staff jobs empty before deposit                                                         | PASS    | Browser                                                                 |
+| Mai: makeup 13:00–14:00; Tuấn: shoot 14:00–16:00, Phòng B; no other staff's task        | PASS    | Browser                                                                 |
+| Stale Mai state rejected by real 409; previous state retained, reason visible           | PASS    | Browser; HTTP setup advanced the server state                           |
+| Tuấn IN_PROGRESS; one PATCH while pending; persisted after reload                       | PASS    | Browser                                                                 |
+| Upload first PNG as preview-1; real blob image visible, including reload                | PASS    | Browser                                                                 |
+| Wrong type, empty file, 5 MiB + 1 byte                                                  | PASS    | Browser field error; no upload request; HTTP read confirms no new image |
+| Exactly 5 MiB PNG                                                                       | PASS    | Browser upload preview-2 and successful image decode                    |
+| 360/768/1280 layout and target sizes                                                    | PASS    | Browser measurements and visually reviewed screenshots                  |
+| Keyboard Tab reaches upload button with visible focus                                   | PASS    | Browser                                                                 |
+| Closing gallery revokes its object URLs                                                 | PASS    | Browser URL lifecycle instrumentation                                   |
+| Failed PATCH retains IN_PROGRESS                                                        | PASS    | Browser network offline for the write                                   |
+| GET jobs error → retry → loading → recovered current server state                       | PASS    | Browser blocks only the jobs read, then restores it                     |
+| Bearer on private images; browser multipart boundary on upload                          | PASS    | Browser network evidence                                                |
+| Customer denied Staff route                                                             | PASS    | Browser                                                                 |
+| Feature route on the unpatched branch                                                   | BLOCKED | Tài must apply the router handoff                                       |
 
 Screenshots: [360](../../../../screenshots/g8-360.png), [768](../../../../screenshots/g8-768.png), [1280](../../../../screenshots/g8-1280.png). The uploaded test image is the existing static booking-page screenshot, not a customer photograph. JavaScript was enabled for React acceptance; old PA2 JavaScript-disabled/static HTML checks do not describe this build.
 
