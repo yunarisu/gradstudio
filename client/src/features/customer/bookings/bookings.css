@@ -1,0 +1,9 @@
+.booking-list { list-style: none; margin: 0; padding: 0; }
+.booking-list > li + li { border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.booking-schedule { padding-left: var(--space-6); margin: 0; }
+.booking-schedule h3 { margin-bottom: var(--space-2); }
+.booking-status { color: var(--accent-dark); background: var(--pale); padding: var(--space-2) var(--space-3); border-radius: .25rem; }
+.booking-money { display: grid; gap: var(--space-3); }
+.booking-money > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.booking-money dd { font-weight: 700; }
+@media (min-width: 768px) { .booking-money { max-width: 40rem; } }
