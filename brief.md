@@ -139,4 +139,186 @@ và ghi riêng kết quả server.
 Trong lượt này chỉ thêm test và cập nhật phần minh chứng liên quan.
 Giữ package.json và lockfile để phối hợp với Tài. Không sửa assertion chỉ
 để làm xanh một lỗi thật. Chưa commit hoặc push.
+## Actual PA#3 G7 implementation request — 2026-11-30
+
+```text
+Tôi là Thái Hoàng. Hãy triển khai G7 – lịch chụp, nhắc lịch và đặt cọc
+của Customer – trên nhánh tasks/pa3-hoang-g7-ui.
+
+QA tại commit d477738 đã xác nhận API hoạt động qua HTTP. Lỗi trình duyệt
+đầu tiên: Linh đăng nhập được nhưng /customer/bookings hiện
+“Không tìm thấy trang” và chưa gọi GET /api/bookings.
+
+Đọc AGENTS.md, FRONTEND.md, docs/api/06-bookings.md, 09-payments.md,
+10-reminders.md, client/src/app/AppRouter.jsx và các màn Customer hiện có.
+Nếu HEAD mới hơn d477738, kiểm tra phần đã được đồng đội triển khai và
+chỉ bổ sung những gì còn thiếu. Dùng lại API client, session, role guard,
+CSS và quy ước tổ chức component hiện có.
+
+Hoàn thành các thao tác sau:
+1. Từ /customer, Linh thấy nhắc lịch từ API và có liên kết thật tới
+   danh sách booking. Giữ các chức năng Customer hiện có.
+2. /customer/bookings hiển thị booking của Linh. Bấm một booking mở
+   /customer/bookings/:bookingId, thấy gói, các chặng lịch, trạng thái,
+   tổng tiền, tiền cọc và số dư lấy từ API.
+3. Với GS-1024 đang chờ cọc, nút đặt cọc tạo payment kind DEPOSIT và
+   mở đúng checkoutUrl do API trả. Chống bấm gửi lặp khi đang chờ.
+4. /payments/test/:paymentId và /payments/return xử lý thành công,
+   thất bại, thiếu tham số và tải lại. Dùng trạng thái trả về từ API.
+   Khi cọc thất bại, khách quay lại booking và thử lại được.
+   Thiết kế hai màn thanh toán để G9 có thể dùng lại cho BALANCE.
+5. Có loading, lỗi kèm thử lại, trạng thái rỗng và điều hướng bằng
+   bàn phím. Giữ nguyên API contract, mock và lockfile.
+
+Router dùng chung do Tài phụ trách. Hãy triển khai các component G7
+và chuẩn bị đúng phần đăng ký route, role guard và liên kết điều hướng
+cần bàn giao cho Tài. Nếu nhóm đã cho phép sửa router trên nhánh này,
+tích hợp tối thiểu theo quy ước hiện có. Nếu chưa, thử đăng ký route
+trong worktree tạm để nghiệm thu và tách rõ thay đổi nào Tài cần áp dụng.
+
+Chạy build và kiểm tra bằng trình duyệt trên Vite preview với mock normal.
+Dùng GS-1023 để thử mở URL trực tiếp và reload trang chi tiết.
+Dùng GS-1024 mới tạo qua luồng thật để thử cọc thất bại → thử lại thành
+công → quay về booking thấy Đã đặt lịch. Không dùng GS-1023 để thử cọc
+lần đầu vì booking này đã cọc sẵn.
+
+Báo commit nền, file đã sửa, kết quả build, kết quả từng ca trình duyệt,
+và phần đăng ký route còn cần Tài gộp. Chưa commit hoặc push.
+```
+
+## 2026-11-30 — G9 Customer gallery request
+
+```text
+Tôi là Thái Hoàng. Hãy triển khai và nghiệm thu G9 của GradStudio PA#3
+trên nhánh tasks/pa3-hoang-g9-ui. Mục tiêu: Linh mở gallery từ chi tiết
+booking, lưu lựa chọn ảnh, thanh toán BALANCE qua checkout G7 và nhận ảnh
+sau khi Admin gắn liên kết tệp cuối.
+
+Trước khi sửa, đọc AGENTS.md, FRONTEND.md, docs/api/06-bookings.md,
+09-payments.md, 12-gallery.md, 13-final-link.md và 14-delivery.md.
+Kiểm tra router hiện tại, API client, session và các component G7 đã có.
+Ghi commit nền. Dùng lại checkout/return G7 cho BALANCE.
+
+1. Mở gallery và xem ảnh riêng tư
+- Từ chi tiết booking có liên kết thật tới /customer/bookings/:bookingId/gallery.
+- Lấy booking, danh sách ảnh và lựa chọn đã lưu từ API. Lấy giới hạn chọn
+  từ response; hiển thị số ảnh đang chọn và giới hạn.
+- Tải ảnh riêng tư bằng Bearer token. Thu hồi blob URL khi đổi booking
+  hoặc rời màn hình. Khi tải lỗi, cho thử lại ngay tại trang. Có trạng
+  thái đang tải, gallery rỗng và thông báo khi không tìm thấy booking.
+
+2. Chọn và lưu ảnh
+- Chỉ chọn ảnh của booking hiện tại. Dùng control có nhãn và thao tác
+  được bằng bàn phím. Phân biệt lựa chọn đang chỉnh với lựa chọn đã lưu.
+- Với GS-1023, chọn và lưu 30 ảnh được. Khi thử chọn ảnh thứ 31, giải
+  thích giới hạn, giữ nguyên 30 ảnh và vẫn cho bỏ chọn để thay ảnh khác.
+- Lưu bằng PUT /api/bookings/:bookingId/selection. Reload phải khôi phục
+  đúng các ID server đã lưu. Nếu lưu lỗi, giữ lựa chọn đang chỉnh để thử lại.
+- Nếu còn thay đổi chưa lưu, yêu cầu lưu trước khi chuyển sang thanh toán
+  để khách biết chính xác bộ ảnh nào sẽ được xử lý.
+
+3. Thanh toán và nhận ảnh
+- Sau buổi chụp, khi đã cọc và có lựa chọn đã lưu, cho tạo giao dịch
+  kind BALANCE. Hiển thị số tiền từ booking và mở checkoutUrl do API trả.
+  Chặn gửi lặp. Tôn trọng các điều kiện và lỗi nghiệp vụ từ server.
+- Khi quay lại từ checkout, đọc lại booking và selection. Nếu thanh toán
+  thất bại, thể hiện còn dư nợ; nếu thành công, thể hiện đã trả đủ.
+- Khi đã PAID nhưng chưa có finalFileUrl, hiện “Đang chờ studio bàn giao”.
+  Khi đủ điều kiện, Linh bấm “Nhận ảnh” để gọi endpoint receive. Chỉ hiện
+  “Hoàn thành” sau khi API xác nhận. Cho mở liên kết tệp cuối từ dữ liệu
+  booking. Mở lại trang phải giữ trạng thái hoàn thành.
+
+4. Nghiệm thu trên Vite preview với mock thật
+- GS-1023: lưu 30 ảnh → thử ảnh thứ 31 → reload → vẫn đúng 30 ID đã lưu.
+- GS-1024: dùng ảnh Tuấn upload ở G8 trên cùng instance mock. Nếu G8 chưa
+  ghép router, chuẩn bị booking và upload qua HTTP với tài khoản Staff;
+  ghi rõ phần chuẩn bị đó. Các thao tác chọn, lưu, trả 70% và nhận ảnh
+  phải được thử qua giao diện Customer.
+- Chạy trình tự: Linh lưu ảnh → thử thanh toán thất bại → thử lại thành
+  công → thấy trạng thái chờ studio → Admin gắn final link theo G10 →
+  Linh nhận ảnh → reload thấy Hoàn thành. Ghi rõ bước Admin dùng UI hay HTTP.
+- Thử customer2 mở URL gallery của Linh, kiểm tra không hiển thị ảnh
+  của Linh. Kiểm tra bàn phím và bố cục tại 360/768/1280 px.
+
+Giữ nguyên API và mock. Nếu router chung còn do Tài tích hợp, cung cấp
+patch tối thiểu và thử trên worktree tạm như G7/G8. Lưu prompt vào brief.md,
+ghi kết quả thực tế vào AI-LOG.md, kèm file minh chứng. Báo PASS/FAIL/BLOCKED
+từng ca, file thay đổi và phần còn chờ Tài hoặc Phúc. Chưa stage, commit
+hoặc push.
+## 2026-11-30 — G8 Staff implementation request
+
+```text
+Tôi là Thái Hoàng, phụ trách G8 của GradStudio PA#3. Trên nhánh
+tasks/pa3-hoang-g8-ui, hãy triển khai và kiểm thử màn hình /staff/jobs
+để Mai và Tuấn dùng được trên bản build React.
+
+Trước khi sửa, đọc AGENTS.md, FRONTEND.md, docs/api/11-jobs.md,
+docs/api/12-gallery.md, route /staff/jobs hiện tại và API client/session
+dùng chung. Kiểm tra HEAD vì Tài hoặc Phúc có thể đã cập nhật main.
+Tận dụng phần có sẵn. Giữ phạm vi thay đổi trong G8.
+
+1. Danh sách công việc
+- Dùng GET /api/jobs với phiên Staff đang đăng nhập. Hiện giờ, địa điểm,
+  nhiệm vụ, mã booking và tiến độ. Có trạng thái đang tải, danh sách
+  rỗng, lỗi và nút thử lại.
+- Mai và Tuấn phải thấy đúng các công việc API trả về cho từng tài khoản.
+
+2. Cập nhật tiến độ
+- Dùng PATCH /api/jobs/:jobId theo 11-jobs.md. Lấy trạng thái hiển thị
+  từ kết quả API. Chặn gửi lặp khi đang chờ. Nếu API báo lỗi, giữ trạng
+  thái trước đó và hiển thị lý do. Sau khi reload, tiến độ phải còn đúng.
+
+3. Upload và xem ảnh của booking
+- Từ công việc được giao, dùng bookingId của công việc đó để mở thư viện
+  và upload. Gửi FormData với field "file"; để trình duyệt tự đặt
+  Content-Type multipart và boundary.
+- Chấp nhận PNG/JPEG/WebP, file không rỗng, tối đa 5 MiB. Có label cho
+  ô chọn file và lỗi cạnh trường. Nhớ rằng file đúng 5 MiB là hợp lệ.
+- Sau khi upload thành công, tải lại danh sách từ API. Với ảnh riêng tư,
+  fetch bằng Bearer token, hiển thị blob qua object URL và thu hồi URL
+  khi đổi booking hoặc rời màn hình. Kiểm tra API client hiện tại trước
+  khi dùng vì request JSON, multipart và response ảnh có cách xử lý khác nhau.
+
+4. Router và phạm vi
+- Dùng lại role guard của Staff. Nếu router vẫn do Tài trực tiếp sửa,
+  bàn giao thay đổi tối thiểu để thay màn placeholder tại /staff/jobs.
+  Có thể thử đăng ký route trong worktree tạm như G7; ghi rõ bản nào
+  được dùng để nghiệm thu. Giữ nguyên mock, hợp đồng API và cấu hình CI.
+
+5. Nghiệm thu trên Vite preview với mock thật
+- Trên mock normal mới, chuẩn bị GS-1024 đã cọc qua API. Ghi bước này
+  là dữ liệu chuẩn bị. Sau đó thực hiện các thao tác G8 qua trình duyệt.
+- Đăng nhập Mai: thấy ca trang điểm 13:00–14:00. Đăng xuất và đăng nhập
+  Tuấn: thấy ca chụp 14:00–16:00 ở Phòng B.
+- Tuấn chuyển công việc sang IN_PROGRESS, reload để xác nhận. Upload
+  một PNG vào GS-1024, kiểm tra ảnh hiển thị thực sự và vẫn xem được sau
+  reload. Trên seed mới, ảnh upload đầu tiên phải là preview-1.
+- Thử file sai định dạng và file lớn hơn 5 MiB: có lỗi cạnh trường,
+  không tạo ảnh mới. Kiểm tra bàn phím và bố cục ở 360/768/1280 px.
+- Chạy build, lưu minh chứng vừa đủ và báo PASS/FAIL/BLOCKED cho từng
+  ca. Báo file đã sửa, commit nền, phần router cần Tài gộp và lỗi còn lại.
+  Chưa stage, commit hoặc push.
+```
+
+## 2026-11-30 — Additional G8 media checks
+
+```text
+Trên nhánh tasks/pa3-hoang-g8-ui, bổ sung hai ca kiểm thử cho /staff/jobs.
+
+1. Cùng một tài khoản Staff được phân công ở hai booking A và B. Mở ảnh
+   booking A rồi chuyển nhanh sang B trong khi request ảnh A còn chờ.
+   Xác nhận ảnh A không xuất hiện dưới booking B, kể cả khi response A
+   về muộn. Nếu seed chưa đủ hai booking, ghi rõ cách chuẩn bị dữ liệu
+   và phân biệt dữ liệu thật với dữ liệu mô phỏng.
+
+2. Cho request tải file ảnh riêng tư trả 401 sau khi danh sách ảnh đã tải
+   thành công. Xác nhận UI xử lý theo cơ chế phiên hiện có, không loading
+   vô hạn và không giữ ảnh riêng tư trên màn hình sau khi đăng xuất.
+   Nếu mô phỏng 401 ở trình duyệt, ghi rõ đó là lỗi được mô phỏng.
+
+Nếu phát hiện lỗi, sửa tối thiểu trong G8 và chạy lại các ca hồi quy bị
+ảnh hưởng. Cập nhật kết quả kiểm thử và thêm mục G8 ngày 30/11 vào
+AI-LOG.md theo mẫu hiện có. Ghi rõ 18 ca ban đầu chạy trong worktree
+tạm; chỉ ghi thao tác thủ công khi có bằng chứng. Báo git status
+--short --untracked-files=all ở cuối. Chưa stage, commit hoặc push.
 ```
