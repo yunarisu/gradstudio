@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes, matchPath, useLocation } from 'react-router-dom';
 import { CatalogPage } from '../features/catalog/CatalogPage.jsx';
 import { SignInPage } from '../features/auth/SignInPage.jsx';
+import { g7CustomerScreens } from '../features/customer/bookings/g7Routes.jsx';
+import { CustomerGalleryPage } from '../features/customer/gallery/CustomerGalleryPage.jsx';
 import { ConversationsPage } from '../features/customer/conversations/ConversationsPage.jsx';
 import { ConversationPage } from '../features/customer/conversations/ConversationPage.jsx';
 import {
@@ -8,11 +10,11 @@ import {
   AdminConversationPage,
 } from '../features/admin/conversations/AdminConversations.jsx';
 import { AdminBookingsPage, AdminBookingPage } from '../features/admin/bookings/AdminBookings.jsx';
+import { StaffJobsPage } from '../features/staff/StaffJobsPage.jsx';
 import {
   SuperadminAccountsPage,
   SuperadminSettingsPage,
 } from '../features/superadmin/SuperadminPages.jsx';
-import { CustomerHome, RoleHome } from '../features/home/RoleHome.jsx';
 import { useSession } from '../shared/session/SessionProvider.jsx';
 import { AppLayout } from './AppLayout.jsx';
 import { paths, roleHomePaths } from './paths.js';
@@ -20,7 +22,8 @@ import { ForbiddenPage, NotFoundPage } from './RouteMessages.jsx';
 
 const roleScreens = {
   customer: [
-    { path: paths.customerHome, element: <CustomerHome /> },
+    ...g7CustomerScreens,
+    { path: paths.customerBookingGallery, element: <CustomerGalleryPage /> },
     { path: paths.customerConversations, element: <ConversationsPage /> },
     { path: paths.customerConversation, element: <ConversationPage /> },
   ],
@@ -30,7 +33,7 @@ const roleScreens = {
     { path: paths.adminBookings, element: <AdminBookingsPage /> },
     { path: paths.adminBooking, element: <AdminBookingPage /> },
   ],
-  staff: [{ path: paths.staffHome, element: <RoleHome title="Công việc được giao" /> }],
+  staff: [{ path: paths.staffHome, element: <StaffJobsPage /> }],
   superadmin: [
     { path: paths.superadminHome, element: <SuperadminAccountsPage /> },
     { path: paths.superadminSettings, element: <SuperadminSettingsPage /> },

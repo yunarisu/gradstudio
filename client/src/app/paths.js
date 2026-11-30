@@ -2,6 +2,12 @@ export const paths = {
   catalog: '/',
   signIn: '/sign-in',
   customerHome: '/customer',
+  customerBookings: '/customer/bookings',
+  customerBooking: '/customer/bookings/:bookingId',
+  customerBookingGallery: '/customer/bookings/:bookingId/gallery',
+  paymentTest: '/payments/test/:paymentId',
+  paymentTestMissing: '/payments/test',
+  paymentReturn: '/payments/return',
   customerConversations: '/customer/conversations',
   customerConversation: '/customer/conversations/:conversationId',
   adminHome: '/admin/conversations',
@@ -22,6 +28,14 @@ export const roleHomePaths = {
 
 export function customerConversationPath(id) {
   return `${paths.customerConversations}/${encodeURIComponent(id)}`;
+}
+
+export function customerBookingPath(id) {
+  return `${paths.customerBookings}/${encodeURIComponent(id)}`;
+}
+
+export function customerBookingGalleryPath(id) {
+  return `${customerBookingPath(id)}/gallery`;
 }
 
 export function adminConversationPath(id) {

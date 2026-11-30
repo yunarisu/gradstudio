@@ -64,7 +64,10 @@ export function AppLayout() {
                   {roleHomeLabels[user.role]}
                 </NavLink>
                 {user.role === 'customer' && (
-                  <NavLink to={paths.customerConversations}>Hội thoại</NavLink>
+                  <>
+                    <NavLink to={paths.customerConversations}>Hội thoại</NavLink>
+                    <NavLink to={paths.customerBookings}>Lịch chụp</NavLink>
+                  </>
                 )}
                 {user.role === 'admin' && <NavLink to={paths.adminBookings}>Booking</NavLink>}
                 {user.role === 'superadmin' && (
