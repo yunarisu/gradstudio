@@ -168,3 +168,17 @@ Changed: Added the Admin booking list/detail routes and navigation, plus the Sup
 Rejected: None.
 
 By hand: `npm run build` passed with non-blocking React Router module-directive warnings. `node --test mock/server.test.mjs` passed 4/4 tests, including Admin account creation and sign-in, booking cancellation and rescheduling conflict checks, image upload/selection, balance payment, final-link attachment, and delivery receipt. In the local browser, created and signed in as a new mock Admin; saved closing time 19:00 and reminder lead time 36 hours; checked payment status, the conflict with Tuấn and Phòng B, and cancellation of fixture GS-1022. No horizontal overflow was found at 360, 768, or 1280 px, and the browser console had no errors or warnings. These were local mock checks, not a live cross-check with Tài or Hoàng; the Customer/Staff photo-flow UI was not present on this branch.
+
+### 2026-11-30 — Hoàng G8 Staff jobs and media acceptance
+
+Tool: Codex (GPT-6), automated Edge CDP checks
+
+Asked for: Implement G8 Staff jobs, progress updates and private preview upload/view on `tasks/pa3-hoang-g8-ui`; hand the shared router change to Tài. Then add checks for switching between two assigned bookings while an image is pending and handling an image-file 401 after the preview list succeeds.
+
+Kept: The G8 feature component and CSS, minimal router handoff patch, automated check scripts and recorded results. Base commit `ebc161974f6f54a5940284aa62758ec079991016`. The initial 18 checks (17 browser checks plus one HTTP setup item) ran in a temporary worktree with the router patch applied, not in an already integrated feature-branch router. Build exited 0 with two React Router directive warnings. Detailed evidence: [G8 handoff](client/src/features/staff/README.md), [initial results](checks/g8-browser-results.json), [additional media results](checks/g8-media-results.json).
+
+Changed: Added two automated media checks; both passed, command exit 0. Real mock login and the built React/session/role guard were used. Two assigned bookings QA-A/QA-B, their preview lists and image responses were simulated at the browser fetch boundary because the fresh seed did not provide two assigned bookings. The test deliberately delivered A's response after cancellation and verified it never appeared under B. A separate simulated image-file 401, after the list and another private image succeeded, cleared the session, redirected to sign-in, removed images/loading and revoked object URLs. No G8 source defect was found and no source fix was needed. The original 18-case results were retained; they were not rerun or claimed as a new run for this documentation/test-only change.
+
+Rejected: Claims that the synthetic bookings were real server data, that the 401 demonstrated real token expiry, or that automated browser actions were manual testing.
+
+By hand: No manual browser execution or independent teammate review is evidenced for this G8 entry. The user supplied the requirements and authorized this log update; implementation, browser interaction, assertions and evidence updates were performed by the assistant. No stage, commit or push was performed.
