@@ -73,3 +73,70 @@ Review \`git status --short\`, \`git diff --check\`, and \`git diff HEAD -- docs
 
 Record this exact prompt in a dated PA#3 entry in \`brief.md\`. Draft an \`AI-LOG.md\` entry for my review using the project’s \`Tool\`, \`Asked for\`, \`Kept\`, \`Changed\`, \`Rejected\`, and \`By hand\` fields. Base the draft on observed work and leave human verification for me to record.
 ~~~~
+
+## Actual PA#3 CI request — 2026-11-30
+
+```text
+Tôi là Thái Hoàng, phụ trách CI của GradStudio PA#3. Hãy kiểm tra và
+hoàn thiện CI trên nhánh tasks/pa3-hoang-ci. Mục tiêu là GitHub Actions
+tự động chạy đủ format check, lint và test cho phần client của dự án.
+
+1. Đọc AGENTS.md, client/package.json, lockfile, các cấu hình format/lint,
+   test hiện có và .github/workflows/. Liệt kê chính xác lệnh nào đã có,
+   chạy từ thư mục nào, và mỗi lệnh thực sự kiểm tra gì.
+
+2. Nếu đã có workflow phù hợp, kiểm tra và chỉ sửa phần còn thiếu.
+   Nếu chưa có, tạo .github/workflows/ci.yml chạy khi mở/cập nhật PR vào
+   main và khi push vào main. Dùng môi trường Node phù hợp với dự án,
+   cài bằng npm ci tại đúng thư mục chứa lockfile. Đặt tên riêng cho ba
+   bước để người review nhìn thấy Format, Lint và Test trong kết quả.
+
+3. Format phải chạy ở chế độ kiểm tra. Lint và test phải trả exit code
+   khác 0 khi phát hiện lỗi. Test phải chạy được một lượt trong CI và có
+   test thực sự được thực thi. Không dùng --if-present để bỏ qua bước
+   thiếu, không dùng continue-on-error, không thay test bằng build.
+
+4. Nếu thiếu script, phân biệt hai trường hợp:
+   - Công cụ/config đã có: kiểm tra lệnh gọi trực tiếp, hoặc chuẩn bị
+     thay đổi script tối thiểu để Tài duyệt theo phân công của nhóm.
+   - Chưa có công cụ hoặc test phù hợp: chỉ rõ phần thiếu và đề xuất
+     thay đổi nhỏ nhất. Không tự thêm thư viện hoặc sửa lockfile.
+   Script G7 chạy bằng Edge trên Windows chỉ dùng cho CI nếu đã chứng
+   minh chạy được trong môi trường runner đã chọn.
+
+5. Chạy tại máy các lệnh mà workflow sẽ dùng. Báo từng lệnh, exit code,
+   số test thực sự chạy và lỗi đầu tiên nếu có. Phân biệt kết quả local
+   với kết quả GitHub Actions. Giữ các thay đổi trong phạm vi CI;
+   chưa stage, commit hoặc push.
+```
+
+## Actual client test follow-up — 2026-11-30
+
+```text
+Tiếp tục trên tasks/pa3-hoang-ci. Giữ các thay đổi CI đang có.
+Triển khai phần test client có thể chạy ngay bằng Node 24 và node:test.
+
+Đọc AGENTS.md, client/package.json và các module hiện có trong client/src.
+Chọn hành vi thực tế có thể kiểm tra trực tiếp, ưu tiên lớp gọi API dùng
+chung nếu nó có thể import bằng Node. Đọc cách module thực sự hoạt động
+trước khi chọn ca test. Ví dụ phù hợp nếu được source hỗ trợ: gửi Bearer
+token, trả dữ liệu khi API thành công, giữ mã lỗi hoặc lỗi theo trường
+khi API trả lỗi. Chỉ giả lập fetch ở ranh giới mạng.
+
+Tạo client/tests/client.test.mjs, import code thật từ client/src và dùng
+node:assert/strict. Không sao chép logic ứng dụng vào test. Nếu module API
+phụ thuộc Vite hoặc DOM, chọn module thuần đang có và giải thích hành vi
+người dùng nào được bảo vệ bởi test đó.
+
+Từ client/, chạy:
+  node --test tests/client.test.mjs
+
+Báo tên từng test, số pass/fail và exit code. Kiểm tra trong bản sao tạm
+rằng một assertion sai khiến lệnh trả exit khác 0; giữ bản trong repo ở
+trạng thái pass. Chạy riêng node --test mock/server.test.mjs từ gốc repo
+và ghi riêng kết quả server.
+
+Trong lượt này chỉ thêm test và cập nhật phần minh chứng liên quan.
+Giữ package.json và lockfile để phối hợp với Tài. Không sửa assertion chỉ
+để làm xanh một lỗi thật. Chưa commit hoặc push.
+```

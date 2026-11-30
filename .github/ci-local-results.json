@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-30",
+  "branch": "tasks/pa3-hoang-ci",
+  "commit": "d4777385bdfed0d719b0350a0e1270342472abd9",
+  "environment": {
+    "os": "Windows",
+    "node": "24.16.0",
+    "npm": "11.13.0",
+    "CI": true
+  },
+  "install": {
+    "command": "npm ci",
+    "localExecutable": "npm.cmd",
+    "workingDirectory": "client",
+    "initialSandboxExitCode": 1,
+    "initialError": "EPERM reading npm cache",
+    "approvedRetryExitCode": 0,
+    "packagesAdded": 22
+  },
+  "commands": [
+    {
+      "command": "npm run format:check",
+      "localExecutable": "npm.cmd",
+      "workingDirectory": "client",
+      "exitCode": 1,
+      "firstError": "npm error Missing script: \"format:check\"",
+      "testsExecuted": 0
+    },
+    {
+      "command": "npm run lint",
+      "localExecutable": "npm.cmd",
+      "workingDirectory": "client",
+      "exitCode": 1,
+      "firstError": "npm error Missing script: \"lint\"",
+      "testsExecuted": 0
+    },
+    {
+      "command": "npm run test:ci",
+      "localExecutable": "npm.cmd",
+      "workingDirectory": "client",
+      "exitCode": 1,
+      "firstError": "npm error Missing script: \"test:ci\"",
+      "testsExecuted": 0
+    }
+  ],
+  "clientTestsExecuted": 0,
+  "status": "BLOCKED: required client tools, configs, scripts and test files absent",
+  "githubActions": {
+    "executed": false,
+    "reason": "No stage, commit or push requested; Ubuntu runner has not been exercised"
+  },
+  "unchanged": [
+    "client/package.json",
+    "client/package-lock.json",
+    "client/src",
+    "mock"
+  ],
+  "validation": {
+    "diffCheckExitCode": 0,
+    "manifestAndLockDiffExitCode": 0
+  }
+}

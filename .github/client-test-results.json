@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-30",
+  "node": "24.16.0",
+  "os": "Windows",
+  "branch": "tasks/pa3-hoang-ci",
+  "client": {
+    "command": "node --test tests/client.test.mjs",
+    "cwd": "client",
+    "pass": 10,
+    "fail": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "names": [
+      "authenticated writes send Bearer token and JSON and return API data",
+      "public reads default to GET without authentication or a JSON body",
+      "validation failures preserve HTTP status, error code, message and field feedback",
+      "authentication failures retain 401 and UNAUTHENTICATED for session handling",
+      "non-JSON HTTP failures retain status with a fallback API error",
+      "network failures become NETWORK_ERROR with status zero",
+      "cancelled requests preserve the abort error instead of reporting a network failure",
+      "successful HTTP responses with malformed JSON are rejected as INVALID_RESPONSE",
+      "successful HTTP responses with null payload are rejected as INVALID_RESPONSE",
+      "non-API destinations are rejected before any token can be sent"
+    ],
+    "source": "client/src/shared/api/request.js",
+    "mockBoundary": "globalThis.fetch only"
+  },
+  "negativeControl": {
+    "command": "node --test tests/client.test.mjs",
+    "cwd": "temporary client copy",
+    "mutation": "First fetch call-count assertion: expected 1 changed to 2",
+    "pass": 9,
+    "fail": 1,
+    "exitCode": 1,
+    "firstError": "ERR_ASSERTION: 1 !== 2 (actual 1, expected 2)",
+    "repositoryTestModified": false
+  },
+  "server": {
+    "command": "node --test mock/server.test.mjs",
+    "cwd": "repository root",
+    "pass": 4,
+    "fail": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "names": [
+      "main conversation, booking, payment, schedule and delivery flow",
+      "mock error, empty and slow modes",
+      "GS-1023 seeded gallery accepts 30 selected photos and rejects 31",
+      "deposit success rechecks resources and does not hold a newly conflicted slot"
+    ]
+  },
+  "githubActionsRun": false,
+  "workflowChanged": false,
+  "remaining": "format/lint tools and npm scripts; proposed test:ci = node --test tests/client.test.mjs"
+}
