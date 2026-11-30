@@ -12,11 +12,14 @@ export const roleLabels = {
 };
 
 function validSession(value) {
-  return typeof value?.token === 'string' && value.token.trim().length > 0
-    && typeof value.user?.id === 'string'
-    && typeof value.user.name === 'string'
-    && typeof value.user.email === 'string'
-    && Object.hasOwn(roleLabels, value.user.role);
+  return (
+    typeof value?.token === 'string' &&
+    value.token.trim().length > 0 &&
+    typeof value.user?.id === 'string' &&
+    typeof value.user.name === 'string' &&
+    typeof value.user.email === 'string' &&
+    Object.hasOwn(roleLabels, value.user.role)
+  );
 }
 
 function restoreSession() {
@@ -63,31 +66,36 @@ export function SessionProvider({ children }) {
     }
   }
 
-  const request = useCallback(async (path, { protected: requiresSession = false, ...options } = {}) => {
-    if (!requiresSession) return requestJson(path, options);
-    if (!session || activeSession.current !== session) {
-      throw new ApiError(401, { code: 'UNAUTHENTICATED', message: 'Vui lòng đăng nhập.' });
-    }
-
-    try {
-      return await requestJson(path, { ...options, token: session.token });
-    } catch (error) {
-      if (error.status === 401 && !options.signal?.aborted && activeSession.current === session) {
-        clearSession(true);
+  const request = useCallback(
+    async (path, { protected: requiresSession = false, ...options } = {}) => {
+      if (!requiresSession) return requestJson(path, options);
+      if (!session || activeSession.current !== session) {
+        throw new ApiError(401, { code: 'UNAUTHENTICATED', message: 'Vui lòng đăng nhập.' });
       }
-      throw error;
-    }
-  }, [session, clearSession]);
+
+      try {
+        return await requestJson(path, { ...options, token: session.token });
+      } catch (error) {
+        if (error.status === 401 && !options.signal?.aborted && activeSession.current === session) {
+          clearSession(true);
+        }
+        throw error;
+      }
+    },
+    [session, clearSession],
+  );
 
   return (
-    <SessionContext.Provider value={{
-      user: session?.user ?? null,
-      token: session?.token ?? null,
-      signIn,
-      signOut: () => clearSession(),
-      sessionExpired,
-      request,
-    }}>
+    <SessionContext.Provider
+      value={{
+        user: session?.user ?? null,
+        token: session?.token ?? null,
+        signIn,
+        signOut: () => clearSession(),
+        sessionExpired,
+        request,
+      }}
+    >
       {children}
     </SessionContext.Provider>
   );

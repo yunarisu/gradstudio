@@ -24,8 +24,14 @@ export function useApiQuery(path, { protected: requiresSession = false } = {}) {
     return () => controller.abort();
   }, [path, attempt, request, requiresSession]);
 
-  const current = result && result.path === path && result.attempt === attempt
-    && result.request === request && result.requiresSession === requiresSession ? result : null;
+  const current =
+    result &&
+    result.path === path &&
+    result.attempt === attempt &&
+    result.request === request &&
+    result.requiresSession === requiresSession
+      ? result
+      : null;
 
   return {
     loading: Boolean(path) && !current,

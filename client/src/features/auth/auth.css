@@ -5,8 +5,14 @@
   margin-inline: auto;
 }
 
-.sign-in .page-heading { margin-bottom: 0; align-self: start; }
+.sign-in .page-heading {
+  margin-bottom: 0;
+  align-self: start;
+}
 
 @media (min-width: 768px) {
-  .sign-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-8); }
+  .sign-in {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--space-8);
+  }
 }

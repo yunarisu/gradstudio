@@ -22,7 +22,5 @@ export const proposalStatuses = {
 };
 
 export function messageError(text) {
-  return text.length < 1 || text.length > 1000
-    ? 'Nhập tin nhắn từ 1 đến 1.000 ký tự.'
-    : '';
+  return text.length < 1 || text.length > 1000 ? 'Nhập tin nhắn từ 1 đến 1.000 ký tự.' : '';
 }

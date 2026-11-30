@@ -11,7 +11,11 @@ const roleHomeLabels = {
 };
 
 function Brand() {
-  return <>Grad<em>Studio</em></>;
+  return (
+    <>
+      Grad<em>Studio</em>
+    </>
+  );
 }
 
 export function AppLayout() {
@@ -20,6 +24,7 @@ export function AppLayout() {
   const { pathname, hash } = useLocation();
   const main = useRef(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: route pathname changes must refocus main and scroll to top
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -38,24 +43,30 @@ export function AppLayout() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Đến nội dung chính</a>
+      <a className="skip-link" href="#main-content">
+        Đến nội dung chính
+      </a>
       <header className="site-header">
         <div className="shell header-inner">
           <Link className="brand" to={paths.catalog}>
-            <span className="brand-mark" aria-hidden="true">G</span>
+            <span className="brand-mark" aria-hidden="true">
+              G
+            </span>
             <Brand />
           </Link>
           <nav className="site-nav" aria-label="Điều hướng chính">
-            <NavLink to={paths.catalog} end>Dịch vụ</NavLink>
+            <NavLink to={paths.catalog} end>
+              Dịch vụ
+            </NavLink>
             {user ? (
               <>
-                <NavLink to={roleHomePaths[user.role]} end>{roleHomeLabels[user.role]}</NavLink>
+                <NavLink to={roleHomePaths[user.role]} end>
+                  {roleHomeLabels[user.role]}
+                </NavLink>
                 {user.role === 'customer' && (
                   <NavLink to={paths.customerConversations}>Hội thoại</NavLink>
                 )}
-                {user.role === 'admin' && (
-                  <NavLink to={paths.adminBookings}>Booking</NavLink>
-                )}
+                {user.role === 'admin' && <NavLink to={paths.adminBookings}>Booking</NavLink>}
                 {user.role === 'superadmin' && (
                   <NavLink to={paths.superadminSettings}>Cài đặt studio</NavLink>
                 )}
@@ -67,8 +78,13 @@ export function AppLayout() {
           {user && (
             <div className="account-bar">
               <div className="account-identity">
-                <span className="avatar" aria-hidden="true">{user.name.slice(0, 1)}</span>
-                <div><strong>{user.name}</strong><small>{roleLabels[user.role]}</small></div>
+                <span className="avatar" aria-hidden="true">
+                  {user.name.slice(0, 1)}
+                </span>
+                <div>
+                  <strong>{user.name}</strong>
+                  <small>{roleLabels[user.role]}</small>
+                </div>
               </div>
               <button className="button button-secondary" type="button" onClick={handleSignOut}>
                 Đăng xuất
@@ -82,8 +98,12 @@ export function AppLayout() {
       </main>
       <footer className="site-footer">
         <div className="shell footer-inner">
-          <span className="brand footer-brand"><Brand /></span>
-          <Link className="text-link" to={paths.catalog}>Danh mục dịch vụ</Link>
+          <span className="brand footer-brand">
+            <Brand />
+          </span>
+          <Link className="text-link" to={paths.catalog}>
+            Danh mục dịch vụ
+          </Link>
         </div>
       </footer>
     </>

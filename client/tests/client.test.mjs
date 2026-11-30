@@ -6,7 +6,10 @@ import { ApiError, requestJson } from '../src/shared/api/request.js';
 // Keep these tests sequential because they replace the same global fetch.
 test('authenticated writes send Bearer token and JSON and return API data', async (t) => {
   const body = { kind: 'DEPOSIT' };
-  const payload = { payment: { id: 'pay-1', status: 'PENDING' }, checkoutUrl: '/payments/test/pay-1' };
+  const payload = {
+    payment: { id: 'pay-1', status: 'PENDING' },
+    checkoutUrl: '/payments/test/pay-1',
+  };
   const signal = new AbortController().signal;
   const fetchMock = t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, '/api/bookings/GS-1024/payments');
@@ -18,9 +21,15 @@ test('authenticated writes send Bearer token and JSON and return API data', asyn
     assert.equal(options.signal, signal);
     return Response.json(payload, { status: 201 });
   });
-  assert.deepEqual(await requestJson('/api/bookings/GS-1024/payments', {
-    method: 'POST', body, token: 'demo-token', signal,
-  }), payload);
+  assert.deepEqual(
+    await requestJson('/api/bookings/GS-1024/payments', {
+      method: 'POST',
+      body,
+      token: 'demo-token',
+      signal,
+    }),
+    payload,
+  );
   assert.equal(fetchMock.mock.callCount(), 1);
 });
 
@@ -39,20 +48,32 @@ test('public reads default to GET without authentication or a JSON body', async 
 });
 
 test('validation failures preserve HTTP status, error code, message and field feedback', async (t) => {
-  const error = { code: 'VALIDATION_ERROR', message: 'Chọn loại thanh toán.', fields: { kind: 'Loại thanh toán không hợp lệ.' } };
+  const error = {
+    code: 'VALIDATION_ERROR',
+    message: 'Chọn loại thanh toán.',
+    fields: { kind: 'Loại thanh toán không hợp lệ.' },
+  };
   t.mock.method(globalThis, 'fetch', async () => Response.json({ error }, { status: 400 }));
-  await assert.rejects(requestJson('/api/bookings/GS-1024/payments', { method: 'POST', body: { kind: 'INVALID' } }), (actual) => {
-    assert.ok(actual instanceof ApiError);
-    assert.equal(actual.status, 400);
-    assert.equal(actual.code, error.code);
-    assert.equal(actual.message, error.message);
-    assert.deepEqual(actual.fields, error.fields);
-    return true;
-  });
+  await assert.rejects(
+    requestJson('/api/bookings/GS-1024/payments', { method: 'POST', body: { kind: 'INVALID' } }),
+    (actual) => {
+      assert.ok(actual instanceof ApiError);
+      assert.equal(actual.status, 400);
+      assert.equal(actual.code, error.code);
+      assert.equal(actual.message, error.message);
+      assert.deepEqual(actual.fields, error.fields);
+      return true;
+    },
+  );
 });
 
 test('authentication failures retain 401 and UNAUTHENTICATED for session handling', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () => Response.json({ error: { code: 'UNAUTHENTICATED', message: 'Vui lòng đăng nhập.', fields: {} } }, { status: 401 }));
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json(
+      { error: { code: 'UNAUTHENTICATED', message: 'Vui lòng đăng nhập.', fields: {} } },
+      { status: 401 },
+    ),
+  );
   await assert.rejects(requestJson('/api/bookings', { token: 'expired' }), (error) => {
     assert.ok(error instanceof ApiError);
     assert.equal(error.status, 401);
@@ -63,7 +84,11 @@ test('authentication failures retain 401 and UNAUTHENTICATED for session handlin
 });
 
 test('non-JSON HTTP failures retain status with a fallback API error', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () => new Response('Service unavailable', { status: 503 }));
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new Response('Service unavailable', { status: 503 }),
+  );
   await assert.rejects(requestJson('/api/bookings'), (error) => {
     assert.ok(error instanceof ApiError);
     assert.equal(error.status, 503);
@@ -74,7 +99,9 @@ test('non-JSON HTTP failures retain status with a fallback API error', async (t)
 });
 
 test('network failures become NETWORK_ERROR with status zero', async (t) => {
-  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('fetch failed'); });
+  t.mock.method(globalThis, 'fetch', async () => {
+    throw new TypeError('fetch failed');
+  });
   await assert.rejects(requestJson('/api/bookings'), (error) => {
     assert.ok(error instanceof ApiError);
     assert.equal(error.status, 0);
@@ -118,6 +145,9 @@ test('successful HTTP responses with null payload are rejected as INVALID_RESPON
 
 test('non-API destinations are rejected before any token can be sent', async (t) => {
   const fetchMock = t.mock.method(globalThis, 'fetch', async () => Response.json({}));
-  await assert.rejects(requestJson('https://example.test/api/bookings', { token: 'demo-token' }), TypeError);
+  await assert.rejects(
+    requestJson('https://example.test/api/bookings', { token: 'demo-token' }),
+    TypeError,
+  );
   assert.equal(fetchMock.mock.callCount(), 0);
 });

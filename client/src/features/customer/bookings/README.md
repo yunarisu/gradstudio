@@ -15,14 +15,14 @@ The patch imports `g7CustomerScreens`, spreads it into `roleScreens.customer` in
 
 The home wrapper renders the existing `CustomerHome` unchanged, adds the real booking-list link, and fetches reminders. No change to the shared layout is required for the main flow. If Tài wants a header shortcut, add a Customer-only `NavLink` to `bookingPaths.list` beside the existing conversation link. It is optional and was not included in the tested patch.
 
-| Route | Component |
-| --- | --- |
-| `/customer` | `CustomerBookingHome` |
-| `/customer/bookings` | `CustomerBookingsPage` |
-| `/customer/bookings/:bookingId` | `CustomerBookingPage` |
-| `/payments/test/:paymentId` | `PaymentTestPage` |
-| `/payments/test` | `PaymentTestPage` missing-ID state |
-| `/payments/return` | `PaymentReturnPage` |
+| Route                           | Component                          |
+| ------------------------------- | ---------------------------------- |
+| `/customer`                     | `CustomerBookingHome`              |
+| `/customer/bookings`            | `CustomerBookingsPage`             |
+| `/customer/bookings/:bookingId` | `CustomerBookingPage`              |
+| `/payments/test/:paymentId`     | `PaymentTestPage`                  |
+| `/payments/test`                | `PaymentTestPage` missing-ID state |
+| `/payments/return`              | `PaymentReturnPage`                |
 
 ## Reuse for G9
 

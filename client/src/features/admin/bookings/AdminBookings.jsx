@@ -23,7 +23,8 @@ const paymentStatuses = {
 
 const segmentLabels = { MAKEUP: 'Trang điểm', SHOOT: 'Chụp ảnh' };
 const canChangeSchedule = (booking) => ['PENDING_DEPOSIT', 'CONFIRMED'].includes(booking?.status);
-const canAttachFinalLink = (booking) => booking?.status === 'CONFIRMED' && booking.paymentStatus === 'PAID';
+const canAttachFinalLink = (booking) =>
+  booking?.status === 'CONFIRMED' && booking.paymentStatus === 'PAID';
 
 function localDateTime(value) {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -56,7 +57,13 @@ function BookingList() {
 
   if (query.loading) return <Loading>Đang tải danh sách booking…</Loading>;
   if (query.error) {
-    return <LoadError error={query.error} message="Không tải được danh sách booking." onRetry={query.retry} />;
+    return (
+      <LoadError
+        error={query.error}
+        message="Không tải được danh sách booking."
+        onRetry={query.retry}
+      />
+    );
   }
 
   const items = query.data?.items ?? [];
@@ -64,24 +71,33 @@ function BookingList() {
     <div className="stack admin-booking-list">
       {items.length === 0 ? (
         <p className="panel muted">Chưa có booking nào.</p>
-      ) : items.map((booking) => (
-        <article className="panel stack admin-booking-card" key={booking.id}>
-          <div className="panel-heading">
-            <h2><Link to={adminBookingPath(booking.id)}>{booking.id}</Link></h2>
-            <BookingStatus value={booking.status} labels={bookingStatuses} />
-          </div>
-          <p>{booking.packageName}</p>
-          <p className="muted">
-            {booking.segments.map((segment) => (
-              <span className="admin-booking-list__segment" key={`${booking.id}-${segment.kind}`}>
-                {segmentLabels[segment.kind]} · {formatStudioDateTime(segment.startAt)}
-              </span>
-            ))}
-          </p>
-          <p>Thanh toán: <strong>{paymentStatuses[booking.paymentStatus] ?? booking.paymentStatus}</strong></p>
-          <Link className="button button-secondary" to={adminBookingPath(booking.id)}>Xem booking</Link>
-        </article>
-      ))}
+      ) : (
+        items.map((booking) => (
+          <article className="panel stack admin-booking-card" key={booking.id}>
+            <div className="panel-heading">
+              <h2>
+                <Link to={adminBookingPath(booking.id)}>{booking.id}</Link>
+              </h2>
+              <BookingStatus value={booking.status} labels={bookingStatuses} />
+            </div>
+            <p>{booking.packageName}</p>
+            <p className="muted">
+              {booking.segments.map((segment) => (
+                <span className="admin-booking-list__segment" key={`${booking.id}-${segment.kind}`}>
+                  {segmentLabels[segment.kind]} · {formatStudioDateTime(segment.startAt)}
+                </span>
+              ))}
+            </p>
+            <p>
+              Thanh toán:{' '}
+              <strong>{paymentStatuses[booking.paymentStatus] ?? booking.paymentStatus}</strong>
+            </p>
+            <Link className="button button-secondary" to={adminBookingPath(booking.id)}>
+              Xem booking
+            </Link>
+          </article>
+        ))
+      )}
     </div>
   );
 }
@@ -96,9 +112,11 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
   const [message, setMessage] = useState('');
 
   function changeSegment(index, key, value) {
-    setSegments((current) => current.map((segment, segmentIndex) => (
-      segmentIndex === index ? { ...segment, [key]: value } : segment
-    )));
+    setSegments((current) =>
+      current.map((segment, segmentIndex) =>
+        segmentIndex === index ? { ...segment, [key]: value } : segment,
+      ),
+    );
     setAvailability(null);
     setMessage('');
     setActionError('');
@@ -133,9 +151,11 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
           signal,
         });
         setAvailability({ ...result, checkedSegments: JSON.stringify(nextSegments) });
-        setMessage(result.available
-          ? 'Tài nguyên hiện không có xung đột. Hãy lưu lịch để máy chủ kiểm tra lại.'
-          : 'Có xung đột; chưa thay đổi lịch booking.');
+        setMessage(
+          result.available
+            ? 'Tài nguyên hiện không có xung đột. Hãy lưu lịch để máy chủ kiểm tra lại.'
+            : 'Có xung đột; chưa thay đổi lịch booking.',
+        );
       } catch (error) {
         setActionError(error.message);
       }
@@ -180,10 +200,13 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
     <section className="panel stack" aria-labelledby="schedule-editor-title">
       <h2 id="schedule-editor-title">Đổi lịch</h2>
       <p className="muted">
-        Kiểm tra nhân sự, phòng và giờ mở cửa trước khi lưu. Lịch được máy chủ kiểm tra lại khi cập nhật.
+        Kiểm tra nhân sự, phòng và giờ mở cửa trước khi lưu. Lịch được máy chủ kiểm tra lại khi cập
+        nhật.
       </p>
       {segments.map((segment, index) => {
-        const staff = (resources?.staff ?? []).filter((person) => person.kinds.includes(segment.kind));
+        const staff = (resources?.staff ?? []).filter((person) =>
+          person.kinds.includes(segment.kind),
+        );
         return (
           <fieldset className="admin-schedule-segment" key={segment.kind}>
             <legend>{segmentLabels[segment.kind] ?? segment.kind}</legend>
@@ -213,7 +236,11 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
                   value={segment.staffId}
                   onChange={(event) => changeSegment(index, 'staffId', event.target.value)}
                 >
-                  {staff.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
+                  {staff.map((person) => (
+                    <option key={person.id} value={person.id}>
+                      {person.name}
+                    </option>
+                  ))}
                 </select>
               </div>
               {segment.kind === 'SHOOT' && (
@@ -224,7 +251,11 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
                     value={segment.roomId ?? ''}
                     onChange={(event) => changeSegment(index, 'roomId', event.target.value)}
                   >
-                    {(resources?.rooms ?? []).map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}
+                    {(resources?.rooms ?? []).map((room) => (
+                      <option key={room.id} value={room.id}>
+                        {room.name}
+                      </option>
+                    ))}
                   </select>
                 </div>
               )}
@@ -234,16 +265,29 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
       })}
       <FieldError>{fieldError}</FieldError>
       <FormError>{actionError}</FormError>
-      {message && <p className="notice" role="status">{message}</p>}
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
       {availability && !availability.available && (
         <div className="notice notice-error" role="status">
-          <p><strong>Lý do trùng lịch</strong></p>
+          <p>
+            <strong>Lý do trùng lịch</strong>
+          </p>
           <ul className="admin-conflict-list">
-            {availability.conflicts.map((conflict, index) => (
-              <li key={`${conflict.resourceId ?? 'studio'}-${index}`}>
-                {segmentLabels[segments[conflict.segmentIndex]?.kind] ?? 'Lịch hẹn'}: {conflict.reason}
+            {availability.conflicts.map((conflict) => (
+              <li
+                key={`${conflict.segmentIndex ?? 'slot'}-${conflict.resourceId ?? 'studio'}-${conflict.startAt ?? conflict.reason}`}
+              >
+                {segmentLabels[segments[conflict.segmentIndex]?.kind] ?? 'Lịch hẹn'}:{' '}
+                {conflict.reason}
                 {conflict.startAt && conflict.endAt && (
-                  <> ({formatStudioDateTime(conflict.startAt)}–{formatStudioDateTime(conflict.endAt)})</>
+                  <>
+                    {' '}
+                    ({formatStudioDateTime(conflict.startAt)}–{formatStudioDateTime(conflict.endAt)}
+                    )
+                  </>
                 )}
               </li>
             ))}
@@ -251,11 +295,21 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
         </div>
       )}
       <div className="actions">
-        <button className="button button-secondary" type="button" onClick={checkSchedule} disabled={Boolean(pending)}>
+        <button
+          className="button button-secondary"
+          type="button"
+          onClick={checkSchedule}
+          disabled={Boolean(pending)}
+        >
           {pending === 'check' ? 'Đang kiểm tra…' : 'Kiểm tra lịch'}
         </button>
         {availability?.alternative && (
-          <button className="button button-secondary" type="button" onClick={applyAlternative} disabled={Boolean(pending)}>
+          <button
+            className="button button-secondary"
+            type="button"
+            onClick={applyAlternative}
+            disabled={Boolean(pending)}
+          >
             Dùng giờ trống đề xuất
           </button>
         )}
@@ -263,12 +317,18 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
           className="button"
           type="button"
           onClick={saveSchedule}
-          disabled={Boolean(pending) || !availability?.available
-            || availability.checkedSegments !== JSON.stringify(segments.map((segment) => ({
-              ...segment,
-              startAt: toStudioTimestamp(segment.startAt),
-              endAt: toStudioTimestamp(segment.endAt),
-            })))}
+          disabled={
+            Boolean(pending) ||
+            !availability?.available ||
+            availability.checkedSegments !==
+              JSON.stringify(
+                segments.map((segment) => ({
+                  ...segment,
+                  startAt: toStudioTimestamp(segment.startAt),
+                  endAt: toStudioTimestamp(segment.endAt),
+                })),
+              )
+          }
         >
           {pending === 'schedule' ? 'Đang lưu…' : 'Lưu lịch đã kiểm tra'}
         </button>
@@ -281,10 +341,9 @@ function BookingDetail({ id }) {
   const { request } = useSession();
   const query = useApiQuery(`/api/bookings/${encodeURIComponent(id)}`, { protected: true });
   const booking = query.data?.booking;
-  const resources = useApiQuery(
-    booking && canChangeSchedule(booking) ? '/api/resources' : null,
-    { protected: true },
-  );
+  const resources = useApiQuery(booking && canChangeSchedule(booking) ? '/api/resources' : null, {
+    protected: true,
+  });
   const { pending, submit } = useSubmission();
   const [actionError, setActionError] = useState('');
   const [message, setMessage] = useState('');
@@ -297,7 +356,9 @@ function BookingDetail({ id }) {
       setMessage('');
       try {
         const result = await request(`/api/bookings/${encodeURIComponent(id)}/cancel`, {
-          protected: true, method: 'POST', signal,
+          protected: true,
+          method: 'POST',
+          signal,
         });
         query.setData({ booking: result.booking });
         setConfirmCancel(false);
@@ -315,7 +376,10 @@ function BookingDetail({ id }) {
       setMessage('');
       try {
         const result = await request(`/api/bookings/${encodeURIComponent(id)}/final-link`, {
-          protected: true, method: 'PUT', body: { url: finalUrl.trim() }, signal,
+          protected: true,
+          method: 'PUT',
+          body: { url: finalUrl.trim() },
+          signal,
         });
         query.setData({ booking: result.booking });
         setFinalUrl(result.booking.finalFileUrl ?? '');
@@ -328,42 +392,73 @@ function BookingDetail({ id }) {
 
   if (query.loading) return <Loading>Đang tải booking…</Loading>;
   if (query.error) {
-    return <LoadError error={query.error} message="Không tải được booking." onRetry={query.retry} />;
+    return (
+      <LoadError error={query.error} message="Không tải được booking." onRetry={query.retry} />
+    );
   }
   if (!booking) return null;
 
   return (
     <div className="stack">
       <div className="page-heading">
-        <Link className="text-link" to={paths.adminBookings}>← Danh sách booking</Link>
+        <Link className="text-link" to={paths.adminBookings}>
+          ← Danh sách booking
+        </Link>
         <h1>{booking.id}</h1>
         <p>{booking.packageName}</p>
       </div>
       <section className="panel stack" aria-labelledby="booking-summary-title">
         <h2 id="booking-summary-title">Tình trạng booking</h2>
         <dl className="admin-booking-facts">
-          <div><dt>Trạng thái</dt><dd><BookingStatus value={booking.status} labels={bookingStatuses} /></dd></div>
-          <div><dt>Thanh toán</dt><dd>{paymentStatuses[booking.paymentStatus] ?? booking.paymentStatus}</dd></div>
-          <div><dt>Tổng tiền</dt><dd>{Number(booking.money.total).toLocaleString('vi-VN')} đ</dd></div>
-          <div><dt>Tiền cọc</dt><dd>{Number(booking.money.deposit).toLocaleString('vi-VN')} đ</dd></div>
-          <div><dt>Còn lại</dt><dd>{Number(booking.money.balance).toLocaleString('vi-VN')} đ</dd></div>
+          <div>
+            <dt>Trạng thái</dt>
+            <dd>
+              <BookingStatus value={booking.status} labels={bookingStatuses} />
+            </dd>
+          </div>
+          <div>
+            <dt>Thanh toán</dt>
+            <dd>{paymentStatuses[booking.paymentStatus] ?? booking.paymentStatus}</dd>
+          </div>
+          <div>
+            <dt>Tổng tiền</dt>
+            <dd>{Number(booking.money.total).toLocaleString('vi-VN')} đ</dd>
+          </div>
+          <div>
+            <dt>Tiền cọc</dt>
+            <dd>{Number(booking.money.deposit).toLocaleString('vi-VN')} đ</dd>
+          </div>
+          <div>
+            <dt>Còn lại</dt>
+            <dd>{Number(booking.money.balance).toLocaleString('vi-VN')} đ</dd>
+          </div>
         </dl>
         <h3>Lịch đã đặt</h3>
         <ul className="admin-booking-segments">
           {booking.segments.map((segment) => (
             <li key={segment.kind}>
               <strong>{segmentLabels[segment.kind] ?? segment.kind}</strong>
-              <span>{formatStudioDateTime(segment.startAt)} – {formatStudioDateTime(segment.endAt)}</span>
+              <span>
+                {formatStudioDateTime(segment.startAt)} – {formatStudioDateTime(segment.endAt)}
+              </span>
             </li>
           ))}
         </ul>
-        {message && <p className="notice" role="status">{message}</p>}
+        {message && (
+          <p className="notice" role="status">
+            {message}
+          </p>
+        )}
         <FormError>{actionError}</FormError>
         {canChangeSchedule(booking) && (
           <div className="stack">
             {resources.loading && <Loading>Đang tải nhân sự và phòng…</Loading>}
             {resources.error && (
-              <LoadError error={resources.error} message="Không tải được nhân sự và phòng." onRetry={resources.retry} />
+              <LoadError
+                error={resources.error}
+                message="Không tải được nhân sự và phòng."
+                onRetry={resources.retry}
+              />
             )}
             {resources.data && (
               <ScheduleEditor
@@ -383,18 +478,34 @@ function BookingDetail({ id }) {
             <h3 id="cancel-booking-title">Hủy booking</h3>
             {confirmCancel ? (
               <>
-                <p className="notice notice-error">Bạn sắp hủy booking này. Thao tác sẽ đổi trạng thái thành Đã hủy.</p>
+                <p className="notice notice-error">
+                  Bạn sắp hủy booking này. Thao tác sẽ đổi trạng thái thành Đã hủy.
+                </p>
                 <div className="actions">
-                  <button className="button" type="button" onClick={cancelBooking} disabled={Boolean(pending)}>
+                  <button
+                    className="button"
+                    type="button"
+                    onClick={cancelBooking}
+                    disabled={Boolean(pending)}
+                  >
                     {pending === 'cancel' ? 'Đang hủy…' : 'Xác nhận hủy booking'}
                   </button>
-                  <button className="button button-secondary" type="button" onClick={() => setConfirmCancel(false)} disabled={Boolean(pending)}>
+                  <button
+                    className="button button-secondary"
+                    type="button"
+                    onClick={() => setConfirmCancel(false)}
+                    disabled={Boolean(pending)}
+                  >
                     Quay lại
                   </button>
                 </div>
               </>
             ) : (
-              <button className="button button-secondary" type="button" onClick={() => setConfirmCancel(true)}>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={() => setConfirmCancel(true)}
+              >
                 Hủy booking
               </button>
             )}
@@ -404,7 +515,12 @@ function BookingDetail({ id }) {
       <section className="panel stack" aria-labelledby="final-link-title">
         <h2 id="final-link-title">Tệp ảnh cuối</h2>
         {booking.finalFileUrl && (
-          <p>Liên kết hiện tại: <a href={booking.finalFileUrl} target="_blank" rel="noreferrer">{booking.finalFileUrl}</a></p>
+          <p>
+            Liên kết hiện tại:{' '}
+            <a href={booking.finalFileUrl} target="_blank" rel="noreferrer">
+              {booking.finalFileUrl}
+            </a>
+          </p>
         )}
         {!canAttachFinalLink(booking) ? (
           <p className="notice">
@@ -413,7 +529,9 @@ function BookingDetail({ id }) {
         ) : (
           <form className="stack" onSubmit={attachFinalLink}>
             <div className="field">
-              <label htmlFor="final-file-url">Liên kết tệp (HTTPS hoặc đường dẫn /assets/...)</label>
+              <label htmlFor="final-file-url">
+                Liên kết tệp (HTTPS hoặc đường dẫn /assets/...)
+              </label>
               <input
                 id="final-file-url"
                 type="text"
@@ -439,7 +557,10 @@ export function AdminBookingsPage() {
       <header className="page-heading">
         <p className="eyebrow">Điều hành studio</p>
         <h1>Booking</h1>
-        <p>Theo dõi tình trạng thanh toán, điều chỉnh lịch sau khi kiểm tra trùng và gắn tệp ảnh cuối.</p>
+        <p>
+          Theo dõi tình trạng thanh toán, điều chỉnh lịch sau khi kiểm tra trùng và gắn tệp ảnh
+          cuối.
+        </p>
       </header>
       <BookingList />
     </div>

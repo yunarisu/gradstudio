@@ -1,14 +1,24 @@
 .eyebrow {
   color: var(--muted);
-  font-size: .9rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
-.admin-status-filter { min-width: min(100%, 15rem); }
-.admin-status-filter select { min-height: 44px; }
-.admin-conversation-card > p:first-of-type { font-weight: 700; }
-.admin-conversation-card > p { overflow-wrap: anywhere; }
-.admin-refresh { justify-self: start; }
+.admin-status-filter {
+  min-width: min(100%, 15rem);
+}
+.admin-status-filter select {
+  min-height: 44px;
+}
+.admin-conversation-card > p {
+  overflow-wrap: anywhere;
+}
+.admin-conversation-card > p:first-of-type {
+  font-weight: 700;
+}
+.admin-refresh {
+  justify-self: start;
+}
 
 .admin-schedule-form {
   padding-top: var(--space-4);
@@ -28,8 +38,12 @@
   padding-inline-start: var(--space-6);
 }
 
-.admin-conflict-list li { padding-inline-start: var(--space-1); }
+.admin-conflict-list li {
+  padding-inline-start: var(--space-1);
+}
 
 @media (min-width: 600px) {
-  .admin-schedule-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
