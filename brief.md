@@ -333,3 +333,11 @@ Từ nhánh tasks/pa3-hoang-ci, rẽ nhánh tasks/pa3-tai-ci-tooling để làm 
 - Sửa các lỗi lint và format phát sinh mà không làm đổi hành vi G1–G11, không sửa docs/api/, mock/ hay .github/workflows/ci.yml.
 - Chạy lại npm ci, npm run format:check, npm run lint, npm run test:ci, npm run build và mock/server.test.mjs; cập nhật FRONTEND.md, brief.md, AI-LOG.md rồi tách commit.
 ```
+
+## 2026-11-30 — Tài G7–G9 route integration
+
+```text
+On a new branch `tasks/pa3-tai-route-integration` from latest `main`, integrate the G7–G9 router handoffs (`checks/g8-router-handoff.patch` and `checks/g9-router-handoff.patch`) into `client/src/app/AppRouter.jsx`, remove unused home placeholders, and sync `client/src/app/paths.js` and `client/src/app/AppLayout.jsx` without dead links or horizontal overflow at 360 px.
+Keep `docs/api/` and `mock/` untouched, then verify direct URLs, reload, browser Back, wrong-role 403, unknown-route 404, and return-to-URL after sign-in against `MOCK_MODE=normal node mock/server.mjs` alongside `npm run format:check`, `npm run lint`, `npm run test:ci`, and `npm run build` in `client/`.
+Finalize the `Routes` table and `Not done` section in `FRONTEND.md`, and record this prompt and the actual verification results in `brief.md` and `AI-LOG.md` in a separate documentation commit.
+```
