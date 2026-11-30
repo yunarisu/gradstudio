@@ -1,0 +1,170 @@
+{
+  "date": "2026-11-30T09:00:42.287Z",
+  "baseCommit": "ebc161974f6f54a5940284aa62758ec079991016",
+  "integration": "checks/g9-router-handoff.patch applied only in temporary worktree",
+  "javascript": true,
+  "checks": [
+    {
+      "name": "Private image error and inline retry",
+      "status": "PASS",
+      "evidence": "Browser blocks image request only; retry decodes real mock image"
+    },
+    {
+      "name": "Loaded-image responsive layout and targets",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 360,
+          "scroll": 345,
+          "client": 345,
+          "targets": [
+            {
+              "label": "← Chi tiết lịch hẹn GS-1024",
+              "height": 44
+            },
+            {
+              "label": "Chọn ảnh preview-1",
+              "height": 44
+            },
+            {
+              "label": "Cập nhật từ studio",
+              "height": 47.59375
+            },
+            {
+              "label": "Mở tệp ảnh cuối",
+              "height": 44
+            }
+          ],
+          "bodyFont": "16px"
+        },
+        {
+          "width": 768,
+          "scroll": 753,
+          "client": 753,
+          "targets": [
+            {
+              "label": "← Chi tiết lịch hẹn GS-1024",
+              "height": 44
+            },
+            {
+              "label": "Chọn ảnh preview-1",
+              "height": 44
+            },
+            {
+              "label": "Cập nhật từ studio",
+              "height": 47.59375
+            },
+            {
+              "label": "Mở tệp ảnh cuối",
+              "height": 44
+            }
+          ],
+          "bodyFont": "16px"
+        },
+        {
+          "width": 1280,
+          "scroll": 1265,
+          "client": 1265,
+          "targets": [
+            {
+              "label": "← Chi tiết lịch hẹn GS-1024",
+              "height": 44
+            },
+            {
+              "label": "Chọn ảnh preview-1",
+              "height": 44
+            },
+            {
+              "label": "Cập nhật từ studio",
+              "height": 47.59375
+            },
+            {
+              "label": "Mở tệp ảnh cuối",
+              "height": 44
+            }
+          ],
+          "bodyFont": "16px"
+        }
+      ]
+    },
+    {
+      "name": "Private blob cleanup on navigation",
+      "status": "PASS",
+      "evidence": "All gallery object URLs revoked"
+    }
+  ],
+  "responsive": [
+    {
+      "width": 360,
+      "scroll": 345,
+      "client": 345,
+      "targets": [
+        {
+          "label": "← Chi tiết lịch hẹn GS-1024",
+          "height": 44
+        },
+        {
+          "label": "Chọn ảnh preview-1",
+          "height": 44
+        },
+        {
+          "label": "Cập nhật từ studio",
+          "height": 47.59375
+        },
+        {
+          "label": "Mở tệp ảnh cuối",
+          "height": 44
+        }
+      ],
+      "bodyFont": "16px"
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "client": 753,
+      "targets": [
+        {
+          "label": "← Chi tiết lịch hẹn GS-1024",
+          "height": 44
+        },
+        {
+          "label": "Chọn ảnh preview-1",
+          "height": 44
+        },
+        {
+          "label": "Cập nhật từ studio",
+          "height": 47.59375
+        },
+        {
+          "label": "Mở tệp ảnh cuối",
+          "height": 44
+        }
+      ],
+      "bodyFont": "16px"
+    },
+    {
+      "width": 1280,
+      "scroll": 1265,
+      "client": 1265,
+      "targets": [
+        {
+          "label": "← Chi tiết lịch hẹn GS-1024",
+          "height": 44
+        },
+        {
+          "label": "Chọn ảnh preview-1",
+          "height": 44
+        },
+        {
+          "label": "Cập nhật từ studio",
+          "height": 47.59375
+        },
+        {
+          "label": "Mở tệp ảnh cuối",
+          "height": 44
+        }
+      ],
+      "bodyFont": "16px"
+    }
+  ]
+}

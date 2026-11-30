@@ -169,6 +169,19 @@ Rejected: None.
 
 By hand: `npm run build` passed with non-blocking React Router module-directive warnings. `node --test mock/server.test.mjs` passed 4/4 tests, including Admin account creation and sign-in, booking cancellation and rescheduling conflict checks, image upload/selection, balance payment, final-link attachment, and delivery receipt. In the local browser, created and signed in as a new mock Admin; saved closing time 19:00 and reminder lead time 36 hours; checked payment status, the conflict with Tuấn and Phòng B, and cancellation of fixture GS-1022. No horizontal overflow was found at 360, 768, or 1280 px, and the browser console had no errors or warnings. These were local mock checks, not a live cross-check with Tài or Hoàng; the Customer/Staff photo-flow UI was not present on this branch.
 
+### 2026-11-30 — Hoàng G9 Customer gallery, balance and delivery
+
+Tool: Codex (GPT-6), automated Edge CDP checks
+
+Asked for: Implement Customer gallery access from booking detail, private images, saved selections with server limits, G7 BALANCE checkout reuse, and API-confirmed delivery on tasks/pa3-hoang-g9-ui. Preserve mock/contracts and hand the shared router registration to Tài.
+
+Kept: G9 component/CSS, the booking-detail gallery link, router patch and reproducible browser evidence. Base ebc161974f6f54a5940284aa62758ec079991016. Existing G7 checkout/return and shared API/session code were reused unchanged. See [G9 handoff](client/src/features/customer/gallery/README.md), [main results](checks/g9-browser-results.json), and [media results](checks/g9-media-results.json).
+
+Changed: Built and tested in the temporary gradstudio-g9 worktree with G7/G9 router registration. npm ci and build exited 0; build reported two React Router directive warnings. Final automated runs recorded 14 PASS and 0 FAIL: 12 browser checks plus HTTP setup and Admin-link items. GS-1023 preserved 30 saved IDs and blocked the 31st; failed saves retained edits. GS-1024 was prepared through real login/conversation/proposal/acceptance/booking/deposit endpoints and Tuấn HTTP upload because G8 was not integrated. Customer selection, save, BALANCE failure/retry/success and receive were exercised through the UI. Thảo attached the final link over HTTP. Reload preserved completion. Additional checks covered image retry, blob cleanup, customer2 concealment, keyboard and three widths.
+
+Rejected: An initial test-harness assertion expected a 31st unchecked photo to toggle using Space while already at the limit. The UI correctly rejected it. The harness was corrected to uncheck a selected photo, and the complete main flow was rerun successfully. No source assertion or business rule was weakened. G8-specific media-race/401 results were not reused as G9 evidence.
+
+By hand: No manual browser execution or independent teammate review is evidenced. All UI interactions/assertions were assistant-driven automation; screenshots were inspected by the assistant. Router integration remains for Tài. No API issue requiring Phúc was identified. No stage, commit or push was performed.
 ### 2026-11-30 — Hoàng G8 Staff jobs and media acceptance
 
 Tool: Codex (GPT-6), automated Edge CDP checks
