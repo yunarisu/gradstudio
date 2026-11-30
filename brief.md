@@ -120,3 +120,81 @@ lần đầu vì booking này đã cọc sẵn.
 Báo commit nền, file đã sửa, kết quả build, kết quả từng ca trình duyệt,
 và phần đăng ký route còn cần Tài gộp. Chưa commit hoặc push.
 ```
+
+## 2026-11-30 — G8 Staff implementation request
+
+```text
+Tôi là Thái Hoàng, phụ trách G8 của GradStudio PA#3. Trên nhánh
+tasks/pa3-hoang-g8-ui, hãy triển khai và kiểm thử màn hình /staff/jobs
+để Mai và Tuấn dùng được trên bản build React.
+
+Trước khi sửa, đọc AGENTS.md, FRONTEND.md, docs/api/11-jobs.md,
+docs/api/12-gallery.md, route /staff/jobs hiện tại và API client/session
+dùng chung. Kiểm tra HEAD vì Tài hoặc Phúc có thể đã cập nhật main.
+Tận dụng phần có sẵn. Giữ phạm vi thay đổi trong G8.
+
+1. Danh sách công việc
+- Dùng GET /api/jobs với phiên Staff đang đăng nhập. Hiện giờ, địa điểm,
+  nhiệm vụ, mã booking và tiến độ. Có trạng thái đang tải, danh sách
+  rỗng, lỗi và nút thử lại.
+- Mai và Tuấn phải thấy đúng các công việc API trả về cho từng tài khoản.
+
+2. Cập nhật tiến độ
+- Dùng PATCH /api/jobs/:jobId theo 11-jobs.md. Lấy trạng thái hiển thị
+  từ kết quả API. Chặn gửi lặp khi đang chờ. Nếu API báo lỗi, giữ trạng
+  thái trước đó và hiển thị lý do. Sau khi reload, tiến độ phải còn đúng.
+
+3. Upload và xem ảnh của booking
+- Từ công việc được giao, dùng bookingId của công việc đó để mở thư viện
+  và upload. Gửi FormData với field "file"; để trình duyệt tự đặt
+  Content-Type multipart và boundary.
+- Chấp nhận PNG/JPEG/WebP, file không rỗng, tối đa 5 MiB. Có label cho
+  ô chọn file và lỗi cạnh trường. Nhớ rằng file đúng 5 MiB là hợp lệ.
+- Sau khi upload thành công, tải lại danh sách từ API. Với ảnh riêng tư,
+  fetch bằng Bearer token, hiển thị blob qua object URL và thu hồi URL
+  khi đổi booking hoặc rời màn hình. Kiểm tra API client hiện tại trước
+  khi dùng vì request JSON, multipart và response ảnh có cách xử lý khác nhau.
+
+4. Router và phạm vi
+- Dùng lại role guard của Staff. Nếu router vẫn do Tài trực tiếp sửa,
+  bàn giao thay đổi tối thiểu để thay màn placeholder tại /staff/jobs.
+  Có thể thử đăng ký route trong worktree tạm như G7; ghi rõ bản nào
+  được dùng để nghiệm thu. Giữ nguyên mock, hợp đồng API và cấu hình CI.
+
+5. Nghiệm thu trên Vite preview với mock thật
+- Trên mock normal mới, chuẩn bị GS-1024 đã cọc qua API. Ghi bước này
+  là dữ liệu chuẩn bị. Sau đó thực hiện các thao tác G8 qua trình duyệt.
+- Đăng nhập Mai: thấy ca trang điểm 13:00–14:00. Đăng xuất và đăng nhập
+  Tuấn: thấy ca chụp 14:00–16:00 ở Phòng B.
+- Tuấn chuyển công việc sang IN_PROGRESS, reload để xác nhận. Upload
+  một PNG vào GS-1024, kiểm tra ảnh hiển thị thực sự và vẫn xem được sau
+  reload. Trên seed mới, ảnh upload đầu tiên phải là preview-1.
+- Thử file sai định dạng và file lớn hơn 5 MiB: có lỗi cạnh trường,
+  không tạo ảnh mới. Kiểm tra bàn phím và bố cục ở 360/768/1280 px.
+- Chạy build, lưu minh chứng vừa đủ và báo PASS/FAIL/BLOCKED cho từng
+  ca. Báo file đã sửa, commit nền, phần router cần Tài gộp và lỗi còn lại.
+  Chưa stage, commit hoặc push.
+```
+
+## 2026-11-30 — Additional G8 media checks
+
+```text
+Trên nhánh tasks/pa3-hoang-g8-ui, bổ sung hai ca kiểm thử cho /staff/jobs.
+
+1. Cùng một tài khoản Staff được phân công ở hai booking A và B. Mở ảnh
+   booking A rồi chuyển nhanh sang B trong khi request ảnh A còn chờ.
+   Xác nhận ảnh A không xuất hiện dưới booking B, kể cả khi response A
+   về muộn. Nếu seed chưa đủ hai booking, ghi rõ cách chuẩn bị dữ liệu
+   và phân biệt dữ liệu thật với dữ liệu mô phỏng.
+
+2. Cho request tải file ảnh riêng tư trả 401 sau khi danh sách ảnh đã tải
+   thành công. Xác nhận UI xử lý theo cơ chế phiên hiện có, không loading
+   vô hạn và không giữ ảnh riêng tư trên màn hình sau khi đăng xuất.
+   Nếu mô phỏng 401 ở trình duyệt, ghi rõ đó là lỗi được mô phỏng.
+
+Nếu phát hiện lỗi, sửa tối thiểu trong G8 và chạy lại các ca hồi quy bị
+ảnh hưởng. Cập nhật kết quả kiểm thử và thêm mục G8 ngày 30/11 vào
+AI-LOG.md theo mẫu hiện có. Ghi rõ 18 ca ban đầu chạy trong worktree
+tạm; chỉ ghi thao tác thủ công khi có bằng chứng. Báo git status
+--short --untracked-files=all ở cuối. Chưa stage, commit hoặc push.
+```
