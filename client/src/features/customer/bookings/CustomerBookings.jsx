@@ -104,6 +104,7 @@ function BookingDetail({ id }) {
         <p>{booking.photoLimit} ảnh chỉnh sửa · Thời gian theo giờ Việt Nam</p>
         <BookingSchedule segments={booking.segments} />
       </section>
+      <Link className="button button-secondary" to={`${bookingPath(id)}/gallery`}>Chọn và nhận ảnh</Link>
       <section className="panel stack" aria-labelledby="booking-payment">
         <h2 id="booking-payment">Chi phí và đặt cọc</h2>
         <dl className="booking-money">

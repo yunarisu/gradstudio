@@ -1,0 +1,29 @@
+diff --git a/client/src/app/AppRouter.jsx b/client/src/app/AppRouter.jsx
+index 909ccf3..e55c953 100644
+--- a/client/src/app/AppRouter.jsx
++++ b/client/src/app/AppRouter.jsx
+@@ -1,3 +1,5 @@
++import { g7CustomerScreens } from '../features/customer/bookings/g7Routes.jsx';
++import { CustomerGalleryPage } from '../features/customer/gallery/CustomerGalleryPage.jsx';
+ import { Navigate, Route, Routes, matchPath, useLocation } from 'react-router-dom';
+ import { CatalogPage } from '../features/catalog/CatalogPage.jsx';
+ import { SignInPage } from '../features/auth/SignInPage.jsx';
+@@ -6,7 +8,7 @@ import { ConversationPage } from '../features/customer/conversations/Conversatio
+ import { AdminConversationsPage, AdminConversationPage } from '../features/admin/conversations/AdminConversations.jsx';
+ import { AdminBookingsPage, AdminBookingPage } from '../features/admin/bookings/AdminBookings.jsx';
+ import { SuperadminAccountsPage, SuperadminSettingsPage } from '../features/superadmin/SuperadminPages.jsx';
+-import { CustomerHome, RoleHome } from '../features/home/RoleHome.jsx';
++import { RoleHome } from '../features/home/RoleHome.jsx';
+ import { useSession } from '../shared/session/SessionProvider.jsx';
+ import { AppLayout } from './AppLayout.jsx';
+ import { paths, roleHomePaths } from './paths.js';
+@@ -14,7 +16,8 @@ import { ForbiddenPage, NotFoundPage } from './RouteMessages.jsx';
+
+ const roleScreens = {
+   customer: [
+-    { path: paths.customerHome, element: <CustomerHome /> },
++    ...g7CustomerScreens,
++    { path: '/customer/bookings/:bookingId/gallery', element: <CustomerGalleryPage /> },
+     { path: paths.customerConversations, element: <ConversationsPage /> },
+     { path: paths.customerConversation, element: <ConversationPage /> },
+   ],

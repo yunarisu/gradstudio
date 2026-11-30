@@ -1,0 +1,689 @@
+{
+  "date": "2026-11-30T08:59:27.445Z",
+  "baseCommit": "ebc161974f6f54a5940284aa62758ec079991016",
+  "integration": "checks/g9-router-handoff.patch applied only in temporary worktree",
+  "javascript": true,
+  "checks": [
+    {
+      "name": "GS-1023 save 30, reject 31st, reload exact selection",
+      "status": "PASS",
+      "evidence": [
+        "Chọn ảnh preview-1023-01",
+        "Chọn ảnh preview-1023-02",
+        "Chọn ảnh preview-1023-03",
+        "Chọn ảnh preview-1023-04",
+        "Chọn ảnh preview-1023-05",
+        "Chọn ảnh preview-1023-06",
+        "Chọn ảnh preview-1023-07",
+        "Chọn ảnh preview-1023-08",
+        "Chọn ảnh preview-1023-09",
+        "Chọn ảnh preview-1023-10",
+        "Chọn ảnh preview-1023-11",
+        "Chọn ảnh preview-1023-12",
+        "Chọn ảnh preview-1023-13",
+        "Chọn ảnh preview-1023-14",
+        "Chọn ảnh preview-1023-15",
+        "Chọn ảnh preview-1023-16",
+        "Chọn ảnh preview-1023-17",
+        "Chọn ảnh preview-1023-18",
+        "Chọn ảnh preview-1023-19",
+        "Chọn ảnh preview-1023-20",
+        "Chọn ảnh preview-1023-21",
+        "Chọn ảnh preview-1023-22",
+        "Chọn ảnh preview-1023-23",
+        "Chọn ảnh preview-1023-24",
+        "Chọn ảnh preview-1023-25",
+        "Chọn ảnh preview-1023-26",
+        "Chọn ảnh preview-1023-27",
+        "Chọn ảnh preview-1023-28",
+        "Chọn ảnh preview-1023-29",
+        "Chọn ảnh preview-1023-30"
+      ]
+    },
+    {
+      "name": "Replace selection and preserve draft on failed save",
+      "status": "PASS",
+      "evidence": "Unchecked first, checked 31st; offline save retained draft; retry saved"
+    },
+    {
+      "name": "Empty gallery",
+      "status": "PASS",
+      "evidence": "Fresh real GS-1024 before Staff upload"
+    },
+    {
+      "name": "HTTP SETUP GS-1024 and Staff preview-1",
+      "status": "PASS",
+      "evidence": "Real conversation, proposal, acceptance, booking, deposit and Tuấn multipart upload; G8 router not integrated"
+    },
+    {
+      "name": "BALANCE thất bại via shared G7 checkout",
+      "status": "PASS",
+      "evidence": "← Chi tiết lịch hẹn GS-1024\nChọn và nhận ảnh · GS-1024\n\nTrạng thái: Đã đặt lịch\n\nKhoản còn phải trả: 1.260.000 ₫\n\nĐang chọn: 1/30 ảnh. Đã lưu: 1 ảnh.\n\nĐang tải ảnh…\n\nChọn ảnh preview-1\n\nTrong lựa chọn đã lưu\n\nLưu lựa chọn\nThanh toán 70% còn lại\nCập nhật từ studio"
+    },
+    {
+      "name": "BALANCE thành công via shared G7 checkout",
+      "status": "PASS",
+      "evidence": "← Chi tiết lịch hẹn GS-1024\nChọn và nhận ảnh · GS-1024\n\nTrạng thái: Đã đặt lịch\n\nĐã thanh toán đủ; không còn dư nợ.\n\nĐang chọn: 1/30 ảnh. Đã lưu: 1 ảnh.\n\nĐang tải ảnh…\n\nChọn ảnh preview-1\n\nTrong lựa chọn đã lưu\n\nCập nhật từ studio\n\nĐang chờ studio bàn giao"
+    },
+    {
+      "name": "Admin G10 final link via HTTP",
+      "status": "PASS",
+      "evidence": "Real PUT final-link; not Admin browser interaction"
+    },
+    {
+      "name": "Receive confirmed by API and persists after reload",
+      "status": "PASS",
+      "evidence": "← Chi tiết lịch hẹn GS-1024\nChọn và nhận ảnh · GS-1024\n\nTrạng thái: Hoàn thành\n\nĐã thanh toán đủ; không còn dư nợ.\n\nĐang chọn: 1/30 ảnh. Đã lưu: 1 ảnh.\n\nĐang tải ảnh…\n\nChọn ảnh preview-1\n\nTrong lựa chọn đã lưu\n\nCập nhật từ studio\nẢnh hoàn thiện\nMở tệp ảnh cuối"
+    },
+    {
+      "name": "Responsive 360/768/1280",
+      "status": "PASS",
+      "evidence": [
+        {
+          "width": 360,
+          "scroll": 345,
+          "client": 345
+        },
+        {
+          "width": 768,
+          "scroll": 753,
+          "client": 753
+        },
+        {
+          "width": 1280,
+          "scroll": 1265,
+          "client": 1265
+        }
+      ]
+    },
+    {
+      "name": "Keyboard checkbox selection",
+      "status": "PASS",
+      "evidence": "Space toggles labeled checkbox"
+    },
+    {
+      "name": "customer2 ownership concealment",
+      "status": "PASS",
+      "evidence": "404 booking; no Linh image"
+    }
+  ],
+  "responsive": [
+    {
+      "width": 360,
+      "scroll": 345,
+      "client": 345
+    },
+    {
+      "width": 768,
+      "scroll": 753,
+      "client": 753
+    },
+    {
+      "width": 1280,
+      "scroll": 1265,
+      "client": 1265
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-01/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-02/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-03/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-04/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-05/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-06/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-07/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-08/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-09/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-10/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-11/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-12/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-13/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-14/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-15/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-16/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-17/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-18/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-19/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-20/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-21/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-22/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-23/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-24/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-25/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-26/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-27/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-28/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-29/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-30/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-31/file"
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/selection"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-01/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-02/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-03/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-04/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-05/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-06/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-07/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-08/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-09/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-10/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-11/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-12/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-13/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-14/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-15/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-16/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-17/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-18/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-19/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-20/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-21/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-22/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-23/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-24/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-25/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-26/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-27/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-28/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-29/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-30/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-31/file"
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/selection"
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/selection"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file"
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/selection"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/payments"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/payments"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-3"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-3"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-3/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/receive"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/previews/preview-1/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-01/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-02/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-03/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-04/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-05/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-06/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-07/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-08/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-09/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-10/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-11/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-12/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-13/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-14/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-15/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-16/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-17/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-18/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-19/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-20/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-21/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-22/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-23/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-24/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-25/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-26/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-27/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-28/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-29/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-30/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023/previews/preview-1023-31/file"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    }
+  ]
+}

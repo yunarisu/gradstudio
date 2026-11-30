@@ -120,3 +120,64 @@ lần đầu vì booking này đã cọc sẵn.
 Báo commit nền, file đã sửa, kết quả build, kết quả từng ca trình duyệt,
 và phần đăng ký route còn cần Tài gộp. Chưa commit hoặc push.
 ```
+
+## 2026-11-30 — G9 Customer gallery request
+
+```text
+Tôi là Thái Hoàng. Hãy triển khai và nghiệm thu G9 của GradStudio PA#3
+trên nhánh tasks/pa3-hoang-g9-ui. Mục tiêu: Linh mở gallery từ chi tiết
+booking, lưu lựa chọn ảnh, thanh toán BALANCE qua checkout G7 và nhận ảnh
+sau khi Admin gắn liên kết tệp cuối.
+
+Trước khi sửa, đọc AGENTS.md, FRONTEND.md, docs/api/06-bookings.md,
+09-payments.md, 12-gallery.md, 13-final-link.md và 14-delivery.md.
+Kiểm tra router hiện tại, API client, session và các component G7 đã có.
+Ghi commit nền. Dùng lại checkout/return G7 cho BALANCE.
+
+1. Mở gallery và xem ảnh riêng tư
+- Từ chi tiết booking có liên kết thật tới /customer/bookings/:bookingId/gallery.
+- Lấy booking, danh sách ảnh và lựa chọn đã lưu từ API. Lấy giới hạn chọn
+  từ response; hiển thị số ảnh đang chọn và giới hạn.
+- Tải ảnh riêng tư bằng Bearer token. Thu hồi blob URL khi đổi booking
+  hoặc rời màn hình. Khi tải lỗi, cho thử lại ngay tại trang. Có trạng
+  thái đang tải, gallery rỗng và thông báo khi không tìm thấy booking.
+
+2. Chọn và lưu ảnh
+- Chỉ chọn ảnh của booking hiện tại. Dùng control có nhãn và thao tác
+  được bằng bàn phím. Phân biệt lựa chọn đang chỉnh với lựa chọn đã lưu.
+- Với GS-1023, chọn và lưu 30 ảnh được. Khi thử chọn ảnh thứ 31, giải
+  thích giới hạn, giữ nguyên 30 ảnh và vẫn cho bỏ chọn để thay ảnh khác.
+- Lưu bằng PUT /api/bookings/:bookingId/selection. Reload phải khôi phục
+  đúng các ID server đã lưu. Nếu lưu lỗi, giữ lựa chọn đang chỉnh để thử lại.
+- Nếu còn thay đổi chưa lưu, yêu cầu lưu trước khi chuyển sang thanh toán
+  để khách biết chính xác bộ ảnh nào sẽ được xử lý.
+
+3. Thanh toán và nhận ảnh
+- Sau buổi chụp, khi đã cọc và có lựa chọn đã lưu, cho tạo giao dịch
+  kind BALANCE. Hiển thị số tiền từ booking và mở checkoutUrl do API trả.
+  Chặn gửi lặp. Tôn trọng các điều kiện và lỗi nghiệp vụ từ server.
+- Khi quay lại từ checkout, đọc lại booking và selection. Nếu thanh toán
+  thất bại, thể hiện còn dư nợ; nếu thành công, thể hiện đã trả đủ.
+- Khi đã PAID nhưng chưa có finalFileUrl, hiện “Đang chờ studio bàn giao”.
+  Khi đủ điều kiện, Linh bấm “Nhận ảnh” để gọi endpoint receive. Chỉ hiện
+  “Hoàn thành” sau khi API xác nhận. Cho mở liên kết tệp cuối từ dữ liệu
+  booking. Mở lại trang phải giữ trạng thái hoàn thành.
+
+4. Nghiệm thu trên Vite preview với mock thật
+- GS-1023: lưu 30 ảnh → thử ảnh thứ 31 → reload → vẫn đúng 30 ID đã lưu.
+- GS-1024: dùng ảnh Tuấn upload ở G8 trên cùng instance mock. Nếu G8 chưa
+  ghép router, chuẩn bị booking và upload qua HTTP với tài khoản Staff;
+  ghi rõ phần chuẩn bị đó. Các thao tác chọn, lưu, trả 70% và nhận ảnh
+  phải được thử qua giao diện Customer.
+- Chạy trình tự: Linh lưu ảnh → thử thanh toán thất bại → thử lại thành
+  công → thấy trạng thái chờ studio → Admin gắn final link theo G10 →
+  Linh nhận ảnh → reload thấy Hoàn thành. Ghi rõ bước Admin dùng UI hay HTTP.
+- Thử customer2 mở URL gallery của Linh, kiểm tra không hiển thị ảnh
+  của Linh. Kiểm tra bàn phím và bố cục tại 360/768/1280 px.
+
+Giữ nguyên API và mock. Nếu router chung còn do Tài tích hợp, cung cấp
+patch tối thiểu và thử trên worktree tạm như G7/G8. Lưu prompt vào brief.md,
+ghi kết quả thực tế vào AI-LOG.md, kèm file minh chứng. Báo PASS/FAIL/BLOCKED
+từng ca, file thay đổi và phần còn chờ Tài hoặc Phúc. Chưa stage, commit
+hoặc push.
+```
