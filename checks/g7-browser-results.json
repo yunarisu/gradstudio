@@ -1,0 +1,527 @@
+{
+  "date": "2026-11-30T04:36:53.100Z",
+  "baseCommit": "d4777385bdfed0d719b0350a0e1270342472abd9",
+  "integration": "checks/g7-router-handoff.patch applied only in temporary worktree",
+  "javascript": true,
+  "checks": [
+    {
+      "name": "GS-1023 direct URL and reload",
+      "status": "PASS",
+      "evidence": "Confirmed/deposit paid; no first-deposit action"
+    },
+    {
+      "name": "Empty reminder and preserved Customer actions",
+      "status": "PASS",
+      "evidence": "Chào Linh\n\nXem lại các cuộc trao đổi hoặc gửi yêu cầu đặt lịch chụp mới.\n\nHội thoại của tôi\nXem dịch vụ\nLịch chụp của tôi\nNhắc lịch chụp\n\nThời gian theo giờ Việt Nam. Trạng thái email do studio cung cấp; bản thử nghiệm không gửi email thật.\n\nChưa có nhắc lịch. Nhắc lịch sẽ được tạo khi đặt cọc thành công."
+    },
+    {
+      "name": "HTTP prerequisite through actual proposal/acceptance/booking endpoints",
+      "status": "PASS",
+      "evidence": {
+        "id": "GS-1024",
+        "conversationId": "conv-1024",
+        "customerId": "u-linh",
+        "packageId": "graduation-premium",
+        "packageName": "Gói Tốt nghiệp Premium",
+        "photoLimit": 30,
+        "segments": [
+          {
+            "kind": "MAKEUP",
+            "startAt": "2026-10-24T13:00:00+07:00",
+            "endAt": "2026-10-24T14:00:00+07:00",
+            "staffId": "u-mai",
+            "roomId": null
+          },
+          {
+            "kind": "SHOOT",
+            "startAt": "2026-10-24T14:00:00+07:00",
+            "endAt": "2026-10-24T16:00:00+07:00",
+            "staffId": "u-tuan",
+            "roomId": "room-b"
+          }
+        ],
+        "money": {
+          "currency": "VND",
+          "total": 1800000,
+          "deposit": 540000,
+          "balance": 1260000
+        },
+        "status": "PENDING_DEPOSIT",
+        "paymentStatus": "UNPAID",
+        "finalFileUrl": null
+      }
+    },
+    {
+      "name": "Home to list to GS-1024",
+      "status": "PASS",
+      "evidence": "API schedule, status and money rendered"
+    },
+    {
+      "name": "Pending lock and keyboard repeat",
+      "status": "PASS",
+      "evidence": "One POST only; disabled while pending; API checkoutUrl opened"
+    },
+    {
+      "name": "Pending checkout survives booking and checkout reload",
+      "status": "PASS",
+      "evidence": "pay-1 reused without creating another attempt"
+    },
+    {
+      "name": "Failed deposit and failed return reload",
+      "status": "PASS",
+      "evidence": "PENDING_DEPOSIT retained; retry available"
+    },
+    {
+      "name": "Retry succeeds and successful return reload",
+      "status": "PASS",
+      "evidence": "pay-2 succeeded; booking confirmed; deposit action removed"
+    },
+    {
+      "name": "Reminder from API after deposit",
+      "status": "PASS",
+      "evidence": "Chào Linh\n\nXem lại các cuộc trao đổi hoặc gửi yêu cầu đặt lịch chụp mới.\n\nHội thoại của tôi\nXem dịch vụ\nLịch chụp của tôi\nNhắc lịch chụp\n\nThời gian theo giờ Việt Nam. Trạng thái email do studio cung cấp; bản thử nghiệm không gửi email thật.\n\nLịch hẹn GS-1024\n\nNhắc lúc 13:00 · 23/10/2026\n\nKênh: Tài khoản, Email\n\nEmail: Đã gửi"
+    },
+    {
+      "name": "Responsive screens",
+      "status": "PASS",
+      "evidence": "Five screens at 360/768/1280; no overflow; 44px targets; one h1; screenshots saved"
+    },
+    {
+      "name": "Missing, duplicate and invalid payment parameters",
+      "status": "PASS",
+      "evidence": "No false success; clear messages and navigation"
+    },
+    {
+      "name": "Network error and retry",
+      "status": "PASS",
+      "evidence": "Browser offline for read only; recovered against normal mock"
+    },
+    {
+      "name": "Signed-out deep link returns after login",
+      "status": "PASS",
+      "evidence": "/customer/bookings/GS-1023 preserved"
+    },
+    {
+      "name": "Wrong role guard",
+      "status": "PASS",
+      "evidence": "Admin cannot render Customer booking"
+    },
+    {
+      "name": "Foreign booking concealment",
+      "status": "PASS",
+      "evidence": "Customer2 sees 404 message"
+    },
+    {
+      "name": "Shared checkout/return for BALANCE",
+      "status": "PASS",
+      "evidence": "Selection and BALANCE attempt prepared via HTTP; UI settled amount 1,260,000"
+    }
+  ],
+  "responsive": [
+    {
+      "name": "home",
+      "width": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "bookings",
+      "width": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "booking",
+      "width": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "checkout",
+      "width": 360,
+      "clientWidth": 345,
+      "scrollWidth": 345,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "return",
+      "width": 360,
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "bookings",
+      "width": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "booking",
+      "width": 768,
+      "clientWidth": 753,
+      "scrollWidth": 753,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "checkout",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "return",
+      "width": 768,
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "home",
+      "width": 1280,
+      "clientWidth": 1265,
+      "scrollWidth": 1265,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "bookings",
+      "width": 1280,
+      "clientWidth": 1265,
+      "scrollWidth": 1265,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "booking",
+      "width": 1280,
+      "clientWidth": 1265,
+      "scrollWidth": 1265,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "checkout",
+      "width": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    },
+    {
+      "name": "return",
+      "width": 1280,
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "bodyFont": "16px",
+      "smallTargets": [],
+      "h1": 1
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/payments"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-1/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024/payments"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1024"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/missing"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-2/result"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/conversations"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/bookings/GS-1023"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/catalog"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/auth/login"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/reminders"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-3"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:4173/api/payments/pay-3"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:4173/api/payments/pay-3/result"
+    }
+  ]
+}

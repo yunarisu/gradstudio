@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30",
+  "producer": "Assistant-run checks; not independent team review",
+  "base": "d4777385bdfed0d719b0350a0e1270342472abd9",
+  "build": {
+    "command": "npm.cmd run build",
+    "location": "temporary worktree client with g7-router-handoff.patch",
+    "exitCode": 0,
+    "modules": 58,
+    "warnings": "Two existing React Router use client module-level directive warnings"
+  },
+  "emptyStates": {
+    "browser": "Integrated browser",
+    "mockMode": "empty",
+    "result": "PASS",
+    "bookingList": "Bạn chưa có lịch hẹn. Hãy trao đổi với studio để được tư vấn.",
+    "reminders": "Chưa có nhắc lịch. Nhắc lịch sẽ được tạo khi đặt cọc thành công."
+  },
+  "contrast": [
+    {
+      "name": "body",
+      "fg": "#29251f",
+      "bg": "#faf7f1",
+      "ratio": 14.24
+    },
+    {
+      "name": "muted",
+      "fg": "#635b50",
+      "bg": "#fffdf9",
+      "ratio": 6.58
+    },
+    {
+      "name": "button",
+      "fg": "#ffffff",
+      "bg": "#77521f",
+      "ratio": 6.97
+    },
+    {
+      "name": "status",
+      "fg": "#5c3d15",
+      "bg": "#f0e6d4",
+      "ratio": 7.96
+    },
+    {
+      "name": "error",
+      "fg": "#863f32",
+      "bg": "#faeee8",
+      "ratio": 6.66
+    },
+    {
+      "name": "disabled",
+      "fg": "#5e5548",
+      "bg": "#e7e0d4",
+      "ratio": 5.58
+    }
+  ],
+  "limits": [
+    "Router patch is tested in temporary worktree only; shared router on feature branch remains unchanged.",
+    "No real payment or email is sent.",
+    "PA2 JavaScript-disabled/W3C static-page checks were not rerun for these React routes.",
+    "Compositor mismatch in integrated-browser resized screenshots was avoided by replacing all 15 screenshots with isolated headless Edge captures."
+  ]
+}

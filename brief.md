@@ -73,3 +73,50 @@ Review \`git status --short\`, \`git diff --check\`, and \`git diff HEAD -- docs
 
 Record this exact prompt in a dated PA#3 entry in \`brief.md\`. Draft an \`AI-LOG.md\` entry for my review using the project’s \`Tool\`, \`Asked for\`, \`Kept\`, \`Changed\`, \`Rejected\`, and \`By hand\` fields. Base the draft on observed work and leave human verification for me to record.
 ~~~~
+
+## Actual PA#3 G7 implementation request — 2026-11-30
+
+```text
+Tôi là Thái Hoàng. Hãy triển khai G7 – lịch chụp, nhắc lịch và đặt cọc
+của Customer – trên nhánh tasks/pa3-hoang-g7-ui.
+
+QA tại commit d477738 đã xác nhận API hoạt động qua HTTP. Lỗi trình duyệt
+đầu tiên: Linh đăng nhập được nhưng /customer/bookings hiện
+“Không tìm thấy trang” và chưa gọi GET /api/bookings.
+
+Đọc AGENTS.md, FRONTEND.md, docs/api/06-bookings.md, 09-payments.md,
+10-reminders.md, client/src/app/AppRouter.jsx và các màn Customer hiện có.
+Nếu HEAD mới hơn d477738, kiểm tra phần đã được đồng đội triển khai và
+chỉ bổ sung những gì còn thiếu. Dùng lại API client, session, role guard,
+CSS và quy ước tổ chức component hiện có.
+
+Hoàn thành các thao tác sau:
+1. Từ /customer, Linh thấy nhắc lịch từ API và có liên kết thật tới
+   danh sách booking. Giữ các chức năng Customer hiện có.
+2. /customer/bookings hiển thị booking của Linh. Bấm một booking mở
+   /customer/bookings/:bookingId, thấy gói, các chặng lịch, trạng thái,
+   tổng tiền, tiền cọc và số dư lấy từ API.
+3. Với GS-1024 đang chờ cọc, nút đặt cọc tạo payment kind DEPOSIT và
+   mở đúng checkoutUrl do API trả. Chống bấm gửi lặp khi đang chờ.
+4. /payments/test/:paymentId và /payments/return xử lý thành công,
+   thất bại, thiếu tham số và tải lại. Dùng trạng thái trả về từ API.
+   Khi cọc thất bại, khách quay lại booking và thử lại được.
+   Thiết kế hai màn thanh toán để G9 có thể dùng lại cho BALANCE.
+5. Có loading, lỗi kèm thử lại, trạng thái rỗng và điều hướng bằng
+   bàn phím. Giữ nguyên API contract, mock và lockfile.
+
+Router dùng chung do Tài phụ trách. Hãy triển khai các component G7
+và chuẩn bị đúng phần đăng ký route, role guard và liên kết điều hướng
+cần bàn giao cho Tài. Nếu nhóm đã cho phép sửa router trên nhánh này,
+tích hợp tối thiểu theo quy ước hiện có. Nếu chưa, thử đăng ký route
+trong worktree tạm để nghiệm thu và tách rõ thay đổi nào Tài cần áp dụng.
+
+Chạy build và kiểm tra bằng trình duyệt trên Vite preview với mock normal.
+Dùng GS-1023 để thử mở URL trực tiếp và reload trang chi tiết.
+Dùng GS-1024 mới tạo qua luồng thật để thử cọc thất bại → thử lại thành
+công → quay về booking thấy Đã đặt lịch. Không dùng GS-1023 để thử cọc
+lần đầu vì booking này đã cọc sẵn.
+
+Báo commit nền, file đã sửa, kết quả build, kết quả từng ca trình duyệt,
+và phần đăng ký route còn cần Tài gộp. Chưa commit hoặc push.
+```
