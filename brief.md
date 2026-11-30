@@ -322,3 +322,14 @@ AI-LOG.md theo mẫu hiện có. Ghi rõ 18 ca ban đầu chạy trong worktree
 tạm; chỉ ghi thao tác thủ công khi có bằng chứng. Báo git status
 --short --untracked-files=all ở cuối. Chưa stage, commit hoặc push.
 ```
+
+## 2026-11-30 — Tài CI tooling handoff (@biomejs/biome and npm scripts)
+
+```text
+Từ nhánh tasks/pa3-hoang-ci, rẽ nhánh tasks/pa3-tai-ci-tooling để làm xanh PR #18 trước khi merge vào main:
+- Cài @biomejs/biome làm devDependency dùng cho cả format check và lint trong client/.
+- Thêm cấu hình client/biome.json (loại trừ dist, node_modules, package-lock.json; bật rules recommended).
+- Bổ sung 3 script vào client/package.json gồm format:check (không --write), lint (--error-on-warnings), và test:ci (node --test tests/client.test.mjs).
+- Sửa các lỗi lint và format phát sinh mà không làm đổi hành vi G1–G11, không sửa docs/api/, mock/ hay .github/workflows/ci.yml.
+- Chạy lại npm ci, npm run format:check, npm run lint, npm run test:ci, npm run build và mock/server.test.mjs; cập nhật FRONTEND.md, brief.md, AI-LOG.md rồi tách commit.
+```
