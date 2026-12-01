@@ -166,7 +166,7 @@ function GalleryEditor({ initialBooking, data, refresh }) {
       {!data.items.length && <p>Chưa có ảnh xem trước. Vui lòng chờ studio tải ảnh lên.</p>}
       <div className="customer-gallery">
         {data.items.map((preview) => (
-          <article className="panel stack" key={preview.id}>
+          <figure className="panel stack" key={preview.id}>
             <PrivatePreview preview={preview} />
             <label className="gallery-choice">
               <input
@@ -180,7 +180,7 @@ function GalleryEditor({ initialBooking, data, refresh }) {
             <p className="muted">
               {saved.previewIds.includes(preview.id) ? 'Trong lựa chọn đã lưu' : 'Chưa lưu ảnh này'}
             </p>
-          </article>
+          </figure>
         ))}
       </div>
       <FormError>{error}</FormError>

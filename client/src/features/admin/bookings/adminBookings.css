@@ -8,6 +8,9 @@
   font-size: 1.5rem;
 }
 .admin-booking-card h2 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent);
   text-underline-offset: 0.2em;
 }

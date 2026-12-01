@@ -542,11 +542,15 @@ function AdminConversationDetail({ id }) {
         }
       } catch (error) {
         if (signal.aborted) return;
-        setActionError(
-          error.status === 409
-            ? error.message
-            : 'Chưa gửi được tin nhắn. Nội dung vẫn được giữ để bạn thử lại.',
-        );
+        if (error.fields?.text) {
+          setMessageErrorText(error.fields.text);
+        } else {
+          setActionError(
+            error.status === 409
+              ? error.message
+              : 'Chưa gửi được tin nhắn. Nội dung vẫn được giữ để bạn thử lại.',
+          );
+        }
       }
     });
   }

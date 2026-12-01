@@ -182,7 +182,9 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
         onUpdate(result.booking);
         setMessage('Đã cập nhật lịch. Máy chủ đã kiểm tra lại tài nguyên.');
       } catch (error) {
-        setActionError(error.message);
+        const fieldMessages = Object.values(error.fields ?? {}).filter(Boolean);
+        if (fieldMessages.length) setFieldError(fieldMessages.join(' '));
+        else setActionError(error.message);
         setAvailability(null);
       }
     });
@@ -263,7 +265,7 @@ function ScheduleEditor({ booking, resources, onUpdate }) {
           </fieldset>
         );
       })}
-      <FieldError>{fieldError}</FieldError>
+      <FieldError id="schedule-field-error">{fieldError}</FieldError>
       <FormError>{actionError}</FormError>
       {message && (
         <p className="notice" role="status">
@@ -349,6 +351,7 @@ function BookingDetail({ id }) {
   const [message, setMessage] = useState('');
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [finalUrl, setFinalUrl] = useState('');
+  const [urlError, setUrlError] = useState('');
 
   async function cancelBooking() {
     await submit('cancel', async (signal) => {
@@ -373,6 +376,7 @@ function BookingDetail({ id }) {
     event.preventDefault();
     await submit('final-link', async (signal) => {
       setActionError('');
+      setUrlError('');
       setMessage('');
       try {
         const result = await request(`/api/bookings/${encodeURIComponent(id)}/final-link`, {
@@ -385,7 +389,11 @@ function BookingDetail({ id }) {
         setFinalUrl(result.booking.finalFileUrl ?? '');
         setMessage('Đã gắn liên kết tệp ảnh cuối.');
       } catch (error) {
-        setActionError(error.message);
+        if (error.fields?.url) {
+          setUrlError(error.fields.url);
+        } else {
+          setActionError(error.message);
+        }
       }
     });
   }
@@ -527,7 +535,7 @@ function BookingDetail({ id }) {
             Chưa thể gắn liên kết: booking cần ở trạng thái Đã đặt lịch và thanh toán đủ trước.
           </p>
         ) : (
-          <form className="stack" onSubmit={attachFinalLink}>
+          <form className="stack" onSubmit={attachFinalLink} noValidate>
             <div className="field">
               <label htmlFor="final-file-url">
                 Liên kết tệp (HTTPS hoặc đường dẫn /assets/...)
@@ -537,9 +545,15 @@ function BookingDetail({ id }) {
                 type="text"
                 maxLength={2048}
                 value={finalUrl}
-                onChange={(event) => setFinalUrl(event.target.value)}
+                onChange={(event) => {
+                  setFinalUrl(event.target.value);
+                  setUrlError('');
+                }}
+                aria-invalid={Boolean(urlError)}
+                aria-describedby={urlError ? 'final-file-url-error' : undefined}
                 required
               />
+              <FieldError id="final-file-url-error">{urlError}</FieldError>
             </div>
             <button className="button" type="submit" disabled={Boolean(pending)}>
               {pending === 'final-link' ? 'Đang lưu…' : 'Gắn liên kết tệp cuối'}

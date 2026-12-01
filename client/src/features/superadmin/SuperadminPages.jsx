@@ -79,7 +79,7 @@ function CreateAdminForm({ query }) {
     <section className="panel stack" aria-labelledby="create-admin-title">
       <h2 id="create-admin-title">Tạo tài khoản Admin</h2>
       <p className="muted">Tài khoản mới có thể đăng nhập ngay sau khi tạo.</p>
-      <form className="stack" onSubmit={createAccount}>
+      <form className="stack" onSubmit={createAccount} noValidate>
         <div className="field">
           <label htmlFor="admin-name">Tên Admin</label>
           <input
@@ -89,7 +89,8 @@ function CreateAdminForm({ query }) {
             required
             value={form.name}
             onChange={(event) => update('name', event.target.value)}
-            aria-describedby="admin-name-error"
+            aria-invalid={Boolean(fieldErrors.name)}
+            aria-describedby={fieldErrors.name ? 'admin-name-error' : undefined}
           />
           <FieldError id="admin-name-error">{fieldErrors.name}</FieldError>
         </div>
@@ -103,7 +104,8 @@ function CreateAdminForm({ query }) {
             required
             value={form.email}
             onChange={(event) => update('email', event.target.value)}
-            aria-describedby="admin-email-error"
+            aria-invalid={Boolean(fieldErrors.email)}
+            aria-describedby={fieldErrors.email ? 'admin-email-error' : undefined}
           />
           <FieldError id="admin-email-error">{fieldErrors.email}</FieldError>
         </div>
@@ -118,7 +120,12 @@ function CreateAdminForm({ query }) {
             required
             value={form.password}
             onChange={(event) => update('password', event.target.value)}
-            aria-describedby="admin-password-help admin-password-error"
+            aria-invalid={Boolean(fieldErrors.password)}
+            aria-describedby={
+              fieldErrors.password
+                ? 'admin-password-help admin-password-error'
+                : 'admin-password-help'
+            }
           />
           <small id="admin-password-help" className="muted">
             Từ 8 đến 128 ký tự.
@@ -194,7 +201,7 @@ function SettingsForm({ initialSettings }) {
   }
 
   return (
-    <form className="panel stack" onSubmit={saveSettings}>
+    <form className="panel stack" onSubmit={saveSettings} noValidate>
       <h2>Giờ hoạt động và nhắc lịch</h2>
       <p className="muted">Thay đổi áp dụng cho các lần kiểm tra lịch và nhắc lịch mới.</p>
       <div className="superadmin-settings-grid">
@@ -206,7 +213,8 @@ function SettingsForm({ initialSettings }) {
             required
             value={settings.openingTime}
             onChange={(event) => update('openingTime', event.target.value)}
-            aria-describedby="opening-error"
+            aria-invalid={Boolean(fieldErrors.openingTime)}
+            aria-describedby={fieldErrors.openingTime ? 'opening-error' : undefined}
           />
           <FieldError id="opening-error">{fieldErrors.openingTime}</FieldError>
         </div>
@@ -218,7 +226,8 @@ function SettingsForm({ initialSettings }) {
             required
             value={settings.closingTime}
             onChange={(event) => update('closingTime', event.target.value)}
-            aria-describedby="closing-error"
+            aria-invalid={Boolean(fieldErrors.closingTime)}
+            aria-describedby={fieldErrors.closingTime ? 'closing-error' : undefined}
           />
           <FieldError id="closing-error">{fieldErrors.closingTime}</FieldError>
         </div>
@@ -233,7 +242,10 @@ function SettingsForm({ initialSettings }) {
             required
             value={settings.reminderLeadHours}
             onChange={(event) => update('reminderLeadHours', event.target.value)}
-            aria-describedby="reminder-help reminder-error"
+            aria-invalid={Boolean(fieldErrors.reminderLeadHours)}
+            aria-describedby={
+              fieldErrors.reminderLeadHours ? 'reminder-help reminder-error' : 'reminder-help'
+            }
           />
           <small id="reminder-help" className="muted">
             Từ 1 đến 168 giờ trước lịch hẹn.
