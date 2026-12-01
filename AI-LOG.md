@@ -303,3 +303,17 @@ Changed:
 Rejected: Editing `docs/api/` or `mock/` to bypass frontend defects, relaxing accessibility/44 px assertions, committing or pushing before team review, or presenting automated browser/validator runs as manual click-through testing.
 
 By hand: No manual browser click-through was performed; all runtime and validation checks were assistant-automated runs after rebuilding `client/dist/`: `node --test mock/server.test.mjs` passed 4/4; `node ../Docs/pa3/contract-check.mjs --repo . --base http://localhost:3001 --json checks/pa3-contract-check.json` passed 41/41 with 0 FAIL and 31/31 endpoints covered (1 informational `note` on binary PNG response in `12-gallery.md:40`); from `client/`, `npm ci`, `npm run format:check` (49 files), `npm run lint` (53 files, 0 errors/0 warnings), `npm run test:ci` (10/10), and `npm run build` (62 modules) all exited 0; `node checks/pa3-integration-check.mjs` passed 19/19 with 0 FAIL and 0 console errors (covering G1–G11 E2E, all 18 `FRONTEND.md` routes + reload/Back/403/404/return-to-URL/early payment fallbacks/`customer2` isolation, all 4 mock modes + inline Retry + 0 undocumented endpoints, forms, and 360/768/1280 px responsive/semantics); `python3 checks/pa3-validate-html.py` against `https://validator.w3.org/nu/?out=json` reported 0 errors and 0 warnings across all 14 rendered HTML screens.
+
+### 2026-12-01 — PA#3 self-assessment report
+
+Tool: Antigravity (Gemini).
+
+Asked for: Read the PA#3 rubric and template PDFs, repository docs (`FRONTEND.md`, `AGENTS.md`, `brief.md`, `AI-LOG.md`), `checks/` verification outputs, and `git log` on `main`, then replace `SELF_ASSESSMENT_REPORT.md` with the calibrated PA#3 self-assessment report in English, append concise records to `brief.md` and `AI-LOG.md` without modifying other files, and leave changes uncommitted.
+
+Kept: All existing `client/`, `mock/`, `docs/api/`, `checks/`, `AGENTS.md`, `FRONTEND.md`, and prior `brief.md`/`AI-LOG.md` entries untouched.
+
+Changed: Replaced `SELF_ASSESSMENT_REPORT.md` with the 9-criterion PA#3 report claiming `90 / 100` (`23 + 9 + 9 + 9 + 14 + 5 + 8 + 9 + 4`) with ascending student IDs (`24120316 — Thái Hoàng`, `24120415 — Vũ Lê Bá Phúc`, `24120434 — Nguyễn Phạm Thái Tài`), commit/file/artifact evidence, `## Team members and responsibilities`, `## What we did not manage`, and `## What we would do differently`. Appended this prompt to `brief.md` and added this log entry under `## PA#3` in `AI-LOG.md`.
+
+Rejected: Claiming uncalibrated 100/100 scores, citing unrun checks or non-existent component names, or modifying application/contract files outside the three requested documents.
+
+By hand: Verified cited source symbol names (`Loading`, `LoadError`, `useApiQuery`, `useSubmission`, `SessionProvider`, `useSession`, `AppRouter`, `BrowserRouter`), git commit hashes/timestamps, and table arithmetic (`90 / 100`, max `100`) directly against disk and git history; no new browser or validator runs were executed in this documentation-only step, and all three modified files remain uncommitted for review.

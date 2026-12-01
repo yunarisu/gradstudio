@@ -599,3 +599,26 @@ Work in `gradstudio/` from current `main` to complete the final PA#3 integration
 - Append this prompt to `brief.md` and add a `2026-12-01` entry under `## PA#3` in `AI-LOG.md`, accurately distinguishing automated vs. manual checks and recording any defect caught, the check that caught it, and the fix.
 - Finish by reporting `git status --short`, `git diff -- docs/api mock`, a PASS/FAIL summary for each check, and the recommended commit split.
 ```
+
+## 2026-12-01 — PA#3 self-assessment report
+
+```text
+Read `../Docs/PA3-rubric-react-front-end.pdf`, `../Docs/SELF_ASSESSMENT_REPORT template.pdf`, `FRONTEND.md`, `AGENTS.md`, `brief.md`, `AI-LOG.md`, the PA#3 verification outputs in `checks/`, and `git log` on `main` in `gradstudio/`.
+
+Replace `gradstudio/SELF_ASSESSMENT_REPORT.md` with the PA#3 self-assessment report in English following the template and all 9 rubric criteria (100 points total):
+1. The whole main flow, in React (25)
+2. Routing, sign-in and shared state (10)
+3. Data from the API: loading, errors, empty lists (10)
+4. Forms (10)
+5. The contract and the mock (15)
+6. Responsive, semantic, valid (5)
+7. The brief and the rules file (10)
+8. AI-LOG.md (10)
+9. Commit history (5)
+
+Requirements:
+- List all three team members in ascending student ID order (`24120316 — Thái Hoàng`, `24120415 — Vũ Lê Bá Phúc`, `24120434 — Nguyễn Phạm Thái Tài`).
+- Score each criterion honestly and realistically (calibrated within ±10 to avoid Honesty adjustment penalties), with verifiable evidence pointing to specific files, routes, `contract-check.mjs` results, `checks/` artifacts, and commit hashes. Never cite an unrun check.
+- Include both `## What we did not manage` (frankly noting real limitations or gaps) and `## What we would do differently`.
+- Record this step concisely in `brief.md` and `AI-LOG.md` without modifying any other files, and leave changes uncommitted for review. Report the final `Total I claim` and matching zip filename `24120316-24120415-24120434_<total>.zip`.
+```
