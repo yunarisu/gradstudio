@@ -1,35 +1,54 @@
-# Project instructions — PA2 responsive prototype
+# Project instructions — PA#3 React front end
 
-## Project and scope
+## Stack and repository layout
 
-- Build GradStudio from `docs/gradstudio/GradStudio-final-project-brief.pdf`, especially sections 3 and 5. Course announcements replace the old PA1-based assignment, allow teams to decide the layout, content, and colours of the three pages (as static HTML/CSS or React) provided all brief features and *Fix these* items are addressed, and set November 11, 2026, 22:00 Vietnam time as the deadline. Preserve original PA1 files and Git history.
-- Use exactly `index.html` (customer services/chat), `studio.html` (Admin advice/booking), and `booking.html` (customer appointment/deposit). The brief's text and Fix these list override screenshot details.
-- Use plain HTML and local `styles.css`, spacing 4/8/12/16/24/32 px, mobile-first breakpoints at 768/1024 px, system fonts and original local SVG illustrations or initials. No remote dependencies.
-- Shared story: Linh, Admin Thảo, Mai (makeup), Tuấn (photographer), October 24, 2026. Mai is busy 08:00–12:00. Agreed makeup 13:00–14:00, shoot 14:00–16:00 in Phòng B. GS-1024, Gói Tốt nghiệp Premium, Tốt nghiệp cá nhân, 2 hours, 30 edited photos, total 1.800.000đ, deposit 540.000đ, remainder 1.260.000đ.
-- One state per page: question at 09:00 on screen 1; Linh has agreed, 14:00 selected, conversation Đã chốt lịch and Tạo booking enabled on screen 2; Chờ cọc 30% on screen 3. A slot is held only after successful deposit and a resource re-check.
-- Conversation statuses: Chưa trả lời, Đang tư vấn, Đã chốt lịch, Hoàn thành. Booking statuses: Chờ cọc 30%, Đã đặt lịch, Hoàn thành.
-- UI labels stay Vietnamese; documentation is English. Label fictional reviews/sample customers explicitly. Never invent team identities, scores, independent reviews, or product-owner decisions.
-- A owns shared CSS and screen 1; B owns screen 2 and the responsive pass; C owns screen 3 and quality evidence. Use home-*, studio-*, and booking-* classes. These are review responsibilities, not proof of member authorship of assistant-generated files.
-- Remove demo controls and unavailable navigation. Pending message/payment actions are disabled buttons with visible notes. Explain both role changes. The static booking form uses GET to booking.html with read-only agreed values; it does not persist a booking.
-- Keep chat, forms and full resource labels in document flow. No fixed-height chat/form scroll regions or truncated calendar labels. Describe conflicts in text, not just color.
-- Record the PA1 project switch and improvements to GradStudio in PROTOTYPE.md. Docs/PA2_guide.md has been updated from the user's announcement; the supplied PDF rubric is still the old version. Obtain the updated rubric before final self-scoring.
+- **`client/`**: React 19 + Vite 8 + React Router 7 (`BrowserRouter`) + plain CSS (`src/shared/styles.css` tokens and feature-local stylesheets). Local SVG illustrations live in `client/public/assets/`. Vite proxies `/api` to `http://localhost:3001` in both `dev` and `preview`.
+- **`mock/`**: `mock/server.mjs` and `mock/handlers/*.mjs` implemented with Node.js built-ins only, seeded from `mock/data/*.json` on startup, supporting four `MOCK_MODE` values (`normal`, `slow`, `error`, `empty`) and a fixed mock clock of `2026-10-25T12:00:00+07:00`.
+- **`docs/api/`**: Source-of-truth API contracts covering 31 endpoints across flows G1–G11 and roles `customer`, `admin`, `staff`, and `superadmin`.
+- **CI (`.github/workflows/ci.yml`)**: Runs in `client/` on Node 24 using `@biomejs/biome` (`format:check`, `lint`) and Node's built-in `node:test` runner (`test:ci`).
+- **Language**: UI copy, labels, and user-facing errors stay in Vietnamese (NFC normalized); technical documentation (`AGENTS.md`, `FRONTEND.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`) is written in English (retained prompts in `brief.md` stay in their original language).
 
-## Non-negotiable constraints
+## Standard run and verification commands
 
-- Pages must open directly from the repository folder without a build step. All content and main-flow navigation must work with JavaScript disabled.
-- Do not introduce React, Vue, another JavaScript framework, or a new dependency without the team's instruction. Do not use the Tailwind CDN script to generate CSS at runtime.
-- Use relative file links or form actions for navigation, such as `href="cart.html"`. Do not use root-relative paths, folder paths, `#`, or `onclick` for main-flow navigation.
-- Use realistic static content relevant to the project, including at least one long item that wraps. Do not use lorem ipsum.
-- Design mobile-first. Check every page at widths of 360, 768, and 1280 CSS pixels. Avoid fixed widths that cause overflow, clipped content, and overlaps. Do not use `overflow-x: hidden` to conceal overflow; a table may scroll within its own wrapper.
-- At 360 px, buttons and stand-alone links must be at least 44 px tall; links within sentences are exempt. Body text must be at least 16 px. Check body text and button contrast at 4.5:1 or better.
-- Use appropriate `header`, `nav`, `main`, and `footer` landmarks, one `h1` per page, and a logical heading hierarchy. Use buttons for actions and links for navigation. Give every input a visible associated label and every image appropriate `alt` text.
-- Use a consistent spacing scale, at most one CSS framework, and no `!important` in team-written CSS.
+From the repository root (`gradstudio/`):
 
-## Work and verification
+```sh
+# Mock server tests
+node --test mock/server.test.mjs
 
-- Read `brief.md` and the GradStudio brief before implementing. Clarify missing project-specific details instead of presenting placeholders as final content.
-- Keep changes focused; review the diff and preserve existing work. Do not commit, push, or change Git settings unless the team requests it.
-- Test navigation by opening pages directly with JavaScript disabled. Inspect every page at all three specified widths, including long content, viewport size, overflow, and touch targets.
-- Validate every final HTML page through the W3C Nu validator using File upload; save each result in `checks/`. Inspect semantics using the browser Accessibility pane.
-- Save nine full-page screenshots with JavaScript disabled in `screenshots/<page>-<width>.png`. Recheck and update affected evidence after changes.
-- Report actual checks and unresolved issues. Never claim an unrun check passed. Keep actual prompts in brief.md. Per the user's plan, propose AI-log content for review; do not edit AI-LOG.md on the user's behalf.
+# Start a fresh mock server (normal | slow | error | empty)
+MOCK_MODE=normal node mock/server.mjs
+
+# Contract compliance check against a freshly started normal mock
+node ../Docs/pa3/contract-check.mjs --repo . --base http://localhost:3001
+
+# Confirm contracts and mock remain unmodified
+git diff -- docs/api mock
+```
+
+From `gradstudio/client/`:
+
+```sh
+npm ci
+npm run dev
+npm run format:check
+npm run lint
+npm run test:ci
+npm run build
+npx vite preview
+```
+
+After any frontend edit, rebuild `client/dist/` (`npm run build`) and verify the built app via `npx vite preview` against the running mock across all four modes, direct routes/reloads/Back, 360/768/1280 px viewports, form accessibility, and W3C Nu HTML validation on rendered screens.
+
+## Team never list
+
+- **Never alter `docs/api/` or `mock/` to match UI code.** Treat them as read-only sources of truth. If a real contract or mock defect is found, stop, report the exact endpoint with expected vs. observed behavior, and record a `## Changes` entry in the contract file before making any agreed change.
+- **Never use absolute backend URLs or external origins in API calls.** Use relative `/api/...` paths only.
+- **Never hardcode business data into components.** Catalog items, prices, conversations, proposals, bookings, payment amounts/statuses, jobs, reminders, previews, admin accounts, and settings must come from API responses.
+- **Never ship demo controls, debug shortcuts, or unapproved dependencies.** Do not add packages to `client/package.json` or modify `client/package-lock.json` without team agreement.
+- **Never omit loading, error + inline Retry, or empty states** on API-backed screens, and never fire duplicate concurrent fetches while loading or duplicate write submissions while a request is pending.
+- **Never ship unlabelled inputs, broken `aria-describedby` references, missing API `400` field error mapping, or forms that discard typed input on error.** Only reference error element IDs in `aria-describedby` when the error message is rendered in the DOM.
+- **Never break 360/768/1280 px layout or HTML/accessibility rules.** Maintain `scrollWidth <= clientWidth`, no right-edge clipping, standalone buttons/links at least 44 px tall at 360 px, `<header>`/`<nav>`/`<main>`/`<footer>` landmarks, one `<h1>` per screen, unskipped heading levels, `alt` attributes on images, and 0 W3C Nu HTML Validator errors.
+- **Never skip checking `git diff -- docs/api mock`** before handoff.
+- **Never claim an unrun check passed**, never extrapolate unprinted output, and always distinguish automated script runs from manual human testing.
+- **Never commit, push, or alter Git history/config** unless explicitly requested.
