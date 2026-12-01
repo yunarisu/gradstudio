@@ -1,0 +1,121 @@
+{
+  "producer": "Assistant-run Nu HTML Checker multipart upload on rendered PA#3 DOM snapshots",
+  "checked_at_utc": "2026-12-01T12:30:42.154978+00:00",
+  "total_screens": 14,
+  "total_errors": 0,
+  "total_warnings": 0,
+  "screens": [
+    {
+      "filename": "01-catalog.html",
+      "sha256": "1d49a9ac8dfc9ce175ba9be6c1d48e776efe702f594eb9bfb5f0f01f1c0e4562",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "02-sign-in.html",
+      "sha256": "4ae26e34352c72ca7079021bb6d6681a9507513ac17c75817055763d6f174da5",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "03-customer-home.html",
+      "sha256": "802c0b65d3613c3aa2fc5ef1916710d2d4331eac5f6376b9a4c86384e8103150",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "04-customer-conversations.html",
+      "sha256": "19f5dc678820cd14fb8b67bee3bf3a51d6252f78c60b65abc9f77a880e547658",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "05-customer-conversation-detail.html",
+      "sha256": "7398141209d6739aae27be96e2ed90aeb9f4fa6d41c076d1be04453c7020c43b",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "06-customer-booking-detail.html",
+      "sha256": "addd94a8cc2eba90bb4321c84b4160a7746b0751899bec745cae949b94d0508a",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "07-customer-gallery.html",
+      "sha256": "bd107c31cee8662d2655908a4fa88bbf9972d1404a8b5c49cffc97ae00444459",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "08-admin-conversations.html",
+      "sha256": "d2190d946bfe830c681d0c2f8ed4c39b2b8463939ab2c1098016e4d760534f11",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "09-admin-conversation-detail.html",
+      "sha256": "50d10f197967d29926a4966da5e014d713d79918a53a36c825db0308beca8420",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "10-admin-bookings.html",
+      "sha256": "c0bed44eb640c8d21ec4dffda72438b1da69e0fc975e04493522ab703e1bca21",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "11-admin-booking-detail.html",
+      "sha256": "23e12dce61b2aa05ee8c3daa72a7aeb9104ca1e549d4c241be10f8639000fb0d",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "12-staff-jobs.html",
+      "sha256": "e52fe74dfb922bc28678f567d567caff29dc51a4db79e8c6c93d53e7c16e4260",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "13-superadmin-admins.html",
+      "sha256": "06c6eb97d303587d8c57c714425f68c583112e10adc7fff63085fb62a51336dc",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    },
+    {
+      "filename": "14-superadmin-settings.html",
+      "sha256": "8a6565ad515bb9c03e611350467f1484a25f57b62523e59ea890d223cfc61853",
+      "errors": 0,
+      "warnings": 0,
+      "messages": [],
+      "endpoint": "https://validator.w3.org/nu/?out=json"
+    }
+  ]
+}

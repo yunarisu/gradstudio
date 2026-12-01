@@ -571,3 +571,31 @@ Keep `docs/api/` and `mock/` untouched, then verify direct URLs, reload, browser
 Finalize the `Routes` table and `Not done` section in `FRONTEND.md`, and record this prompt and the actual verification results in `brief.md` and `AI-LOG.md` in a separate documentation commit.
 ```
 
+## 2026-12-01 — Final PA#3 integration verification, AGENTS.md, and doc sync
+
+```text
+Work in `gradstudio/` from current `main` to complete the final PA#3 integration verification, update `AGENTS.md`, and synchronize documentation and evidence before writing the self-assessment report. Do not commit or push yet; keep changes clearly separated so they can be committed by logical group (missed PA#3 logs, bug fixes if any, `AGENTS.md`, and final docs/evidence).
+
+1. Sync missed PA#3 documentation
+- Bring the `AI-LOG.md` and `brief.md` entries from commit `421d39a` (`tasks/pa3-hoang-mock`) into `main` in chronological order under `## PA#3` without dropping any existing entries.
+- Fix the two unclosed Markdown code fences in `brief.md` (around lines 142 and 248).
+
+2. Run full integration verification on the latest build
+- From `gradstudio/`: run `node --test mock/server.test.mjs`, start a fresh `MOCK_MODE=normal node mock/server.mjs`, and run `node ../Docs/pa3/contract-check.mjs --repo . --base http://localhost:3001` (expect 0 FAIL, 31/31 endpoints covered, and review all `note` lines).
+- From `gradstudio/client/`: run `npm ci`, `npm run format:check`, `npm run lint`, `npm run test:ci`, and `npm run build`.
+- Verify the built app via `npx vite preview` against the real mock:
+  - End-to-end G1–G11 on a fresh `normal` mock using the app's real links and buttons, switching roles via sign-out and sign-in: `GS-1024`, deposit failure then success, Staff job progress and preview upload (including rejecting invalid MIME types and files > 5 MiB before sending), 30/31 photo selection limit on `GS-1023`, 70% balance failure then success, Admin reschedule clash/free slot, cancellation, final file link, `Nhận ảnh` → `Hoàn thành`, and Superadmin creating a new Admin (able to sign in) plus persisting settings across reload.
+  - Routing and session: open every route in `FRONTEND.md` directly, reload, browser Back, return-to-URL after sign-in, wrong-role 403, unknown-route 404, and early visits to `/payments/test/pay-1` and `/payments/return` (must show a message, not a blank screen).
+  - Four mock modes (`normal`, `slow`, `empty`, and `error` with inline Retry after restarting the mock in `normal`), checking the mock's request log to confirm no undocumented endpoints and no duplicate requests while loading.
+  - Forms (G2, G3, G5–G6, G8–G11): visible labels, field-level errors linked for keyboard Tab reachability, API `400` field error mapping, preserving typed input on error, and preventing duplicate submits while pending.
+  - Responsive, semantics, and HTML validity at 360, 768, and 1280 px (`scrollWidth <= clientWidth`, no right-edge clipping, standalone buttons/links ≥ 44 px tall at 360 px, landmarks, one `<h1>` per screen, unskipped heading levels) plus W3C Nu HTML Validator on the rendered HTML of the main screens (0 errors). Save PA#3 verification artifacts in `checks/`.
+- Non-negotiable constraints: treat `docs/api/` and `mock/` as read-only source of truth, use relative `/api/...` paths only, add no unapproved dependencies, and never hardcode business data into components. If verification uncovers a real frontend defect, apply a minimal fix and rerun affected checks; do not edit `docs/api/` or `mock/` without stopping to report first and adding a `## Changes` entry.
+
+3. Update `AGENTS.md` for PA#3
+- Replace the PA#2 static-prototype instructions in `AGENTS.md` with PA#3 team rules: stack (`client/` with React, Vite, React Router `BrowserRouter`, plain CSS; `mock/server.mjs` using Node built-ins only with four modes; `docs/api/`; Biome + `node:test` CI), standard run/verification commands, and a team *never* list (never alter `docs/api/` or `mock/` to match UI code, relative `/api/...` only, no hardcoded data, no demo controls, require loading/error+retry/empty states, keep 360/768/1280 px responsive and semantic/W3C rules, always check `git diff -- docs/api mock`, never claim an unrun check passed).
+
+4. Finalize `FRONTEND.md`, `brief.md`, and `AI-LOG.md`
+- Update `FRONTEND.md` (in English, keeping all 7 required rubric sections): remove outdated pre-integration / pending-PR phrasing; clean the `Routes` table so column 1 holds clean paths (e.g. `/payments/test/pay-1`) and note `(after G7)` and missing-ID fallback in column 4.
+- Append this prompt to `brief.md` and add a `2026-12-01` entry under `## PA#3` in `AI-LOG.md`, accurately distinguishing automated vs. manual checks and recording any defect caught, the check that caught it, and the fix.
+- Finish by reporting `git status --short`, `git diff -- docs/api mock`, a PASS/FAIL summary for each check, and the recommended commit split.
+```

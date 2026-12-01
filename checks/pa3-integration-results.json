@@ -1,0 +1,139 @@
+{
+  "producer": "Assistant-run headless Firefox WebDriver BiDi integration verification against vite preview + mock/server.mjs",
+  "checkedAtUtc": "2026-12-01T12:30:07.694Z",
+  "consoleErrors": [],
+  "htmlSnapshots": [
+    "01-catalog",
+    "02-sign-in",
+    "03-customer-home",
+    "04-customer-conversations",
+    "05-customer-conversation-detail",
+    "06-customer-booking-detail",
+    "07-customer-gallery",
+    "08-admin-conversations",
+    "09-admin-conversation-detail",
+    "10-admin-bookings",
+    "11-admin-booking-detail",
+    "12-staff-jobs",
+    "13-superadmin-admins",
+    "14-superadmin-settings"
+  ],
+  "passed": 19,
+  "failed": 0,
+  "results": [
+    {
+      "suite": "E2E",
+      "name": "G1 public catalog & local illustrations while signed out",
+      "status": "PASS",
+      "detail": "4 images loaded"
+    },
+    {
+      "suite": "E2E",
+      "name": "G2-G3 Linh sign-in, booking request, and long unbroken message",
+      "status": "PASS",
+      "detail": "conv-1024 created with bookingRequest & wrapped long message"
+    },
+    {
+      "suite": "E2E",
+      "name": "G4-G5 Thảo conflict check, explanation, alternative proposal, agreement gate",
+      "status": "PASS",
+      "detail": "conflict detected, alternative proposed, Tạo booking gated"
+    },
+    {
+      "suite": "E2E",
+      "name": "G6 Linh accepts proposal and Thảo creates GS-1024",
+      "status": "PASS",
+      "detail": "GS-1024 created as PENDING_DEPOSIT (540.000 / 1.800.000)"
+    },
+    {
+      "suite": "E2E",
+      "name": "G7 Linh deposit failure then success + reminder on /customer",
+      "status": "PASS",
+      "detail": "deposit fail->retry->success and GS-1024 reminder visible"
+    },
+    {
+      "suite": "E2E",
+      "name": "G8 Mai/Tuấn job progress + MIME/size rejection + preview-1 upload",
+      "status": "PASS",
+      "detail": "Mai/Tuấn progress saved, invalid files blocked locally, preview-1 uploaded & persisted"
+    },
+    {
+      "suite": "E2E",
+      "name": "G9 GS-1023 30/31 limit + GS-1024 selection & 70% balance fail->success",
+      "status": "PASS",
+      "detail": "GS-1023 30/31 limit enforced; GS-1024 balance fail->retry->success"
+    },
+    {
+      "suite": "E2E",
+      "name": "G10 Admin reschedule clash/free, cancel GS-1022, attach final link",
+      "status": "PASS",
+      "detail": "GS-1023 rescheduled, GS-1022 cancelled, GS-1024 final link attached"
+    },
+    {
+      "suite": "E2E",
+      "name": "G9 completion: Linh sees final link and Nhận ảnh -> Hoàn thành",
+      "status": "PASS",
+      "detail": "GS-1024 received and persisted as Hoàn thành"
+    },
+    {
+      "suite": "E2E",
+      "name": "G11 Superadmin creates Admin2 (signs in) and persists settings",
+      "status": "PASS",
+      "detail": "admin2 created & signed in; settings 19:00 / 36h persisted"
+    },
+    {
+      "suite": "Routing",
+      "name": "Early payment visits on fresh mock show explanatory messages",
+      "status": "PASS",
+      "detail": "all 3 early payment URLs show clear fallback messages"
+    },
+    {
+      "suite": "Routing",
+      "name": "Return-to-URL after sign-in, wrong-role 403, unknown-route 404, customer2 isolation",
+      "status": "PASS",
+      "detail": "returnTo, 404, 403 (both roles), customer2 isolation verified"
+    },
+    {
+      "suite": "Routing",
+      "name": "Direct open & reload of every FRONTEND.md route + SPA Back + sign-out Back",
+      "status": "PASS",
+      "detail": "18 routes opened & reloaded + Back verified"
+    },
+    {
+      "suite": "MockModes",
+      "name": "normal mock request log has 0 undocumented endpoints and 0 duplicate loading fetches",
+      "status": "PASS",
+      "detail": "73 documented API calls logged"
+    },
+    {
+      "suite": "MockModes",
+      "name": "slow mode shows loading & prevents duplicate submit while pending",
+      "status": "PASS",
+      "detail": "loading indicator observed; rapid double-click sent 1 login request"
+    },
+    {
+      "suite": "MockModes",
+      "name": "empty mode renders empty states across main screens",
+      "status": "PASS",
+      "detail": "empty states verified on 7 screens"
+    },
+    {
+      "suite": "MockModes",
+      "name": "error mode shows inline error and Retry succeeds after restarting mock in normal",
+      "status": "PASS",
+      "detail": "inline Retry recovered catalog after switching error -> normal"
+    },
+    {
+      "suite": "Forms",
+      "name": "Labels, aria-describedby error links, API 400 field errors, input preservation, Tab reachability",
+      "status": "PASS",
+      "detail": "form labels, aria-describedby, Tab, API 400 field error & input preservation passed"
+    },
+    {
+      "suite": "ResponsiveSemantics",
+      "name": "360/768/1280 overflow, clipping, 44px touch targets, landmarks, headings, dangling ARIA",
+      "status": "PASS",
+      "detail": "verified 15 screens across 360/768/1280 px"
+    }
+  ]
+}

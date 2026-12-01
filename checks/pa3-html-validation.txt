@@ -1,0 +1,18 @@
+PA#3 Nu HTML Validation Summary
+Checked UTC: 2026-12-01T12:30:42.154978+00:00
+Screens: 14, Total errors: 0, Total warnings: 0
+
+- 01-catalog.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 1d49a9ac8dfc)
+- 02-sign-in.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 4ae26e34352c)
+- 03-customer-home.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 802c0b65d361)
+- 04-customer-conversations.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 19f5dc678820)
+- 05-customer-conversation-detail.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 7398141209d6)
+- 06-customer-booking-detail.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 addd94a8cc2e)
+- 07-customer-gallery.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 bd107c31cee8)
+- 08-admin-conversations.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 d2190d946bfe)
+- 09-admin-conversation-detail.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 50d10f197967)
+- 10-admin-bookings.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 c0bed44eb640)
+- 11-admin-booking-detail.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 23e12dce61b2)
+- 12-staff-jobs.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 e52fe74dfb92)
+- 13-superadmin-admins.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 06c6eb97d303)
+- 14-superadmin-settings.html: 0 errors, 0 warnings [https://validator.w3.org/nu/?out=json] (sha256 8a6565ad515b)
