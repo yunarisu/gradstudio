@@ -6,6 +6,231 @@ Prompts used for PA#3 in chronological order. Earlier PA#2 prompts are preserved
 
 > Guide and create the PA#3 contract handoff files (`FRONTEND.md`, `docs/api/01-catalog.md`, `docs/api/02-auth.md`) on a separate branch, verify the JSON payloads and `Demo accounts` table structure against `contract-check.mjs`, and outline the conversation/proposal fields required by the customer screens.
 
+## 2026-11-24 — Thái Hoàng (24120316) mock implementation and review
+
+The prompts below are the implementation and review prompts supplied in the project conversation, in chronological order. They are retained in their original language. The final follow-up has no separately supplied execution transcript.
+
+### 1. Implement the mock handlers
+
+```text
+Tôi là Thái Hoàng, phụ trách mock G7–G9 của GradStudio PA#3.
+Hãy triển khai phần mock của tôi trên nhánh tasks/pa3-hoang-mock.
+
+Trước khi sửa, đọc AGENTS.md, kiểm tra git status và đọc 5 hợp đồng:
+docs/api/09-payments.md
+docs/api/10-reminders.md
+docs/api/11-jobs.md
+docs/api/12-gallery.md
+docs/api/14-delivery.md
+
+Đọc các hợp đồng booking, settings, mock handler và dữ liệu hiện có để dùng
+đúng tên trường và cách tổ chức store. Nếu tệp của đồng đội chưa có, tiếp tục
+các phần độc lập theo giao diện bàn giao dưới đây và ghi rõ phần chưa thể
+kiểm thử tích hợp.
+
+Phạm vi thay đổi:
+- mock/handlers/payments.mjs
+- mock/handlers/reminders.mjs
+- mock/handlers/jobs.mjs
+- mock/handlers/gallery.mjs
+- mock/handlers/delivery.mjs
+- mock/data/previews.json
+
+Chỉ dùng module có sẵn của Node.js. Giữ nguyên hợp đồng API, mock/server.mjs,
+bookings.mjs, client/ và các tệp của thành viên khác.
+
+Quy ước tích hợp với Phúc:
+- Mỗi handler module xuất routes gồm {method, path, roles, handle}.
+- handle nhận {user, params, body, store, req}, trả {status, body, headers?}.
+- Dùng chung store của server. Upload multipart đọc từ req.
+- Phúc cung cấp confirmDeposit(store, bookingId), markBalancePaid(store, bookingId)
+  và completeBooking(store, bookingId) từ bookings.mjs. Các hàm trả
+  {ok: true, booking} hoặc {ok: false, code, message}. Dùng chúng cho
+  chuyển trạng thái booking.
+- Xuất syncJobs(store, booking) và syncReminder(store, booking) để cả
+  handler cọc của tôi lẫn handler đổi/hủy lịch của Phúc có thể gọi.
+
+Triển khai đủ 11 endpoint theo đúng 5 hợp đồng. Đặc biệt kiểm tra:
+1. Cọc thất bại giữ nguyên booking. Cọc thành công chỉ tạo công việc và
+   nhắc lịch một lần. Gửi lại cùng callback không tạo bản ghi trùng.
+2. Staff chỉ thấy công việc được giao. Khi booking đổi lịch hoặc bị hủy,
+   đồng bộ công việc và nhắc lịch tương ứng.
+3. Ảnh riêng tư chỉ trả cho người có quyền. Upload đúng định dạng và giới
+   hạn 5 MiB. Ảnh tải về trả đúng bytes, Content-Type và cache header.
+4. Khách chỉ chọn ảnh của booking mình. Kiểm tra 30 ảnh hợp lệ, 31 ảnh,
+   ID trùng và ID thuộc booking khác. Chuẩn bị dữ liệu để thử được mốc 31.
+5. Chỉ cho thanh toán 70% sau buổi chụp và khi đã lưu lựa chọn ảnh.
+   Chỉ cho nhận ảnh sau khi trả đủ và Admin đã gắn finalFileUrl.
+
+Sau khi triển khai, chạy node --check cho cả 5 module và chạy các kiểm thử
+hành vi có thể thực hiện. Nếu handler thật của Phúc chưa có, nêu chính xác
+ca nào đã chạy riêng và ca nào phải đợi tích hợp. Không sửa file của Phúc
+để làm test pass. Không tự stage, commit hoặc push.
+
+Trả về: danh sách file thay đổi, bảng 11 endpoint, lệnh kiểm thử đã chạy
+kèm kết quả thực tế, và danh sách những gì cần bàn giao cho Phúc.
+```
+
+### 2. Separate the gallery fixtures
+
+```text
+Trên nhánh tasks/pa3-hoang-mock, tôi đã kiểm tra trực tiếp previews.json:
+file chứa 31 ảnh, cả 31 thuộc GS-1024 và ảnh đầu có ID preview-1.
+
+Hãy sửa fixture để hai ca kiểm thử chạy độc lập:
+1. GS-1024 dùng cho luồng tạo booking mới. Sau khi cọc thành công, gallery
+   phải rỗng. Staff upload lần đầu nhận đúng preview-1; GET gallery trả đúng
+   một ảnh và khách lưu được lựa chọn ảnh đó.
+2. Giữ đủ 31 ảnh mẫu cho ca kiểm thử giới hạn trên một booking mẫu riêng.
+   Ưu tiên GS-1023 theo kế hoạch nhóm. Dùng ID riêng cho ảnh seed và cập nhật
+   cả URL ảnh để khớp bookingId và previewId mới.
+
+Kiểm tra cách gallery.mjs sinh ID. Nếu nó lấy tổng số ảnh trong store cộng 1,
+hãy chỉnh tối thiểu để lần upload đầu vẫn nhận preview-1 khi đã nạp đủ 31
+ảnh seed, và lần upload tiếp theo có ID duy nhất.
+
+Chạy hai ca trên cùng cấu hình seed: xác nhận luồng GS-1024 đúng hợp đồng,
+đồng thời chọn 30 ảnh trên booking mẫu thành công và chọn 31 ảnh bị từ chối.
+Chạy lại các test bị ảnh hưởng. Báo file đã sửa, kết quả thực tế và phần
+còn dùng stub. Giữ nguyên hợp đồng API và các file của Phúc.
+Chưa stage hoặc commit.
+```
+
+### 3. Inspect the shared client and implement G7 when available
+
+```text
+Tôi là Thái Hoàng, phụ trách G7 của GradStudio PA#3. Hãy triển khai giao diện
+Customer xem lịch chụp, đặt cọc và nhắc lịch trên nhánh
+tasks/pa3-hoang-g7.
+
+Trước khi sửa, đọc AGENTS.md, kiểm tra git status, cấu trúc client/ và các
+hợp đồng API booking, thanh toán, nhắc lịch trong docs/api/. Kiểm tra các
+nhánh đã có của nhóm nếu phần React hoặc hợp đồng booking chưa có ở nhánh
+hiện tại. Xác định cách Tài cung cấp phiên đăng nhập, API client, router
+và cách Phúc trả dữ liệu booking.
+
+Nếu chưa có scaffold React hoặc thiếu giao diện dùng chung cần thiết để
+kết nối, báo chính xác nhánh/file hoặc thông tin cần lấy từ Tài, Phúc.
+Không tự dựng một ứng dụng React thứ hai, không thêm endpoint và không
+hardcode dữ liệu booking để lấp chỗ thiếu.
+
+Triển khai phần G7 trong thư mục tính năng và CSS do Hoàng sở hữu:
+
+1. /customer: phần nhắc lịch của khách. Hiển thị thời điểm, kênh nhắc
+   và trạng thái email từ GET /api/reminders.
+2. /customer/bookings: danh sách booking của khách đăng nhập. Mỗi booking
+   có liên kết thật tới trang chi tiết.
+3. /customer/bookings/:bookingId: hiển thị trạng thái, các chặng lịch chụp,
+   gói dịch vụ, tổng tiền, tiền cọc và số dư lấy từ API. Khi đủ điều kiện,
+   khách bấm đặt cọc để tạo payment kind DEPOSIT. Mở checkoutUrl do API trả.
+4. /payments/test/:paymentId: ghi rõ đây là thanh toán thử, đọc payment
+   từ API và cung cấp hai lựa chọn thành công/thất bại theo hợp đồng.
+5. /payments/return: đọc paymentId và resultToken, gửi kết quả về API
+   rồi hiển thị trạng thái booking thực tế. Xử lý mở URL thiếu tham số,
+   tải lại trang và callback được gửi lại. Có đường quay về chi tiết booking.
+
+Dùng API client và phiên dùng chung của Tài, URL tương đối /api/...,
+dữ liệu và số tiền lấy từ API. Các màn hình có trạng thái đang tải, lỗi
+kèm nút thử lại và trạng thái rỗng khi phù hợp. Chặn bấm thanh toán lặp
+khi request đang chạy. Chỉ báo “Đã đặt lịch” khi API xác nhận giữ chỗ.
+
+Giữ nguyên docs/api/, mock/ và các file dùng chung do Tài phụ trách,
+bao gồm router, package.json và lockfile. Bàn giao cho Tài bảng route,
+component export, vai trò và điều kiện mở để Tài đăng ký.
+Phạm vi lượt này là G7; G8, G9 và CI có commit riêng.
+
+Chạy các lệnh kiểm tra thực sự có trong repo. Báo file đã sửa, kết quả
+đã kiểm tra, route cần Tài đăng ký, và ca nào còn đợi server của Phúc.
+Chưa stage, commit hoặc push.
+```
+
+### 4. Align the deterministic seed and audit the handlers
+
+```text
+Đối chiếu mock G7–G9 với quy ước dữ liệu mà nhóm đã chốt trong mục
+“Example order and seed” của kế hoạch PA#3.
+
+1. Sửa 31 ảnh của GS-1023 trong mock/data/previews.json thành đúng ID
+   preview-1023-01 đến preview-1023-31, có số 0 đầu cho 01–09.
+   Cập nhật URL từng ảnh để khớp ID và bookingId. Giữ nguyên dữ liệu ảnh.
+
+2. Cập nhật test tạm để kiểm tra chính xác danh sách ID trên theo thứ tự,
+   thay vì chỉ kiểm tra tiền tố. Chạy lại trên cùng seed/store:
+   - GS-1023 chọn 30 ảnh được, chọn 31 bị từ chối và giữ lựa chọn cũ.
+   - GS-1024 sau cọc có gallery rỗng; upload đầu trả preview-1, lần hai
+     trả preview-2; ảnh của hai booking không bị dùng chéo.
+   Chỉ sửa gallery.mjs nếu test chứng minh cách sinh ID hiện tại bị ảnh hưởng.
+
+3. Kiểm tra thêm hai điểm trong code hiện tại và báo kết quả riêng:
+   - Mọi JSON lỗi phải có error.code, error.message và error.fields;
+     lỗi không gắn với trường nào dùng fields: {}.
+   - Kiểm tra điều kiện “đã qua giờ chụp” dùng đồng hồ mock chung mà nhóm
+     quy định là 2026-10-25T12:00:00+07:00. Báo rõ nếu hiện tại phụ thuộc
+     giờ thật của máy hoặc còn thiếu đồng hồ chung từ server của Phúc.
+
+Chạy lại kiểm thử, báo file thực sự thay đổi và phân biệt kết quả test
+handler với kết quả HTTP tích hợp. Chưa stage, commit hoặc push.
+```
+
+### 5. Repair the error envelope and mock clock
+
+```text
+Tiếp tục trên tasks/pa3-hoang-mock. Giữ thay đổi previews.json đang có.
+Hãy sửa hai lỗi vừa được audit phát hiện trong phạm vi các handler G7–G9.
+
+1. Cấu trúc lỗi JSON
+- Tìm helper fail() và các nhánh trả lỗi trực tiếp trong cả 5 handler.
+- Mọi lỗi JSON phải có error.code, error.message và error.fields.
+- Lỗi không gắn với trường trả fields: {}. Lỗi validation giữ nguyên
+  map chi tiết đang có. Giữ đúng HTTP status và error code của hợp đồng.
+- Sửa assertion đang mong đợi fields bị thiếu. Kiểm tra qua phản hồi
+  của route thực tế, gồm ít nhất một lỗi 404 và một lỗi validation 400.
+
+2. Đồng hồ mock khi thanh toán BALANCE
+- Kế hoạch PA#3 chốt thời điểm mock là 2026-10-25T12:00:00+07:00.
+- Kiểm tra repo xem đã có đồng hồ mock chung dùng được chưa. Nếu có,
+  dùng lại. Nếu chưa có, dùng một hằng có tên rõ ràng trong phần mock
+  thanh toán của Hoàng, dùng nhất quán khi tạo payment và khi xử lý
+  callback. Ghi rõ điểm này trong bàn giao để Phúc có thể nối với
+  đồng hồ chung sau này. Không sửa server hoặc tự thêm trường bắt buộc
+  vào store của Phúc.
+- Kiểm tra bằng handler với cùng trạng thái CONFIRMED, DEPOSIT_PAID và
+  cùng lựa chọn ảnh hợp lệ. Buổi chụp kết thúc lúc 11:00 ngày 25/10/2026
+  giờ Việt Nam thì được tạo BALANCE (201); kết thúc lúc 13:00 thì bị
+  chặn (409). Thay đổi giờ máy giả lập trong test không được làm kết quả
+  của cùng một booking thay đổi.
+- Thử cả trường hợp tạo BALANCE hợp lệ rồi lịch chụp bị dời tới sau giờ
+  mock trước khi callback về. Theo hợp đồng, attempt phải FAILED và
+  booking vẫn DEPOSIT_PAID.
+
+Chạy lại toàn bộ test handler và node --check cho 5 module. Nếu test cũ
+thất bại, xác định nguyên nhân trước khi sửa kỳ vọng. Giữ các ca hồi quy
+GS-1023 chọn 30/31 ảnh và GS-1024 upload đầu tiên nhận preview-1.
+
+Báo các file thực sự thay đổi, kết quả từng ca trên và phần còn chờ
+HTTP integration. Chưa stage, commit hoặc push.
+```
+
+### 6. Final contract follow-up
+
+```text
+Trên nhánh tasks/pa3-hoang-mock, sửa hai điểm còn lệch hợp đồng trong
+handler và test tạm:
+
+1. Với user chưa đăng nhập, rà 11 route G7–G9 và cập nhật helper dùng
+   chung để trả HTTP 401, error.code = UNAUTHENTICATED và fields = {}.
+   Sửa assertion đang mong đợi UNAUTHORIZED. Giữ 403 FORBIDDEN cho
+   trường hợp đã đăng nhập nhưng sai vai trò.
+
+2. Với POST /api/bookings/:bookingId/payments, khi kind bị thiếu hoặc
+   ngoài DEPOSIT/BALANCE, trả 400 VALIDATION_ERROR và fields.kind là
+   chuỗi thông báo có nội dung. Test cả hai trường hợp qua handler.
+
+Giữ các thay đổi seed và đồng hồ vừa kiểm chứng. Chạy lại toàn bộ test
+handler, node --check cho 5 module và git diff --check. Báo kết quả
+thực tế, git status --short và danh sách file thay đổi. Chưa commit.
+```
+
 ## 2026-11-25 — Catalogue & auth mock handlers and seed data (Tài)
 
 > Create and switch to branch `tasks/pa3-tai-mock` from `main`, then implement my PA#3 catalogue and auth mock (`mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`, `mock/data/catalog.json`, `mock/data/accounts.json`) strictly following `docs/api/01-catalog.md`, `docs/api/02-auth.md`, `FRONTEND.md`, and the team's `mock/handlers/` conventions using Node.js built-ins only.
@@ -139,6 +364,8 @@ và ghi riêng kết quả server.
 Trong lượt này chỉ thêm test và cập nhật phần minh chứng liên quan.
 Giữ package.json và lockfile để phối hợp với Tài. Không sửa assertion chỉ
 để làm xanh một lỗi thật. Chưa commit hoặc push.
+```
+
 ## Actual PA#3 G7 implementation request — 2026-11-30
 
 ```text
@@ -245,6 +472,8 @@ patch tối thiểu và thử trên worktree tạm như G7/G8. Lưu prompt vào 
 ghi kết quả thực tế vào AI-LOG.md, kèm file minh chứng. Báo PASS/FAIL/BLOCKED
 từng ca, file thay đổi và phần còn chờ Tài hoặc Phúc. Chưa stage, commit
 hoặc push.
+```
+
 ## 2026-11-30 — G8 Staff implementation request
 
 ```text
@@ -341,3 +570,4 @@ On a new branch `tasks/pa3-tai-route-integration` from latest `main`, integrate 
 Keep `docs/api/` and `mock/` untouched, then verify direct URLs, reload, browser Back, wrong-role 403, unknown-route 404, and return-to-URL after sign-in against `MOCK_MODE=normal node mock/server.mjs` alongside `npm run format:check`, `npm run lint`, `npm run test:ci`, and `npm run build` in `client/`.
 Finalize the `Routes` table and `Not done` section in `FRONTEND.md`, and record this prompt and the actual verification results in `brief.md` and `AI-LOG.md` in a separate documentation commit.
 ```
+

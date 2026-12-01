@@ -85,20 +85,6 @@ Rejected: None.
 
 By hand: Reviewed the staged diff, confirmed the agreed conversation and proposal fields for the customer screens with teammates, and committed/pushed the contract handoff branch for review.
 
-### 2026-11-25 — Catalogue & auth mock handlers and seed data
-
-Tool: Antigravity (Gemini)
-
-Asked for: Create branch `tasks/pa3-tai-mock` from `main` and implement the PA#3 catalogue and auth mock (`mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`, `mock/data/catalog.json`, `mock/data/accounts.json`) using Node.js built-ins only, exporting `routes`, `resolveUser(store, token)` with deterministic restart-safe tokens for all 6 demo accounts, and `addAdminAccount(store, input)` starting at `u-admin2` with duplicate email checks, then verify with `node --check` and an in-memory Node test.
-
-Kept: All four files (`mock/data/catalog.json`, `mock/data/accounts.json`, `mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`) matching `docs/api/01-catalog.md`, `docs/api/02-auth.md`, `FRONTEND.md`, and the team's `mock/handlers/` interface.
-
-Changed: None — `node --check` and the in-memory verification covering all 6 demo accounts, restart-safe token resolution, validation/auth error cases, and `addAdminAccount` passed on the first run.
-
-Rejected: None.
-
-By hand: Specified the exact contract requirements, branch scope, and verification checks; reviewed the generated files and test output before preparing the branch for review.
-
 ### 2026-11-24 — Phúc API contracts
 
 Tool: Copilot SDK in VS Code
@@ -112,6 +98,79 @@ Changed: Added the contract documentation and recorded the PA#3 task prompt in `
 Rejected: None.
 
 By hand: The user chose separate contract and mock commits after reviewing the proposed file breakdown. The branch remains local; it was not pushed.
+
+### Thái Hoàng (24120316) — 2026-11-24
+
+#### API contracts and Git checkpoint
+
+- Tool: ChatGPT; PowerShell and Git for local verification.
+- Asked for: Help preparing the five assigned API contracts from section 8 of the team plan.
+- Kept: The team's English contract text for payments, reminders, jobs, gallery/selection and delivery (11 endpoints).
+- Changed: The first PowerShell extraction attempt could not locate the payments block. Used the five files extracted from the uploaded plan instead.
+- Rejected: The failed extraction produced no usable contract files.
+- By hand: Checked the staged diff and committed the five documents on the contract branch. Evidence: `2b9c6da`, five new files, 280 insertions.
+
+#### Mock implementation and review
+
+- Tool: Codex in VS Code; ChatGPT for review.
+- Asked for: Implement the five resource handlers and preview fixture using Node built-ins, then exercise the eleven routes before integration.
+- Kept: Separate handler modules, booking-transition calls delegated to the booking owner, and isolated handler tests. The first reported suite passed 94 assertions using temporary booking stubs.
+- Changed: Isolated the handler tests from the missing server and booking module using a temporary copy. The temporary test script lived outside the repository.
+- Rejected: Treating these results as end-to-end HTTP or course-checker evidence.
+- By hand: Reviewed the assistant's test transcript and checked the generated preview fixture in the local repository.
+
+#### Defect 1 — Preview seed occupied the new booking
+
+- Tool: ChatGPT for cross-checking; Codex for repair.
+- Asked for: Separate the 31-photo limit fixture from the booking created in the main flow. Verify both bookings in the same store.
+- Kept: The 31 preview images and the selection limit of 30.
+- Changed: The generated fixture initially placed all 31 images on GS-1024 and already used preview-1. A direct Node inspection returned “Total: 31”, “GS-1024: 31” and “First ID: preview-1”. Asked Codex to move them to GS-1023 and reserve preview-1 for the first upload. A second review against the seed table corrected the IDs to preview-1023-01 through preview-1023-31 and updated their URLs.
+- Rejected: Accepting a passing 31-photo test on GS-1024 as proof that a newly created booking starts empty.
+- By hand: Ran the Node inspection in PowerShell. Reviewed the subsequent test output: empty GS-1024 gallery, first upload preview-1, second preview-2; GS-1023 accepted 30 and rejected 31 without losing the saved selection.
+- Git evidence: af0f396 — mock/data/previews.json.
+
+#### Defect 2 — Incomplete JSON error responses
+
+- Tool: Codex for route-level tests; ChatGPT for comparison with the shared contract.
+- Asked for: Check whether both generic errors and field-specific validation errors include code, message and fields.
+- Kept: Field feedback for invalid selections and missing uploads.
+- Changed: The audit reproduced a 404 without error.fields. Asked Codex to repair the shared helper and replace the old assertion with route checks for a 404 with an empty fields object and a 400 with a field map.
+- Rejected: Counting an audit assertion that expected the missing key as a compliance pass.
+- By hand: Compared the test transcript with the API rules. A subsequent review also flagged UNAUTHORIZED versus UNAUTHENTICATED and missing feedback on invalid payment kind. A correction was requested; the final assertion count for that follow-up was not recorded in the shared transcript.
+- Git evidence: af0f396 — mock/handlers/jobs.mjs.
+
+#### Defect 3 — Balance eligibility depended on the machine clock
+
+- Tool: Codex for implementation and regression tests; ChatGPT for review.
+- Asked for: Use the agreed mock instant for both payment creation and settlement. Recheck eligibility when the callback arrives.
+- Kept: The booking owner's transition helpers and the requirement for a completed shoot and saved selection.
+- Changed: The audit demonstrated that changing Date.now() changed the same booking's eligibility. With no shared clock available on the branch, the payment module used 2026-10-25T12:00:00+07:00. Tests with host clocks in 2020 and 2099 agreed: an 11:00 shoot end allowed payment, while a 13:00 end blocked it. Rescheduling past the cutoff between creation and callback failed the attempt and preserved DEPOSIT_PAID.
+- Rejected: Using the workstation's current date for a deterministic course fixture.
+- By hand: Reviewed the reported 169 handler assertions and five successful Node syntax checks. Three booking transitions still used stubs; routing, real booking transitions and the course checker await team integration.
+- Git evidence: af0f396 — mock/handlers/payments.mjs.
+
+#### G7 frontend readiness
+
+- Tool: Codex in VS Code.
+- Asked for: Connect the customer booking, deposit and reminder screens to the documented API.
+- Kept: A separate G7 branch and the plan to reuse the team's React scaffold, router, session and API client.
+- Changed: Deferred frontend implementation after the branch inspection found the shared dependencies unavailable.
+- Rejected: Creating a second React application or hardcoding bookings to simulate integration.
+- By hand: Coordinated the next steps while waiting for the frontend baseline. No G7 implementation or browser acceptance result is claimed here.
+
+### 2026-11-25 — Catalogue & auth mock handlers and seed data
+
+Tool: Antigravity (Gemini)
+
+Asked for: Create branch `tasks/pa3-tai-mock` from `main` and implement the PA#3 catalogue and auth mock (`mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`, `mock/data/catalog.json`, `mock/data/accounts.json`) using Node.js built-ins only, exporting `routes`, `resolveUser(store, token)` with deterministic restart-safe tokens for all 6 demo accounts, and `addAdminAccount(store, input)` starting at `u-admin2` with duplicate email checks, then verify with `node --check` and an in-memory Node test.
+
+Kept: All four files (`mock/data/catalog.json`, `mock/data/accounts.json`, `mock/handlers/catalog.mjs`, `mock/handlers/auth.mjs`) matching `docs/api/01-catalog.md`, `docs/api/02-auth.md`, `FRONTEND.md`, and the team's `mock/handlers/` interface.
+
+Changed: None — `node --check` and the in-memory verification covering all 6 demo accounts, restart-safe token resolution, validation/auth error cases, and `addAdminAccount` passed on the first run.
+
+Rejected: None.
+
+By hand: Specified the exact contract requirements, branch scope, and verification checks; reviewed the generated files and test output before preparing the branch for review.
 
 ### 2026-11-25 — Phúc mock integration
 
@@ -182,6 +241,7 @@ Changed: Built and tested in the temporary gradstudio-g9 worktree with G7/G9 rou
 Rejected: An initial test-harness assertion expected a 31st unchecked photo to toggle using Space while already at the limit. The UI correctly rejected it. The harness was corrected to uncheck a selected photo, and the complete main flow was rerun successfully. No source assertion or business rule was weakened. G8-specific media-race/401 results were not reused as G9 evidence.
 
 By hand: No manual browser execution or independent teammate review is evidenced. All UI interactions/assertions were assistant-driven automation; screenshots were inspected by the assistant. Router integration remains for Tài. No API issue requiring Phúc was identified. No stage, commit or push was performed.
+
 ### 2026-11-30 — Hoàng G8 Staff jobs and media acceptance
 
 Tool: Codex (GPT-6), automated Edge CDP checks
@@ -223,3 +283,4 @@ Changed: Integrated `g7CustomerScreens` and `CustomerGalleryPage` under `roleScr
 Rejected: Applying `checks/g8-router-handoff.patch` and `checks/g9-router-handoff.patch` verbatim with `git apply` (their import context predated Biome formatting in `2fde9e9`, so the exact route registrations were integrated directly) and deleting `RoleHome.jsx` (since `CustomerHome` is still rendered by `CustomerBookingHome`). Also noted during automated Firefox testing that cross-document browser Back after full-document `browsingContext.navigate` triggers Firefox bfcache, whereas SPA navigation + sign-out + Back properly redirects to `/sign-in`.
 
 By hand: No manual browser click-through was performed; live browser verification ran via an automated headless Mozilla Firefox 161.0 WebDriver BiDi script (used because Chrome/Chromium and `chrome_devtools` MCP were unavailable in the environment) against `MOCK_MODE=normal node mock/server.mjs` and `vite preview` (`http://localhost:4173`). From `client/` (Node v26.13.1): `npm run format:check` checked 49 files (exit 0), `npm run lint` checked 53 files with 0 errors/0 warnings (exit 0), `npm run test:ci` passed 10/10 (exit 0), and `npm run build` transformed 62 modules (exit 0, with the two existing React Router `"use client"` warnings). Automated headless Firefox BiDi checks exited 0 with 18/18 PASS: `/` (catalog + 4 images + signed-out nav), return-to-URL after sign-in for Customer (`/customer/bookings/GS-1023/gallery`) and Staff (`/staff/jobs?bookingId=GS-1023`), direct URLs and reloads across `/customer`, `/customer/conversations`, `/customer/conversations/conv-1023`, `/customer/bookings`, `/customer/bookings/GS-1023`, `/customer/bookings/GS-1023/gallery`, `/payments/test`, `/payments/return`, `/staff/jobs`, `/admin/conversations`, `/admin/bookings`, `/admin/bookings/GS-1023`, `/superadmin/admins`, `/superadmin/settings`, Customer header links (4) and SPA browser Back (`/customer/bookings/GS-1023/gallery` -> `/customer/bookings/GS-1023` -> `/customer/bookings`) plus sign-out + Back -> `/sign-in`, wrong-role 403 (`Không có quyền truy cập`) as Customer and Admin, unknown-route 404 (`Không tìm thấy trang`) at `/khong-ton-tai`, `360/360` px `scrollWidth/clientWidth` (zero horizontal overflow) across all tested role routes, and 0 page error console entries.
+
