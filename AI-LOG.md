@@ -317,3 +317,23 @@ Changed: Replaced `SELF_ASSESSMENT_REPORT.md` with the 9-criterion PA#3 report c
 Rejected: Claiming uncalibrated 100/100 scores, citing unrun checks or non-existent component names, or modifying application/contract files outside the three requested documents.
 
 By hand: Verified cited source symbol names (`Loading`, `LoadError`, `useApiQuery`, `useSubmission`, `SessionProvider`, `useSession`, `AppRouter`, `BrowserRouter`), git commit hashes/timestamps, and table arithmetic (`90 / 100`, max `100`) directly against disk and git history; no new browser or validator runs were executed in this documentation-only step, and all three modified files remain uncommitted for review.
+
+## PA#4
+
+### 2026-12-16 — Milestone 1A: Server foundation, PostgreSQL 17 schema/seed, middleware, stub routers, test helpers, and contracts (Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, `@biomejs/biome` `2.6.9`.
+
+Asked for: Complete PA#4 Milestone 1A (`PA4-01`–`PA4-05`) on `tasks/pa4-tai-server-foundation`: update `AGENTS.md` and Tài's `docs/api/{02,07,10}.md` contracts with `## Changes`; scaffold `server/` (`package.json`, `package-lock.json`, `biome.json`, `.gitignore`, `.env.example`) with zero install-script dependencies; write `sql/schema.sql` (18 PostgreSQL 17 tables), `pool.js`, `counters.js`, idempotent `seed.js` (7 demo accounts including `u-staff3`, `GS-1021`, `GS-1022`, `GS-1023`, `job-1023`, `rem-1023`, and 31 PNG files generated into `UPLOAD_DIR`); build Express foundation (`env.js` fail-fast, `auth.js`, `cors.js`, `validate.js`, `errorHandler.js`, `clock.js`, `mailer.js`, 13 stub routers covering all 31 endpoints, `app.js`, `index.js`, `send-reminders.js`) and `test/helpers/db.js`; update `brief.md` and `AI-LOG.md` without committing or touching `client/`, `mock/`, or teammates' files.
+
+Kept: Existing `client/`, `mock/`, `.github/`, `FRONTEND.md`, `SELF_ASSESSMENT_REPORT.md`, teammates' `docs/api/` files, and all PA#2/PA#3 entries in `AI-LOG.md` untouched (`git diff -- client mock .github` clean).
+
+Changed:
+- Updated `docs/api/02-auth.md`, `docs/api/07-admin-accounts.md`, and `docs/api/10-reminders.md` (`rem-1023` fresh-seed fixture) with `## Changes` entries, and updated `AGENTS.md` for PA#4 stack, commands, and team never-list.
+- Created `server/package.json`, `server/package-lock.json` (106 packages, verified 0 `hasInstallScript` entries), `server/biome.json`, `server/.gitignore`, `server/.env.example`, `server/sql/schema.sql`, `server/src/{app,index}.js`, `server/src/config/env.js`, `server/src/db/{pool,counters,seed}.js`, `server/src/utils/{errors,clock,mailer}.js`, `server/src/middleware/{auth,cors,validate,errorHandler}.js`, all 13 stub route modules in `server/src/routes/`, `server/src/scripts/send-reminders.js`, and `server/test/helpers/db.js`.
+- Replaced `brief.md` with the PA#4 brief and opened `## PA#4` in `AI-LOG.md`.
+- Initial `npm run format:check` failed on 3 formatting differences (`src/db/seed.js`, `src/middleware/validate.js`, `test/helpers/db.js`); ran `npx biome format --write .`, after which `npm run format:check` and `npm run lint` both passed cleanly (0 errors, 0 warnings across 30 files).
+
+Rejected: Any package requiring install scripts, any fallback secret in `env.js`, wildcard or reflected `Origin` headers in `cors.js`, and editing files outside Milestone 1A ownership.
+
+By hand: Executed and verified cleanly in `server/`: `package-lock.json` `hasInstallScript` scan (`0` packages), `rm -rf node_modules && npm ci --ignore-scripts` (offline, 106 packages), `npm run format:check` (30 files, exit 0), `npm run lint` (30 files, exit 0), `node --check` on every `.js` file under `src/` and `test/`, S2 fail-fast checks (exited non-zero when `JWT_SECRET` or `DATABASE_URL` was omitted), and an ephemeral HTTP/unit verification run confirming `clock.js` (`APP_NOW=2026-10-25T12:00:00+07:00` -> `2026-10-25T12:00:00+07:00`), `auth.js` (`HS256` verification and rejection of `alg: none`, wrong secret, tampered payload, and expired tokens), `501 NOT_IMPLEMENTED` on all 31 endpoints, `404 NOT_FOUND` on unknown paths, malformed JSON -> `400 VALIDATION_ERROR`, and strict S3 CORS rejection of `http://attacker.example`. Live PostgreSQL `npm run seed` idempotency verification remains pending because no `psql` / Docker PostgreSQL 17 daemon is running in this environment. Committed in ordered Milestone 1A groups on `tasks/pa4-tai-server-foundation` (contracts before server code).
