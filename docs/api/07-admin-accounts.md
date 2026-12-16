@@ -30,7 +30,7 @@ Content-Type: application/json
 
 ## `POST /api/admin-accounts`
 
-**Access** superadmin. Require `name` (trimmed 1–80 chars), `email` (valid email, at most 254 chars, normalized to lowercase), and `password` (8–128 chars). Role is always `admin`. Invalid fields return `400 VALIDATION_ERROR` and duplicate email returns `409 EMAIL_IN_USE`. Return `{user}`; register the account in the same in-memory account store used by login
+**Access** superadmin. Require `name` (trimmed 1–80 chars), `email` (valid email, at most 254 chars, normalized to lowercase), and `password` (8–128 chars). Role is always `admin` (any `role` field sent by the client is ignored or rejected). Invalid fields return `400 VALIDATION_ERROR` and duplicate email returns `409 EMAIL_IN_USE`. Return `{user}`; register the account with a hashed password in the PostgreSQL account store used by login
 
 ```http
 POST /api/admin-accounts
@@ -66,3 +66,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
+- 2026-12-16 · PA#4: persist created Admin accounts in PostgreSQL with hashed passwords and always enforce role admin.
