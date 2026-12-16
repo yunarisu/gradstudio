@@ -1,0 +1,30 @@
+{
+  "name": "gradstudio-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/db/seed.js",
+    "reminders": "node src/scripts/send-reminders.js",
+    "test": "node --test \"test/*.test.js\"",
+    "format:check": "biome format .",
+    "lint": "biome lint --error-on-warnings ."
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "nodemailer": "^6.10.0",
+    "pg": "^8.13.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9"
+  }
+}
