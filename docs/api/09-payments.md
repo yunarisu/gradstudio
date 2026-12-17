@@ -2,9 +2,15 @@
 
 Customers may access only attempts for their own bookings; unknown or unowned attempts return `404 NOT_FOUND`. All amounts are server-derived: total 1,800,000 VND, deposit 540,000 VND and balance 1,260,000 VND. Attempts contain `id`, `bookingId`, `kind`, `amount`, `status` (`PENDING`, `SUCCEEDED`, `FAILED`) and nullable `failureReason`.
 
-Use a real sandbox checkout through the returned `checkoutUrl`. The server must verify the gateway signature and query status through the gateway API, binding the transaction to the attempt, booking, charge kind, currency VND and exact server-derived amount. Unsigned browser return parameters and demo tokens cannot prove payment.
+**Selected provider: 2C2P Sandbox API 4.5.** The server requests hosted checkout through `POST https://sandbox-pgw.2c2p.com/payment/4.5/paymentToken`. Sign the request JWT with the merchant secret using HS256 and send it in the gateway's `payload` envelope. Verify the response JWT signature with the configured merchant secret and allow HS256 only before using its contents. Require a successful Payment Token response, a nonempty `paymentToken`, and a valid HTTPS hosted checkout URL on `sandbox-pgw-ui.2c2p.com`. Return the verified `webPaymentUrl` as GradStudio's existing `checkoutUrl`; token creation does not establish payment success. See the official [Payment Token API](https://developer.2c2p.com/docs/api-payment-token).
 
-**Provider pending:** the final provider, credentials, signature/callback format, transaction lookup and sandbox success/failure procedures are not confirmed. Provider-specific instructions and verified settlement examples remain pending; no verified transactions are fabricated.
+Generate a unique provider invoice number (`invoiceNo`) for each payment attempt, including across fresh database seeds. Use a random identifier independent of resettable booking/payment counters; persist the invoice reference against its server-owned attempt before contacting the gateway, and reuse it for retries of that same attempt and subsequent inquiries. A new attempt requires a new invoice. Never accept an invoice supplied by the browser as the trusted lookup reference.
+
+Authenticated server-to-server [Payment Inquiry](https://developer.2c2p.com/docs/api-payment-inquiry) is authoritative: call `POST https://sandbox-pgw.2c2p.com/payment/4.5/paymentInquiry` with the configured `merchantID` and the attempt's persisted `invoiceNo`, using the same HS256-signed JWT request envelope and HS256-only response signature verification. Before reporting a successful settlement, require every returned `merchantID`, `invoiceNo`, `currencyCode` (`VND`) and `amount` to match the configured merchant and server-owned payment attempt exactly, and require transaction `respCode` `0000`. Missing or mismatched settlement fields cannot establish success. Bind the trusted attempt to its booking and charge kind on the server. Unsigned browser return data must never be trusted as proof of payment; the existing `resultToken` input cannot override inquiry verification.
+
+Inquiry code `2002` means **Transaction not found** and normalizes internally to `UNCONFIRMED`, not successful settlement or a terminal failed payment. Keep the payment `PENDING` and booking unchanged while verification remains inconclusive; retry inquiry or reconcile server-side. Pending, unknown, transport-error and unverifiable outcomes likewise cannot establish success. `UNCONFIRMED` is an adapter outcome, not an additional public payment status or response field. See the official [payment response codes](https://developer.2c2p.com/docs/response-code-payment).
+
+**Current sandbox evidence (reported for this milestone):** Payment Token creation and response signature verification passed. Live Payment Inquiry returned `2002 Transaction not found`. Real sandbox settlement remains unverified; no successful transaction result or demo payment token is supplied here. This evidence does not establish end-to-end GradStudio payment-service behavior. The existing GradStudio request/response shapes, fresh-seed examples and forged-result rejection remain unchanged.
 
 ## Fresh-seed setup
 
@@ -160,6 +166,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-17 · Select 2C2P Sandbox API 4.5 hosted checkout and authoritative HS256-verified Payment Inquiry; require seed-independent invoice references and strict settlement matching, document 2002 as UNCONFIRMED, record actual sandbox evidence with settlement unverified, and retain correctly spaced reconciliation wording.
 
 - 2026-12-17 · Add standalone booking setup, exact amounts, sandbox verification and forged-result rejection; provider-specific settlement checks pending.
 
