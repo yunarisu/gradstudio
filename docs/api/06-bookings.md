@@ -2,6 +2,53 @@
 
 The booking shape is the object in the examples. `conversationId` and `finalFileUrl` may be null. Customers can read their own bookings, with `finalFileUrl` hidden as null until paid. Admins can read all bookings. Booking status and payment status are separate. Booking transitions are owned by the booking module; see [09-payments.md](09-payments.md) and [14-delivery.md](14-delivery.md).
 
+**Fresh-seed setup.** Create `conv-1024`, send proposal `prop-1`, and accept it so `06-bookings.md` runs standalone on a fresh seed.
+
+```http
+POST /api/conversations
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"message":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00.","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]}}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"conversation":{"id":"conv-1024","customerId":"u-linh","customerName":"Linh","status":"NEW","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]},"proposal":null,"bookingId":null,"messages":[{"id":"msg-1","senderId":"u-linh","text":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00."}]}}
+```
+
+```http
+POST /api/conversations/conv-1024/proposals
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"packageId":"graduation-premium","extraIds":["makeup"],"segments":[{"kind":"MAKEUP","startAt":"2026-10-24T13:00:00+07:00","endAt":"2026-10-24T14:00:00+07:00","staffId":"u-mai","roomId":null},{"kind":"SHOOT","startAt":"2026-10-24T14:00:00+07:00","endAt":"2026-10-24T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}]}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"conversation":{"id":"conv-1024","customerId":"u-linh","customerName":"Linh","status":"CONSULTING","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]},"proposal":{"id":"prop-1","packageId":"graduation-premium","extraIds":["makeup"],"segments":[{"kind":"MAKEUP","startAt":"2026-10-24T13:00:00+07:00","endAt":"2026-10-24T14:00:00+07:00","staffId":"u-mai","roomId":null},{"kind":"SHOOT","startAt":"2026-10-24T14:00:00+07:00","endAt":"2026-10-24T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"status":"PENDING"},"bookingId":null,"messages":[{"id":"msg-1","senderId":"u-linh","text":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00."}]}}
+```
+
+```http
+POST /api/conversations/conv-1024/proposals/prop-1/decision
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"decision":"ACCEPT"}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"conversation":{"id":"conv-1024","customerId":"u-linh","customerName":"Linh","status":"SCHEDULED","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]},"proposal":{"id":"prop-1","packageId":"graduation-premium","extraIds":["makeup"],"segments":[{"kind":"MAKEUP","startAt":"2026-10-24T13:00:00+07:00","endAt":"2026-10-24T14:00:00+07:00","staffId":"u-mai","roomId":null},{"kind":"SHOOT","startAt":"2026-10-24T14:00:00+07:00","endAt":"2026-10-24T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"status":"ACCEPTED"},"bookingId":null,"messages":[{"id":"msg-1","senderId":"u-linh","text":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00."}]}}
+```
+
 ## `POST /api/bookings`
 
 **Access** admin. Require existing `conversationId` and its current accepted `proposalId`. Return `400 VALIDATION_ERROR` for invalid fields, `404 NOT_FOUND` for missing conversation, `409 AGREEMENT_REQUIRED` before acceptance, or `409 BOOKING_ALREADY_LINKED` for a duplicate. Use package price plus selected extras not already included. Compute `deposit = Math.round(total * 0.30)` and `balance = total - deposit` on the server. Copy the agreed schedule and start at `PENDING_DEPOSIT` / `UNPAID`. Return `{booking}`
@@ -34,7 +81,7 @@ Authorization: Bearer {{token:linh}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"items":[{"id":"GS-1023","conversationId":"conv-1023","customerId":"u-linh","packageId":"graduation-premium","packageName":"Gói Tốt nghiệp Premium","photoLimit":30,"segments":[{"kind":"SHOOT","startAt":"2026-10-23T14:00:00+07:00","endAt":"2026-10-23T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"money":{"currency":"VND","total":1800000,"deposit":540000,"balance":1260000},"status":"CONFIRMED","paymentStatus":"DEPOSIT_PAID","finalFileUrl":null},{"id":"GS-1024","conversationId":"conv-1024","customerId":"u-linh","packageId":"graduation-premium","packageName":"Gói Tốt nghiệp Premium","photoLimit":30,"segments":[{"kind":"MAKEUP","startAt":"2026-10-24T13:00:00+07:00","endAt":"2026-10-24T14:00:00+07:00","staffId":"u-mai","roomId":null},{"kind":"SHOOT","startAt":"2026-10-24T14:00:00+07:00","endAt":"2026-10-24T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"money":{"currency":"VND","total":1800000,"deposit":540000,"balance":1260000},"status":"PENDING_DEPOSIT","paymentStatus":"UNPAID","finalFileUrl":null}]}
+{"items":[{"id":"GS-1021","conversationId":null,"customerId":"u-linh","packageId":"graduation-premium","packageName":"Gói Tốt nghiệp Premium","photoLimit":30,"segments":[{"kind":"SHOOT","startAt":"2026-10-22T14:00:00+07:00","endAt":"2026-10-22T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"money":{"currency":"VND","total":1800000,"deposit":540000,"balance":1260000},"status":"CONFIRMED","paymentStatus":"PAID","finalFileUrl":null},{"id":"GS-1023","conversationId":"conv-1023","customerId":"u-linh","packageId":"graduation-premium","packageName":"Gói Tốt nghiệp Premium","photoLimit":30,"segments":[{"kind":"SHOOT","startAt":"2026-10-23T14:00:00+07:00","endAt":"2026-10-23T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"money":{"currency":"VND","total":1800000,"deposit":540000,"balance":1260000},"status":"CONFIRMED","paymentStatus":"DEPOSIT_PAID","finalFileUrl":null},{"id":"GS-1024","conversationId":"conv-1024","customerId":"u-linh","packageId":"graduation-premium","packageName":"Gói Tốt nghiệp Premium","photoLimit":30,"segments":[{"kind":"MAKEUP","startAt":"2026-10-24T13:00:00+07:00","endAt":"2026-10-24T14:00:00+07:00","staffId":"u-mai","roomId":null},{"kind":"SHOOT","startAt":"2026-10-24T14:00:00+07:00","endAt":"2026-10-24T16:00:00+07:00","staffId":"u-tuan","roomId":"room-b"}],"money":{"currency":"VND","total":1800000,"deposit":540000,"balance":1260000},"status":"PENDING_DEPOSIT","paymentStatus":"UNPAID","finalFileUrl":null}]}
 ```
 
 ## `GET /api/bookings/:bookingId`
@@ -118,3 +165,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
+- 2026-12-17 · PA#4 fresh-seed: add `conv-1024` -> `prop-1` -> `ACCEPT` setup and include seeded `GS-1021` in `GET /api/bookings` so `06-bookings.md` runs standalone on a fresh seed.

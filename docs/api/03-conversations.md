@@ -87,3 +87,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
+- 2026-12-17 · PA#4 fresh-seed: verified all examples run standalone on a fresh seed (`conv-1023` present; `conv-1024` created in-file).

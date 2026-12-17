@@ -15,7 +15,7 @@ Authorization: Bearer {{token:thao}}
 HTTP/1.1 200 OK
 Content-Type: application/json
 
-{"staff":[{"id":"u-mai","name":"Mai","kinds":["MAKEUP"]},{"id":"u-tuan","name":"Tuấn","kinds":["SHOOT"]}],"rooms":[{"id":"room-b","name":"Phòng B"}]}
+{"staff":[{"id":"u-mai","name":"Mai","kinds":["MAKEUP"]},{"id":"u-tuan","name":"Tuấn","kinds":["SHOOT"]},{"id":"u-staff3","name":"Nhân viên 3","kinds":["SHOOT"]}],"rooms":[{"id":"room-b","name":"Phòng B"}]}
 ```
 
 ## `POST /api/availability/check`
@@ -40,3 +40,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
+- 2026-12-17 · PA#4 fresh-seed: include seeded `u-staff3` (Nhân viên 3) in `GET /api/resources`.
