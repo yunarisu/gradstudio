@@ -1,5 +1,37 @@
 # Proposals
 
+**Fresh-seed setup.** Create `conv-1024` and add an initial Admin reply so this file runs standalone on a fresh seed.
+
+```http
+POST /api/conversations
+Authorization: Bearer {{token:linh}}
+Content-Type: application/json
+
+{"message":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00.","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]}}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"conversation":{"id":"conv-1024","customerId":"u-linh","customerName":"Linh","status":"NEW","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]},"proposal":null,"bookingId":null,"messages":[{"id":"msg-1","senderId":"u-linh","text":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00."}]}}
+```
+
+```http
+POST /api/conversations/conv-1024/messages
+Authorization: Bearer {{token:thao}}
+Content-Type: application/json
+
+{"text":"Studio sẽ kiểm tra lịch và gửi giờ thay thế."}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json
+
+{"conversation":{"id":"conv-1024","customerId":"u-linh","customerName":"Linh","status":"CONSULTING","bookingRequest":{"serviceId":"graduation","preferredStartAt":"2026-10-24T09:00:00+07:00","extraIds":["makeup"]},"proposal":null,"bookingId":null,"messages":[{"id":"msg-1","senderId":"u-linh","text":"Em muốn chụp tốt nghiệp có trang điểm lúc 09:00."},{"id":"msg-2","senderId":"u-thao","text":"Studio sẽ kiểm tra lịch và gửi giờ thay thế."}]}}
+```
+
 ## `POST /api/conversations/:conversationId/proposals`
 
 **Access** admin. Require `packageId` (existing catalogue package), `extraIds` (unique extras of its service), and `segments` as in [04-availability.md](04-availability.md). Recheck availability and return `409 SCHEDULE_CONFLICT` with a reason when blocked. Invalid fields return `400 VALIDATION_ERROR`. Replaces the current proposal when no booking is linked; otherwise `409 BOOKING_ALREADY_LINKED`. Set proposal to `PENDING` and conversation to `CONSULTING`. Return `{conversation}`
@@ -58,3 +90,4 @@ Content-Type: application/json
 ## Changes
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
+- 2026-12-17 · PA#4 fresh-seed: add `conv-1024` creation and initial Admin reply setup so `05-proposals.md` runs standalone on a fresh seed.

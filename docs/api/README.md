@@ -37,11 +37,12 @@ Run the course checker against a fresh mock in `normal` mode. The numbered files
 
 | Record | Initial fixture or creation rule |
 | --- | --- |
-| Demo accounts | Seed accounts from `FRONTEND.md`. IDs are `u-linh`, `u-thao`, `u-mai`, `u-tuan`, `u-superadmin` and `u-customer2`. `u-admin2` is created in the Admin account example. |
+| Demo accounts | Seed accounts from `FRONTEND.md` and `BACKEND.md`. IDs are `u-linh`, `u-thao`, `u-mai`, `u-tuan`, `u-staff3`, `u-superadmin` and `u-customer2`. `u-admin2` is created in the Admin account example. |
 | Catalogue | Seed the exact entries from `01-catalog.md`. The reference package includes make-up and allows 30 photos. Keep referenced illustrations available offline. |
 | Studio opening and reminders | Open 08:00–18:00. Reminder lead time 24 hours. Use a fixed mock clock of `2026-10-25T12:00:00+07:00` for sample post-shoot and reminder states. The PA#3 story permits booking this demo date. |
 | Staff, room and clash | Mai is busy 08:00–12:00 on 24/10/2026. Tuấn and Phòng B are free for the agreed 14:00–16:00 shoot. The available alternative includes make-up with Mai from 13:00 to 14:00. |
-| Navigation and ownership fixtures | `GS-1023` belongs to Linh and is linked to `conv-1023`. It is confirmed with the deposit paid and has 31 sample previews (`preview-1023-01` through `preview-1023-31`) to test the 30-photo limit. The mock may serve the same local sample image for these IDs. Use `GS-1023` for direct routes. Its historical jobs and reminders are outside active lists. `GS-1022` belongs to customer2, starts pending deposit and is used for ownership, rescheduling and cancellation. |
+| Navigation and ownership fixtures | `GS-1021` belongs to Linh (`CONFIRMED`, `PAID`, `finalFileUrl: null`). `GS-1023` belongs to Linh and is linked to `conv-1023`. It is confirmed with the deposit paid and has 31 sample previews (`preview-1023-01` through `preview-1023-31`) to test the 30-photo limit, plus seeded `job-1023` and `rem-1023`. `GS-1022` belongs to customer2, starts pending deposit and is used for ownership, rescheduling and cancellation. |
+| Fresh-seed rule (PA#4) | Each numbered contract `.md` file must run standalone on a fresh seed (`stop server -> npm run seed -> npm start` before each file). |
 | Main flow | Fresh seed has no `conv-1024` or `GS-1024`. The first conversation and proposal in the examples become `conv-1024` and `prop-1`. Creating its booking returns `GS-1024`. Initial payment attempts are `pay-1`, `pay-2` and `pay-3`. Assign `job-1` to Mai and `job-2` to Tuấn on successful deposit. Add `rem-1` and keep the main gallery empty until Staff uploads `preview-1`. |
 
 ### Endpoint index
@@ -83,3 +84,4 @@ Run the course checker against a fresh mock in `normal` mode. The numbered files
 ## Changes
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
+- 2026-12-17 · PA#4 fresh-seed: document `u-staff3`, `GS-1021`, `job-1023`, `rem-1023`, `BACKEND.md` demo accounts, and standalone per-file fresh-seed execution.
