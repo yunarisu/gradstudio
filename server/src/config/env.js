@@ -80,8 +80,11 @@ export function loadEnv() {
       from: process.env.MAIL_FROM?.trim() || 'no-reply@gradstudio.test',
     }),
     payment: Object.freeze({
-      provider: process.env.PAYMENT_PROVIDER?.trim() || 'vnpay',
+      provider: process.env.PAYMENT_PROVIDER?.trim() || '2c2p',
       returnUrl: process.env.PAYMENT_RETURN_URL?.trim() || 'http://localhost:4173/payments/return',
+      merchantId: process.env.TWO_C2P_MERCHANT_ID?.trim() || '',
+      secretKey: process.env.TWO_C2P_SECRET_KEY?.trim() || '',
+      baseUrl: process.env.TWO_C2P_BASE_URL?.trim() || 'https://sandbox-pgw.2c2p.com/payment/4.5',
     }),
   });
 }
