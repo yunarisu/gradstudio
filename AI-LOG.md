@@ -337,3 +337,110 @@ Changed:
 Rejected: Any package requiring install scripts, any fallback secret in `env.js`, wildcard or reflected `Origin` headers in `cors.js`, and editing files outside Milestone 1A ownership.
 
 By hand: Executed and verified cleanly in `server/`: `package-lock.json` `hasInstallScript` scan (`0` packages), `rm -rf node_modules && npm ci --ignore-scripts` (offline, 106 packages), `npm run format:check` (30 files, exit 0), `npm run lint` (30 files, exit 0), `node --check` on every `.js` file under `src/` and `test/`, S2 fail-fast checks (exited non-zero when `JWT_SECRET` or `DATABASE_URL` was omitted), and an ephemeral HTTP/unit verification run confirming `clock.js` (`APP_NOW=2026-10-25T12:00:00+07:00` -> `2026-10-25T12:00:00+07:00`), `auth.js` (`HS256` verification and rejection of `alg: none`, wrong secret, tampered payload, and expired tokens), `501 NOT_IMPLEMENTED` on all 31 endpoints, `404 NOT_FOUND` on unknown paths, malformed JSON -> `400 VALIDATION_ERROR`, and strict S3 CORS rejection of `http://attacker.example`. Live PostgreSQL `npm run seed` idempotency verification remains pending because no `psql` / Docker PostgreSQL 17 daemon is running in this environment. Committed in ordered Milestone 1A groups on `tasks/pa4-tai-server-foundation` (contracts before server code).
+
+### 2026-12-17 — Milestone 1B: baseline verification (Thái Hoàng — 24120316)
+
+Tool: Hoàng's local Docker/PostgreSQL 17 and Git; Codex for the later repository/evidence review. Original baseline-assistance prompt and command transcript are unavailable in this conversation.
+
+Asked for: Continue from main baseline `aa7eec5`, Tài's merged server foundation, without treating stub routers as implemented business APIs.
+
+Kept: The existing schema, seed, dependencies, middleware and stub routers. Git confirms `aa7eec5` is the foundation merge; no baseline implementation changes are attributed to Hoàng here.
+
+Changed: No baseline code changes. Hoàng reports setting up PostgreSQL 17 with Docker and verifying the seed locally. This is subsequent Hoàng-reported verification, not a retroactive change to Tài's Milestone 1A entry, which correctly recorded its own pending database verification.
+
+Rejected: No additional rejected suggestion is evidenced. Seed success is not presented as proof that the business endpoints work.
+
+By hand: Hoàng reports performing the Docker/PostgreSQL setup and seed verification. Original commands, output, container identity and repeat-seed results are not available here; attach the original transcript if those details are needed. Codex did not rerun Docker or seed for this documentation task. Existing server routers remain stubs; no runtime contract-compliance pass is claimed.
+
+### 2026-12-17 — Milestone 1B: fresh-seed contracts and provider finalization (Thái Hoàng — 24120316)
+
+Tool: Codex for edits and static verification; official 2C2P documentation for provider references; Git for commit evidence.
+
+Asked for: Update only Hoàng's four owned contracts for standalone fresh-seed use, remove mock settlement examples, then finalize 2C2P Sandbox API 4.5 in the payments contract. Original prompts are retained in [brief.md](brief.md), prompts 1, 4 and 6; prompt 4 was interrupted after reading/searching, before an edit.
+
+Kept: Existing endpoint request/response shapes, Vietnamese user-facing messages, booking total 1,800,000 VND, deposit 540,000 VND and balance 1,260,000 VND. The forged-result example remains `400 INVALID_PAYMENT_RESULT`.
+
+Changed: Commit `de9e148` updates only [09-payments.md](docs/api/09-payments.md), [11-jobs.md](docs/api/11-jobs.md), [12-gallery.md](docs/api/12-gallery.md) and [14-delivery.md](docs/api/14-delivery.md). Payments creates its own conversation/proposal/acceptance/booking; jobs uses seeded job-1023; gallery uses GS-1023 with 31 seeded images plus the upload; delivery attaches a link and receives paid GS-1021 with its null conversation and single SHOOT segment. Demo success/failure settlement examples were removed. Static checks parsed 18 paired examples using unchanged checker parser functions offline, validated JSON, and confirmed the 49,993-byte PNG upload fixture. Fresh-seed dependency review was static, not a runtime API pass. Later commit `52eacba` selects 2C2P Sandbox API 4.5, documents hosted checkout, HS256-only response verification, authoritative server-to-server inquiry, persistent seed-independent invoice references, exact successful-settlement matching and `2002` as internal `UNCONFIRMED`. The finalization check confirmed all 18 fenced request/response blocks and endpoint headings unchanged and no reported joined-word patterns remaining.
+
+Rejected: Executable demo-token settlement was removed as requested. No fabricated successful transaction or runtime contract-checker result was accepted as evidence. Outdated shared README/final-link setup dependencies were reported rather than editing teammates' contracts.
+
+By hand: Hoàng supplied the scope, booking amounts and provider evidence and selected 2C2P. Git records the two documentation commits under Hoàng's account; Codex performed the documented edits/checks and did not commit or push in these turns. No independent manual execution of these API examples is evidenced. Initial Git checks were blocked by missing command-line tools in the sandbox; later authorized Git checks ran successfully.
+
+### 2026-12-17 — Milestone 1B: live 2C2P sandbox investigation (Thái Hoàng — 24120316)
+
+Tool: Hoàng's local sandbox investigation; ChatGPT review/coordination as reported by Hoàng. The original investigation prompt, commands and full ChatGPT transcript are unavailable here.
+
+Asked for: Establish real sandbox checkout and inquiry evidence without treating unsigned browser data or mock tokens as payment proof.
+
+Kept: 2C2P Sandbox API 4.5 as the selected gateway. Hoàng reports configuring `marking.env` outside Git. No environment contents, credentials, signed payloads or checkout tokens are reproduced in this log.
+
+Changed: The milestone evidence records that sandbox Payment Token creation and signed response verification succeeded, but live Payment Inquiry returned `2002 Transaction not found` for both attempted invoices. Token creation is not settlement evidence. The supplied observed inquiry body contains `invoiceNo: null`, `amount: 0`, `currencyCode: null`, `respCode: "2002"` and `respDesc: "Transaction not found."`; it motivated the subsequent offline regression. Real sandbox settlement remains unverified.
+
+Rejected: No separate rejected human suggestion is recorded. A successful token request or a `2002` inquiry is not counted as a paid transaction, a terminal failed payment, or an end-to-end GradStudio pass.
+
+By hand: Hoàng reports the local secret-file configuration and the live sandbox investigation of two invoices. Codex did not perform those live requests in the visible turns; its later adapter tests used injected fetch responses. Raw evidence for the two live invoice attempts is missing from this conversation and should be supplied separately with secrets/tokens redacted. No new live gateway investigation was run for this documentation task.
+
+### 2026-12-17 — Milestone 1B: secure upload middleware and isolated verification (Thái Hoàng — 24120316)
+
+Tool: Codex; Node.js assertions, ephemeral Express server, native fetch/FormData, Multer, temporary filesystem storage, Biome and Git.
+
+Asked for: Create only [upload.js](server/src/middleware/upload.js), then verify it without source changes using isolated UPLOAD_DIR storage, an ephemeral Express server wired to parseUpload/persistUpload and the existing errorHandler. Original prompts 2 and 3 are in [brief.md](brief.md).
+
+Kept: Memory-only parsing/validation, separate persistence after future service authorization, 5 MiB maximum, JPEG/PNG/WebP signature and MIME validation, UUID filenames, exclusive writes, metadata and centralized size-error handling. Commit `1049eb5` adds only the middleware.
+
+Changed: Codex generated the middleware and temporary noncommitted diagnostics. The initial implementation run reported 15 diagnostic checks (including direct validation of the exact size boundary). The separate read-only Express re-verification actually sent the exact 5 MiB file over multipart HTTP and covered all 11 requested groups below. These are group summaries of executed assertions, not 11 permanent tests or a new formal suite.
+
+| Requested diagnostic group | Actual isolated evidence |
+| --- | --- |
+| 1. JPEG, PNG and WebP signatures | All returned HTTP 200; stored 3-, 8- and 12-byte signature fixtures matched byte-for-byte. These are signature fixtures, not image-decoder validation. |
+| 2. HTML disguised as JPEG | HTTP 400 VALIDATION_ERROR with fields.file. |
+| 3. Missing and empty files | Both returned HTTP 400 VALIDATION_ERROR with fields.file. |
+| 4. MIME mismatch | HTTP 400 VALIDATION_ERROR with fields.file. |
+| 5. Exactly 5 MiB | HTTP 200; sizeBytes 5,242,880; stored bytes matched. |
+| 6. Larger than 5 MiB | HTTP 413 UPLOAD_TOO_LARGE. |
+| 7. Unexpected multipart field | HTTP 400 VALIDATION_ERROR. |
+| 8. Traversal filename | ../../index.js could not change the storage directory or generated filename. |
+| 9. UUID filenames | Stored keys matched UUID v4 with the validated jpg/png/webp extension. |
+| 10. Rejected uploads leave storage unchanged | Directory-name and SHA-256 snapshots were unchanged after rejected requests. |
+| 11. Returned metadata | storageKey, mimeType, sizeBytes and actual stored contents matched assertions. |
+
+Rejected: No extra rejected suggestion is evidenced. Isolated middleware checks were not treated as implementation of the real gallery endpoint, complete S5 business flow, or S4 authorization. No formal test was edited or weakened.
+
+By hand: Hoàng supplied the requirements and requested re-verification. Codex wrote the code, executed the diagnostics, and deleted only the isolated temporary directory after the re-verification. No human-written middleware/test code or manual HTTP execution is claimed. Syntax, Biome format and lint passed on the implementation turn; the re-verification Git status remained the pre-existing untracked middleware, and git diff --check passed. Git records the later `1049eb5` commit; the Codex turns did not commit/push.
+
+### 2026-12-17 — Milestone 1B: gateway adapter, review and regression fixes (Thái Hoàng — 24120316)
+
+Tool: ChatGPT for the review findings as attributed by Hoàng; Codex for implementation, reproduction, fixes and temporary offline assertions; existing jsonwebtoken, native fetch, Biome and Git. Original ChatGPT review text is unavailable; the subsequent exact Codex prompts 5 and 7 are preserved in [brief.md](brief.md).
+
+Asked for: Implement only [paymentGateway.js](server/src/utils/paymentGateway.js) using explicit configuration and injected fetch, then reproduce and fix the three reported integration defects before making further changes.
+
+Kept: Sandbox-only endpoints, HS256 signing/verification, safe timeout/network/malformed-response errors, no process.env access, no fallback payment success, no new dependencies and no database/business updates. createPaymentGateway returns createCheckout/inquirePayment; generateProviderInvoice uses randomness independent of resettable database counters. The service must persist and reuse each invoice for its own attempt.
+
+Changed: The initial 34 offline diagnostic groups passed against injected signed gateway fixtures, covering checkout, successful inquiry, tampering, wrong algorithms, missing payloads, mismatched/missing settlement fields, status mapping, network/HTTP/JSON errors, transport/body timeouts, checkout URL restrictions, amount validation and 1,000 distinct random invoice values. This did not prove the real response shape was handled. Subsequent AI-assisted review identified (1) rejection of the official sandbox base URL without a trailing slash, (2) merchantID configuration naming inconsistent with planned merchantId, and (3) rejection of signed `2002` placeholder fields. Codex reproduced all three before editing: the first two threw VALIDATION_ERROR; the actual-shaped signed 2002 fixture threw INVALID_PAYMENT_RESULT.
+
+Codex then accepted the two exact official base URL forms and normalized internally; used merchantId configuration mapped to outbound merchantID; allowed missing/null/empty non-success fields and numeric zero amount placeholders while rejecting contradictory populated fields; and required complete matching transaction identity for terminal cancellation/failure. Successful settlement still requires every merchantID, invoiceNo, amount and currencyCode to match exactly. Final verification passed all 59 offline groups: the original 34 rerun with canonical merchantId plus 25 additional regression groups. The added groups cover both base forms, seven invalid base URLs, the exact observed 2002 response, success placeholders, non-success contradictions, identity requirements for seven terminal codes, and signature verification on 2002. Commit `3ef7d78` contains the final adapter including these fixes; Git does not show a separate committed initial defective version. Biome initially reported formatting differences; Codex applied whitespace corrections and the final syntax, format and lint checks passed. Tracked test diffs were empty.
+
+Rejected: The three defective behaviors were replaced after reproduction; no invented human rejection is claimed. Forged signatures and mismatched successful transactions remain rejected, and unsigned browser results are never settlement proof. Unknown or insufficiently identified terminal results are not treated as successful or terminal failed payments.
+
+By hand: Hoàng supplied the integration constraints and relayed the review findings/observed provider response. Codex implemented and executed the temporary assertions; no human-authored code, manual offline test execution or independent live-settlement pass is claimed. Git records `3ef7d78` under Hoàng's account; Codex did not commit/push during these turns. All 59 groups were simulated adapter checks; no live gateway settlement was verified.
+
+### 2026-12-17 — Milestone 1B: documentation evidence and remaining work (Thái Hoàng — 24120316)
+
+Tool: Codex, available conversation history and read-only Git inspection.
+
+Asked for: Append actual prompts and evidence to brief.md and AI-LOG.md only, preserving Tài's Milestone 1A material and all previous entries.
+
+Kept: All existing content as an unchanged prefix in both documents. No code, contracts, tests, teammate entries or self-assessment claims were changed.
+
+Changed: Appended seven available original prompts chronologically, marked the interrupted provider request, and separated Hoàng-reported manual work, ChatGPT review attribution and Codex implementation/automation. Confirmed commit evidence for baseline aa7eec5, contracts de9e148, upload 1049eb5, provider finalization 52eacba and adapter 3ef7d78. Missing original prompts/evidence are explicitly identified rather than fabricated as quotations or command results.
+
+Rejected: No additional rejected suggestion is recorded. Commit titles and passing offline checks are not used to infer a live settlement or business/API completion.
+
+By hand: Hoàng requested this record and identified the manual baseline/sandbox work and ChatGPT review attribution. The original Docker/baseline, marking.env/live inquiry and ChatGPT review prompts/transcripts require manual insertion or redacted evidence. No manual code, test, score or new verification result is invented. This documentation task does not rerun the earlier middleware/adapter checks or live API checks and performs no commit or push.
+
+Remaining blockers and decisions:
+
+- Live 2C2P settlement verification is blocked by the reported 2002 Transaction not found results for both attempted invoices. Do not declare a real paid transaction verified.
+- Tài must integrate agreed environment configuration, including merchantId and sandbox credentials, without committing secrets. Existing environment defaults/configuration are not changed by this milestone's adapter work.
+- Payment, gallery, jobs and delivery business implementation and authorization remain Milestone 2 work; the server routers are still stubs.
+- Formal business HTTP tests must be written, observed failing red and committed before implementation in Milestone 2. Temporary diagnostics do not replace these tests or establish S4/gallery integration.
