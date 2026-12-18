@@ -444,3 +444,22 @@ Remaining blockers and decisions:
 - Tài must integrate agreed environment configuration, including merchantId and sandbox credentials, without committing secrets. Existing environment defaults/configuration are not changed by this milestone's adapter work.
 - Payment, gallery, jobs and delivery business implementation and authorization remain Milestone 2 work; the server routers are still stubs.
 - Formal business HTTP tests must be written, observed failing red and committed before implementation in Milestone 2. Temporary diagnostics do not replace these tests or establish S4/gallery integration.
+
+
+### 2026-12-18 — Milestone 2: Auth, security, reminders, catalog, admin accounts, and settings (Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, Docker `postgres:17`, `@biomejs/biome` `2.6.9`, `contract-check.mjs`.
+
+Asked for: Execute PA#4 Milestone 2 tasks `PA4-11`, `PA4-14`, and `PA4-16` on `tasks/pa4-tai-auth-security-reminders` in strict TDD order: write and commit red HTTP tests in `server/test/auth-security-reminders.test.js` (`S1`–`S4`, `R9`, and endpoints `01, 02, 07, 08, 10`), implement and commit `10-reminders` + shared R4/R7 helpers + `send-reminders.js` SMTP dispatcher, then implement and commit `01-catalog`, `02-auth`, `07-admin-accounts`, and `08-settings` without altering `server/test/`, `client/`, `mock/`, `docs/api/`, or teammates' files. The three prompts are recorded verbatim in [brief.md](brief.md).
+
+Kept: Existing `client/`, `mock/`, `.github/`, `docs/api/`, `server/sql/schema.sql`, `server/src/app.js`, teammates' services/routes and `server/test/scheduling-bookings.test.js`, and all prior entries in `brief.md` and `AI-LOG.md`.
+
+Changed:
+- Commit `214e738`: Created `server/test/auth-security-reminders.test.js` (8 offline empty-DB HTTP/CLI tests covering `S1`, `S2`, `S3`, `S4`, `R9` via an in-process `node:net` loopback SMTP server, `01-catalog`, `02-auth`, `07-admin-accounts`, `08-settings`, and `10-reminders`). Observed expected red run before implementation: `1` pass (`S2`), `7` fail against `501` stubs and the placeholder `send-reminders.js`.
+- Commit `8c712d8`: Implemented `server/src/services/reminders.service.js`, `server/src/routes/reminders.routes.js`, and `server/src/scripts/send-reminders.js` using parameterized `$1, $2` SQL, `toStudioIso()`/`getNow()`, and `createReminderForBooking` / `syncReminderOnReschedule` (supporting both `(dbClient, bookingObj)` and `(dbClient, bookingId, normalizedSegments)` as called by `bookings.service.js`) / `suppressReminders` helpers. Verified `scheduling-bookings.test.js` stayed 4/4 green and `10-reminders` + `R9` turned green while `git diff -- server/test` remained empty.
+- Commit `6a4f969`: Implemented `server/src/services/{catalog,auth,adminAccounts,settings}.service.js` and `server/src/routes/{catalog,auth,adminAccounts,settings}.routes.js` with `bcryptjs` verification, `HS256` JWT issuance (`<= 24h`), strict `superadmin` guards, `nextId(client, 'admin', 'u-admin')` with `MAX(sort_order) + 1` creation ordering, duplicate-email `409 EMAIL_IN_USE`, and `studio_settings` validation.
+- Defect caught & fixed (commit `6e3f599`): Running `npm test` (`node --test "test/*.test.js"`) after adding the second test file triggered intermittent PostgreSQL `23505` duplicate-key and `23503` foreign-key failures (5/12 failed) because `node --test` ran both test files concurrently against the same `DATABASE_URL` while each called `resetEmptyDb()` (`TRUNCATE TABLE ...`). Updated `server/package.json` `"test"` script to `node --test --test-concurrency=1 "test/*.test.js"`, keeping `server/test/` untouched (`git diff 214e738..HEAD -- server/test` empty).
+
+Rejected: Weakening or editing `server/test/` after committing `214e738`, relaxing `S1`–`S4` checks, or leaving `npm test` flaky under multi-file execution.
+
+By hand: Verified locally against Docker `postgres:17` (`gradstudio-pg17`) and an untracked local `server/.env`: `npm run format:check` (43 files, exit 0), `npm run lint` (43 files, 0 errors, 0 warnings), `npm test` (12/12 pass: 8/8 in `auth-security-reminders.test.js` and 4/4 in `scheduling-bookings.test.js`), consecutive `npm run seed` runs (both exited 0 idempotently), `git diff 214e738..HEAD -- server/test` (empty), and per-file fresh-seed `node contract-check.mjs --repo . --base http://127.0.0.1:3001 --only <file>` runs across `01-catalog.md` (1/1), `02-auth.md` (1/1), `07-admin-accounts.md` (4/4), `08-settings.md` (2/2), and `10-reminders.md` (1/1), all passing with 0 FAIL.
