@@ -1,9 +1,16 @@
 import { Router } from 'express';
-import { notImplemented } from '../utils/errors.js';
+import { rejectExtraQueryParams } from '../middleware/validate.js';
+import { getCatalog } from '../services/catalog.service.js';
 
 const router = Router();
-const stub = (_req, _res, next) => next(notImplemented());
 
-router.get('/catalog', stub);
+router.get('/catalog', rejectExtraQueryParams([]), async (_req, res, next) => {
+  try {
+    const result = await getCatalog();
+    res.status(200).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
 
 export default router;
