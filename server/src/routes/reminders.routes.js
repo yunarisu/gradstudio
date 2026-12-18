@@ -1,9 +1,23 @@
 import { Router } from 'express';
-import { notImplemented } from '../utils/errors.js';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import { rejectExtraQueryParams } from '../middleware/validate.js';
+import { listRemindersForCustomer } from '../services/reminders.service.js';
 
 const router = Router();
-const stub = (_req, _res, next) => next(notImplemented());
 
-router.get('/reminders', stub);
+router.get(
+  '/reminders',
+  authenticate,
+  requireRole('customer'),
+  rejectExtraQueryParams([]),
+  async (req, res, next) => {
+    try {
+      const result = await listRemindersForCustomer(req.user.id);
+      res.status(200).json(result);
+    } catch (err) {
+      next(err);
+    }
+  },
+);
 
 export default router;

@@ -1,10 +1,14 @@
 import { closePool } from '../db/pool.js';
+import { dispatchDueReminders } from '../services/reminders.service.js';
 
 /**
- * Placeholder reminder dispatcher script; SMTP dispatch logic is implemented in Milestone 2.
+ * Dispatch due reminder emails via SMTP using APP_NOW when configured (R9).
  */
 async function main() {
-  throw new Error('Reminder dispatcher not implemented yet.');
+  const result = await dispatchDueReminders();
+  console.log(
+    `Processed ${result.processed} due reminders (sent: ${result.sent}, failed: ${result.failed}).`,
+  );
 }
 
 try {
