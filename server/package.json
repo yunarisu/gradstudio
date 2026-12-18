@@ -11,7 +11,7 @@
     "dev": "node --watch src/index.js",
     "seed": "node src/db/seed.js",
     "reminders": "node src/scripts/send-reminders.js",
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
     "format:check": "biome format .",
     "lint": "biome lint --error-on-warnings ."
   },

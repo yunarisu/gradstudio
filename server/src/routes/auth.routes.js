@@ -1,9 +1,16 @@
 import { Router } from 'express';
-import { notImplemented } from '../utils/errors.js';
+import { rejectExtraQueryParams } from '../middleware/validate.js';
+import { login } from '../services/auth.service.js';
 
 const router = Router();
-const stub = (_req, _res, next) => next(notImplemented());
 
-router.post('/auth/login', stub);
+router.post('/auth/login', rejectExtraQueryParams([]), async (req, res, next) => {
+  try {
+    const result = await login(req.body);
+    res.status(200).json(result);
+  } catch (err) {
+    next(err);
+  }
+});
 
 export default router;

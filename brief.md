@@ -307,3 +307,122 @@ Run syntax checks, Biome format, lint and git diff checks.
 
 Do not modify env.js, .env.example, schema, routes, services or teammates' files. Do not commit or push. Stop for review and report real results.
 ```
+
+
+## 2026-12-18 — Milestone 2: Auth, security, reminders, catalog, admin accounts, and settings (Tài)
+
+### 1. PA4-11 — Red HTTP tests
+
+```text
+Work on the current branch `tasks/pa4-tai-auth-security-reminders` to complete PA#4 task `PA4-11` (TDD red HTTP tests for Tài). Do not run `git commit` or `git push`.
+
+## References and scope
+- Read `AGENTS.md`, `docs/api/README.md`, `docs/api/{01-catalog,02-auth,07-admin-accounts,08-settings,10-reminders}.md`, `server/sql/schema.sql`, `server/src/app.js`, `server/src/config/env.js`, `server/src/middleware/{auth,cors,validate,errorHandler}.js`, `server/src/scripts/send-reminders.js`, and `server/test/helpers/db.js`.
+- Create ONLY `server/test/auth-security-reminders.test.js`. Do not modify any file under `server/src/`, `docs/api/`, `client/`, `mock/`, `.github/`, or teammates' tests (`server/test/scheduling-bookings.test.js`).
+
+## Requirements for `server/test/auth-security-reminders.test.js`
+Write real HTTP tests using `node:test`, `node:assert/strict`, `fetch`, and `server/test/helpers/db.js` (`resetEmptyDb()`, `startTestServer()`, SQL fixture helpers, `mintJwt()`). Every test suite must run completely offline against an empty database (`DATABASE_URL`) without relying on external network services or pre-seeded data.
+
+Include both negative security/rule assertions AND positive assertions for every owned endpoint so `501 NOT_IMPLEMENTED` stubs cannot false-pass:
+1. **`S1` (Safe SQL & input validation):**
+   - Send SQL/NoSQL injection payloads (`' OR '1'='1`, `'; DROP TABLE users; --`, `{"$ne": null}`) to `POST /api/auth/login`, `POST /api/admin-accounts`, and unknown query parameters on owned endpoints; assert none ever return `500` and tables remain intact.
+   - Verify malformed JSON and unknown body fields return `400 VALIDATION_ERROR` with the standard `{"error":{"code","message","fields"}}` envelope and no stack trace.
+2. **`S2` (Secrets & fail-fast startup):**
+   - Spawn `node src/index.js` as a child process with `JWT_SECRET` unset (and separately with `DATABASE_URL` unset); assert the process exits non-zero quickly with a clear error message.
+3. **`S3` (Strict CORS):**
+   - Send requests with `Origin: http://attacker.example` (including `OPTIONS` preflight); assert `Access-Control-Allow-Origin` is neither `*` nor echoed as `http://attacker.example`.
+   - Send a request with the configured allowed `CORS_ORIGIN`; assert `Access-Control-Allow-Origin` matches it cleanly.
+4. **`S4` (Auth, JWT, role & ownership enforcement) + owned endpoints (`01`, `02`, `07`, `08`, `10`):**
+   - `GET /api/catalog`: public `200` returning ordered `services[]` with `packages[]`, `extras[]`, `sampleImages[]`, and `reviews[]`.
+   - `POST /api/auth/login`: valid credentials return `200` with `HS256` JWT (`exp - iat <= 86400`) and `{id, name, email, role}` (never `passwordHash`/`password_hash`); wrong password and unknown email return the exact same `401 INVALID_CREDENTIALS`.
+   - Reject missing Bearer token, wrong-secret token, `alg: none` token, expired token, and tampered payload token with `401 UNAUTHENTICATED` on protected endpoints.
+   - `GET/POST /api/admin-accounts`: `superadmin` succeeds (`200` list in creation order; `201` creates `admin` with hashed password that can immediately log in via `POST /api/auth/login`, duplicate email -> `409 EMAIL_IN_USE`, client-supplied `role: "superadmin"` is rejected or forced to `admin`); non-superadmin (`admin`, `customer`, `staff`) receives `403 FORBIDDEN`.
+   - `GET/PUT /api/settings`: `superadmin` reads and updates valid `{openingTime, closingTime, reminderLeadHours}`; invalid time order (`openingTime >= closingTime`) or out-of-range `reminderLeadHours` returns `400 VALIDATION_ERROR`; non-superadmin receives `403 FORBIDDEN`.
+   - `GET /api/reminders`: authenticated `customer` receives only their own non-suppressed reminders sorted by `dueAt ASC`; another customer (`customer2`) does not see Linh's reminders; non-customer (`admin`, `staff`, `superadmin`) receives `403 FORBIDDEN`.
+5. **`R9` (SMTP reminder dispatch & idempotency):**
+   - Spin up an ephemeral in-process loopback SMTP listener (`node:net` on `127.0.0.1:0`) inside the test and run `node src/scripts/send-reminders.js` with `SMTP_HOST=127.0.0.1`, `SMTP_PORT=<ephemeral port>`, and `APP_NOW=2026-10-25T12:00:00+07:00`.
+   - Seed fixtures directly in SQL: (a) a due `CONFIRMED` booking reminder (`PENDING`, `suppressed=FALSE`, `due_at <= APP_NOW`), (b) a future reminder (`due_at > APP_NOW`), (c) a `CANCELLED` booking reminder, and (d) a `suppressed=TRUE` reminder.
+   - Assert the first run sends exactly 1 email containing the booking ID, time, and location, and updates the DB row to `email_status = 'SENT'` with non-null `sent_at`.
+   - Assert running `send-reminders.js` a second time sends 0 additional emails (no duplicate sends) and cancelled/suppressed/future reminders are never sent.
+
+## Verification
+- Run `npm run format:check`, `npm run lint`, and `node --test test/auth-security-reminders.test.js` from `server/`.
+- Observe and report the expected RED test failures against the current `501` stubs and placeholder `send-reminders.js`.
+- Stop after writing and verifying the red test file so I can review and commit the red tests before any implementation starts.
+```
+
+### 2. PA4-14 — Reminders API, shared helpers, and SMTP dispatcher
+
+```text
+Work on the current branch `tasks/pa4-tai-auth-security-reminders` to complete PA#4 task `PA4-14` (Reminders API, shared reminder helpers for R4/R7, and SMTP reminder dispatcher). Do not run `git commit` or `git push`.
+
+## References and strict scope
+- Read `AGENTS.md`, `docs/api/10-reminders.md`, `server/sql/schema.sql`, `server/src/config/env.js`, `server/src/db/{pool,counters}.js`, `server/src/utils/{clock,errors,mailer}.js`, `server/src/middleware/{auth,validate}.js`, `server/src/services/bookings.service.js`, and `server/test/auth-security-reminders.test.js`.
+- Modify/create ONLY:
+  - `server/src/services/reminders.service.js`
+  - `server/src/routes/reminders.routes.js`
+  - `server/src/scripts/send-reminders.js`
+- NEVER edit `server/test/`, `server/src/app.js`, `server/sql/schema.sql`, `docs/api/`, or any teammate's files.
+
+## Implementation requirements
+1. **`server/src/services/reminders.service.js`:**
+   - Use parameterized `$1, $2` SQL queries exclusively (`S1`), formatting timestamps with `toStudioIso()` from `src/utils/clock.js`.
+   - `listRemindersForCustomer(customerId)`: return `{ items }` of reminders where `customer_id = $1 AND suppressed = FALSE`, ordered by `due_at ASC`, each shaped `{ id, bookingId, dueAt, channels, emailStatus }`.
+   - Export transaction-friendly shared helpers accepting `dbClient`:
+     - `createReminderForBooking(dbClient, booking)`: load `reminder_lead_hours` from `studio_settings` (default `24` if absent), compute `dueAt = earliest(segment.startAt) - reminder_lead_hours`, allocate ID via `nextId(dbClient, 'rem', 'rem-')`, and insert a reminder with `channels = ['ACCOUNT', 'EMAIL']`, `email_status = 'PENDING'`, `suppressed = FALSE` (idempotent if an active reminder for that booking already exists).
+     - `syncReminderOnReschedule(dbClient, bookingOrId, segments = null)`: support BOTH `(dbClient, bookingObj)` and `(dbClient, bookingId, normalizedSegments)` (the latter is how `bookings.service.js` currently invokes it). Recompute `dueAt` from the earliest segment minus `reminder_lead_hours` and update active `PENDING` reminders for that booking.
+     - `suppressReminders(dbClient, bookingId)`: set `suppressed = TRUE` for reminders belonging to `bookingId`.
+   - `dispatchDueReminders({ sendMailFn = sendMail, now = getNow() } = {})`: query reminders where `r.suppressed = FALSE`, `r.email_status = 'PENDING'`, `r.due_at <= $1`, and `b.status = 'CONFIRMED'`, joined with `users` (recipient email/name), `bookings`, and earliest/all `booking_segments` + `rooms` (fallback location `'Tại studio'` when `room_id IS NULL`). Send an email containing the booking ID, formatted studio time (`+07:00`), and location; on success update `email_status = 'SENT'`, `sent_at = $2`; on send error mark `email_status = 'FAILED'` without crashing the whole batch.
+2. **`server/src/routes/reminders.routes.js`:**
+   - Implement `GET /api/reminders` guarded by `authenticate`, `requireRole('customer')`, and `rejectExtraQueryParams([])`.
+3. **`server/src/scripts/send-reminders.js`:**
+   - Run `dispatchDueReminders()` using `getNow()` (`APP_NOW`) and `sendMail`, print a concise summary of processed/sent/failed counts, and always close the pool in `finally`.
+
+## Verification
+- From `server/`, run:
+  - `npm run format:check`
+  - `npm run lint`
+  - `node --test test/scheduling-bookings.test.js` (must stay 100% green now that `bookings.service.js` dynamically loads `reminders.service.js`)
+  - `node --test test/auth-security-reminders.test.js` (confirm `R9` and `GET /api/reminders` tests pass; remaining unimplemented endpoints stay red)
+- Run `git diff -- server/test` and confirm it is completely empty.
+- Stop and report exact command results and changed files.
+```
+
+### 3. PA4-16 — Catalog, auth, admin accounts, and settings APIs
+
+```text
+Work on the current branch `tasks/pa4-tai-auth-security-reminders` to complete PA#4 task `PA4-16` (Catalog, Auth, Admin Accounts, and Studio Settings APIs so all of `server/test/auth-security-reminders.test.js` passes). Do not run `git commit` or `git push`.
+
+## References and strict scope
+- Read `AGENTS.md`, `docs/api/{01-catalog,02-auth,07-admin-accounts,08-settings}.md`, `server/sql/schema.sql`, `server/src/db/{pool,counters}.js`, `server/src/middleware/{auth,validate}.js`, `server/src/utils/errors.js`, and `server/test/auth-security-reminders.test.js`.
+- Create/modify ONLY:
+  - `server/src/services/{catalog,auth,adminAccounts,settings}.service.js`
+  - `server/src/routes/{catalog,auth,adminAccounts,settings}.routes.js`
+- NEVER edit `server/test/`, `server/src/app.js`, `server/sql/schema.sql`, `docs/api/`, or teammates' files.
+
+## Implementation requirements
+Use parameterized `$1, $2` SQL queries exclusively (`S1`) and reuse `validate.js`, `auth.js`, and `errors.js` helpers:
+1. **`01-catalog` (`GET /api/catalog`, Public):**
+   - Reject extra query params (`rejectExtraQueryParams([])`).
+   - Query `catalog_services`, `catalog_packages`, and `catalog_extras` ordered by `sort_order ASC` and return `{ services }` matching `docs/api/01-catalog.md` (`id`, `name`, `summary`, `packages[]` with `durationMinutes`, `photoLimit`, `includedExtraIds`, `extras[]`, `sampleImages[]`, `reviews[]`).
+2. **`02-auth` (`POST /api/auth/login`, Public):**
+   - Validate JSON body object with strict allowed keys `['email', 'password']`; validate `email` (1–254 chars, valid email, trimmed & lowercased) and `password` (string 1–128 chars, do not trim). Invalid fields -> `400 VALIDATION_ERROR`.
+   - Look up user by lowercase email, verify password with `bcryptjs.compare`. For BOTH unknown email and wrong password, return the exact same `401 INVALID_CREDENTIALS`.
+   - On success, issue `HS256` JWT (`exp <= 24h`) via `signToken(user)` and return `{ token, user: { id, name, email, role } }` (never expose `password_hash`).
+3. **`07-admin-accounts` (`GET /api/admin-accounts`, `POST /api/admin-accounts`, `superadmin` only):**
+   - Guard both routes with `authenticate`, `requireRole('superadmin')`, and `rejectExtraQueryParams([])`.
+   - `GET`: return `{ items }` of users where `role = 'admin'` ordered by `sort_order ASC, created_at ASC, id ASC`, shaped `{ id, name, email, role }`.
+   - `POST`: validate body object with allowed keys `['name', 'email', 'password']` (reject any `role` or unknown field with `400 VALIDATION_ERROR`), `name` trimmed 1–80 chars, valid lowercase `email` (<= 254 chars), `password` 8–128 chars. Always insert `role = 'admin'`, allocate ID via `nextId(client, 'admin', 'u-admin')`, hash password with `bcryptjs.hash`, map duplicate email (`23505` or pre-check) to `409 EMAIL_IN_USE`, and return `201` `{ user }`.
+4. **`08-settings` (`GET /api/settings`, `PUT /api/settings`, `superadmin` only):**
+   - Guard both routes with `authenticate`, `requireRole('superadmin')`, and `rejectExtraQueryParams([])`.
+   - `GET`: read `studio_settings` (`id = 1`) and return `{ settings: { openingTime, closingTime, reminderLeadHours } }`.
+   - `PUT`: validate allowed keys `['openingTime', 'closingTime', 'reminderLeadHours']`, `HH:mm` format with `openingTime < closingTime`, and integer `reminderLeadHours` in `1..168`; invalid input -> `400 VALIDATION_ERROR`. Upsert `studio_settings (id = 1)` and return `200` `{ settings }`.
+
+## Verification
+- From `server/`, run:
+  - `npm run format:check`
+  - `npm run lint`
+  - `npm test` (both `auth-security-reminders.test.js` and `scheduling-bookings.test.js` must pass 100% offline on an empty DB)
+- Run `git diff -- server/test` and confirm zero modifications to any test file.
+- Run fresh-seed contract checks (`npm run seed`, start server, and run `node contract-check.mjs --repo . --base http://localhost:3001 --only <file>`) for `01-catalog.md`, `02-auth.md`, `07-admin-accounts.md`, `08-settings.md`, and `10-reminders.md` (with fresh `npm run seed` + restart before each file), and report exact results.
+```
