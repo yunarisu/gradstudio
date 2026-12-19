@@ -10,7 +10,9 @@ Authenticated server-to-server [Payment Inquiry](https://developer.2c2p.com/docs
 
 Inquiry code `2002` means **Transaction not found** and normalizes internally to `UNCONFIRMED`, not successful settlement or a terminal failed payment. Keep the payment `PENDING` and booking unchanged while verification remains inconclusive; retry inquiry or reconcile server-side. Pending, unknown, transport-error and unverifiable outcomes likewise cannot establish success. `UNCONFIRMED` is an adapter outcome, not an additional public payment status or response field. See the official [payment response codes](https://developer.2c2p.com/docs/response-code-payment).
 
-**Current sandbox evidence (reported for this milestone):** Payment Token creation and response signature verification passed. Live Payment Inquiry returned `2002 Transaction not found`. Real sandbox settlement remains unverified; no successful transaction result or demo payment token is supplied here. This evidence does not establish end-to-end GradStudio payment-service behavior. The existing GradStudio request/response shapes, fresh-seed examples and forged-result rejection remain unchanged.
+**Historical sandbox evidence (2026-12-17):** Payment Token creation and response signature verification passed, but earlier live Payment Inquiry attempts returned `2002 Transaction not found`; those attempts did not verify settlement. Retain these unsuccessful attempts as historical evidence, not as the latest sandbox outcome.
+
+**New independent sandbox evidence (reported 2026-12-19):** An independent 2C2P Sandbox transaction using the JCB test card completed 3D Secure OTP, returned through a POST callback, and subsequently returned `SUCCEEDED` through Payment Inquiry. This records the reported independent sandbox success; it does not establish that end-to-end GradStudio settlement has passed. GradStudio integration, strict signed-response verification and atomic booking/payment effects still require their own validation. No reusable successful result token or demo settlement bypass is supplied here. The existing GradStudio request/response shapes, fresh-seed examples and forged-result rejection remain unchanged.
 
 ## Fresh-seed setup
 
@@ -128,7 +130,9 @@ Content-Type: application/json
 
 ## `POST /api/payments/:paymentId/result`
 
-**Access** customer. Require `resultToken` (string, 1–2048 chars). Forged, unknown, mismatched or unverifiable tokens return `400 INVALID_PAYMENT_RESULT` without changing state. Verify gateway status, signature and amount as described above. Return `{payment,booking}` for verified settlement; fetch or use the returned booking state afterward.
+**Access** customer. Require `resultToken` (string, 1–2048 chars). Under the proposed 2C2P mapping, this is an opaque correlation value that must exactly match the owned payment attempt's persisted `providerRef` (the 2C2P `invoiceNo`). Resolve the attempt from `:paymentId` and the authenticated customer first, compare the correlation value against that persisted reference, and use the persisted reference for Payment Inquiry. The value does not authorize settlement by itself and is not proof of payment or a signed gateway result. Forged, unknown, mismatched or unverifiable tokens return `400 INVALID_PAYMENT_RESULT` without changing state. Never trust client-supplied status, amount or unsigned return fields. Successful settlement requires authenticated Payment Inquiry, strict HS256-only signed-response verification and all merchant, invoice, currency, amount and transaction-code checks above. Return `{payment,booking}` for verified settlement; fetch or use the returned booking state afterward.
+
+**Frontend contract conflict and proposed POST-return bridge (coordinate with Tài before implementation):** The existing [frontend route contract](../../FRONTEND.md) expects `/payments/return?paymentId=…&resultToken=…` and illustrates a `demo-pay-1-succeeded` token; the current React return page reads query parameters. The newly reported 2C2P callback uses POST, which that query-only route cannot consume directly, and the demo token does not match the proposed persisted-invoice correlation contract. A POST-return bridge is therefore required to receive the provider return and navigate to the existing frontend return route with the correlated payment ID and opaque `resultToken`. Coordinate callback handling, attempt correlation and return navigation with Tài before implementing code. Bridge data remains untrusted: it must not settle a payment, authorize a customer, or turn client-supplied status/amount or unsigned return fields into trusted evidence. The customer must still authenticate, pass ownership checks and trigger authoritative verified inquiry through the existing result endpoint. This documents an integration requirement, not an implemented bridge or a new public endpoint; all public API request/response shapes remain unchanged.
 
 A verified gateway failure settles the attempt as `FAILED` with a Vietnamese reason and leaves the booking unchanged; a new attempt may then be created. Closing checkout or an unsigned cancellation parameter cannot settle an attempt: retain `PENDING` until gateway verification establishes the outcome. A provider-confirmed terminal cancellation is a failed attempt with a reason.
 
@@ -166,6 +170,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-19 · Record reported independent JCB/3D Secure OTP sandbox success with POST return and Payment Inquiry SUCCEEDED, preserve earlier unsuccessful inquiry evidence, clarify the proposed providerRef/invoiceNo correlation-only resultToken and mandatory verified inquiry, and flag the frontend POST-return bridge conflict for coordination with Tài. End-to-end GradStudio settlement remains unverified; public shapes and security requirements are unchanged.
 
 - 2026-12-17 · Select 2C2P Sandbox API 4.5 hosted checkout and authoritative HS256-verified Payment Inquiry; require seed-independent invoice references and strict settlement matching, document 2002 as UNCONFIRMED, record actual sandbox evidence with settlement unverified, and retain correctly spaced reconciliation wording.
 
