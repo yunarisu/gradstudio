@@ -463,3 +463,27 @@ Changed:
 Rejected: Weakening or editing `server/test/` after committing `214e738`, relaxing `S1`–`S4` checks, or leaving `npm test` flaky under multi-file execution.
 
 By hand: Verified locally against Docker `postgres:17` (`gradstudio-pg17`) and an untracked local `server/.env`: `npm run format:check` (43 files, exit 0), `npm run lint` (43 files, 0 errors, 0 warnings), `npm test` (12/12 pass: 8/8 in `auth-security-reminders.test.js` and 4/4 in `scheduling-bookings.test.js`), consecutive `npm run seed` runs (both exited 0 idempotently), `git diff 214e738..HEAD -- server/test` (empty), and per-file fresh-seed `node contract-check.mjs --repo . --base http://127.0.0.1:3001 --only <file>` runs across `01-catalog.md` (1/1), `02-auth.md` (1/1), `07-admin-accounts.md` (4/4), `08-settings.md` (2/2), and `10-reminders.md` (1/1), all passing with 0 FAIL.
+
+
+### 2026-12-19 — Milestone 2: Server & Client CI workflow (Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, `@biomejs/biome` `2.6.9`, Python `yaml.safe_load`, Git.
+
+Asked for: Complete PA#4 task `PA4-19` on `tasks/pa4-tai-ci` by expanding `.github/workflows/ci.yml` to run formatting, lint, and tests for both `client/` and `server/`, and recording the verbatim English prompt in [brief.md](brief.md) and a dated entry in `AI-LOG.md`. No edits to `server/test/`, `server/src/`, `client/`, `docs/api/`, `mock/`, or teammates' files, and no commit or push.
+
+Kept: Existing `client/` quality-check job (`node-version: '24'`, `npm ci` because `client/package-lock.json` contains a dependency with `hasInstallScript: true`, `format:check`, `lint`, and `test:ci`), `pull_request` and `push` triggers on `main`, `permissions: contents: read`, and all prior entries in `brief.md` and `AI-LOG.md`.
+
+Changed:
+- `.github/workflows/ci.yml`: Renamed workflow from `Client CI` to `CI`, removed the outdated PA#3 client handoff comment, and added a `server` job (`Server quality checks`) running on `ubuntu-latest` (`timeout-minutes: 15`, `working-directory: server`) with a `postgres:17` service container (`pg_isready` health check, `gradstudio_test` database on port `5432`), CI-only non-production environment variables matching `server/src/config/env.js` (`DATABASE_URL`, test-only `JWT_SECRET`, `CORS_ORIGIN`, `UPLOAD_DIR`, `APP_NOW`, `SMTP_HOST`, `SMTP_PORT`, `MAIL_FROM`), Node.js `22` with npm cache keyed on `server/package-lock.json`, `npm ci --ignore-scripts` (matching the PA#4 grading constraint), and gated `npm run format:check`, `npm run lint`, and `npm test` steps.
+- `brief.md`: Appended the verbatim English prompt under `2026-12-19 — Milestone 2: Server & Client CI workflow (Tài)`.
+- `AI-LOG.md`: Appended this entry with actual observed check results.
+
+Rejected: Using `npm ci --ignore-scripts` on `client/` (kept `npm ci` to avoid breaking its install-script dependency), committing any real secret in `.github/workflows/ci.yml`, modifying `server/test/`, or claiming `server` `npm test` passed when PostgreSQL was unreachable in the local sandbox.
+
+By hand: Verified locally on `tasks/pa4-tai-ci` before committing:
+- YAML validation (`python3` `yaml.safe_load`): valid (`name: CI`, jobs `['client', 'server']`, `postgres:17` service image, 6 steps each).
+- `client/`: `npm run format:check` (49 files, exit 0), `npm run lint` (53 files, 0 errors, 0 warnings), `npm run test:ci` (10/10 pass).
+- `server/`: `npm run format:check` (43 files, exit 0), `npm run lint` (43 files, 0 errors, 0 warnings).
+- `server/`: `npm test` failed with `ECONNREFUSED` connecting to PostgreSQL on `127.0.0.1:5432` / `::1:5432` inside the sandbox (0 pass, 4 fail, 8 cancelled in `before` hooks); requires a reachable PostgreSQL 17 instance (outside the sandbox or on GitHub Actions).
+- Scope checks: `git diff -- server/test` empty; `git diff --check` clean; only `.github/workflows/ci.yml`, `brief.md`, and `AI-LOG.md` modified.
+- Pending: Review `git diff`, commit/push `tasks/pa4-tai-ci` and open a PR to verify the live GitHub Actions run, and cross-review/merge Hoàng's remaining `PA4-18` PR.
