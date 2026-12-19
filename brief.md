@@ -426,3 +426,37 @@ Use parameterized `$1, $2` SQL queries exclusively (`S1`) and reuse `validate.js
 - Run `git diff -- server/test` and confirm zero modifications to any test file.
 - Run fresh-seed contract checks (`npm run seed`, start server, and run `node contract-check.mjs --repo . --base http://localhost:3001 --only <file>`) for `01-catalog.md`, `02-auth.md`, `07-admin-accounts.md`, `08-settings.md`, and `10-reminders.md` (with fresh `npm run seed` + restart before each file), and report exact results.
 ```
+
+
+## 2026-12-19 — Milestone 2: Server & Client CI workflow (Tài)
+
+### 1. PA4-19 — Expand GitHub Actions CI for `client/` and `server/`
+
+```text
+Work on the current branch `tasks/pa4-tai-ci` to complete PA#4 task `PA4-19` (expand GitHub Actions CI to run formatting, lint, and tests for both `client/` and `server/`). Do not run `git commit` or `git push`.
+
+## References and strict scope
+- Read `AGENTS.md`, `.github/workflows/ci.yml`, `client/package.json`, `server/package.json`, `server/.env.example`, `server/src/config/env.js`, and `server/test/helpers/db.js`.
+- Modify ONLY:
+  - `.github/workflows/ci.yml`
+  - `brief.md` (append this prompt verbatim under a dated `2026-12-19` section)
+  - `AI-LOG.md` (append a dated `2026-12-19` entry under `## PA#4` documenting actual changes and verified command outputs)
+- NEVER edit `server/test/`, `server/src/`, `client/`, `docs/api/`, `mock/`, or teammates' files.
+
+## Requirements for `.github/workflows/ci.yml`
+1. Rename the workflow from `Client CI` to `CI`, keeping `pull_request` and `push` triggers on `main` and `permissions: contents: read`.
+2. Preserve the existing `client` job (`Client quality checks` running `npm ci`, `npm run format:check`, `npm run lint`, and `npm run test:ci` under `client/`), removing the outdated PA#3 handoff comment.
+3. Add a `server` job (`Server quality checks`) running on `ubuntu-latest` (`timeout-minutes: 15`, `working-directory: server`) with:
+   - A `postgres:17` service container exposing port `5432` with a `pg_isready` health check (`POSTGRES_USER=postgres`, `POSTGRES_PASSWORD=postgres`, `POSTGRES_DB=gradstudio_test`).
+   - CI-only non-production environment variables matching `server/src/config/env.js` (`DATABASE_URL`, test-only `JWT_SECRET`, `CORS_ORIGIN=http://localhost:4173`, `UPLOAD_DIR=./uploads`, `APP_NOW=2026-10-25T12:00:00+07:00`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025`, `MAIL_FROM=no-reply@gradstudio.test`).
+   - Node.js `22` via `actions/setup-node@v7` with npm cache keyed on `server/package-lock.json`.
+   - Dependency installation using `npm ci --ignore-scripts` (matching the PA#4 grading constraint).
+   - Sequential quality gates matching `AGENTS.md`: `npm run format:check`, `npm run lint`, and `npm test` (gated on install success).
+
+## Verification
+- Validate `.github/workflows/ci.yml` YAML syntax and confirm no real secrets are committed.
+- Run the exact CI commands locally:
+  - From `client/`: `npm run format:check`, `npm run lint`, `npm run test:ci`.
+  - From `server/`: `npm run format:check`, `npm run lint`, and `npm test` (report accurately if PostgreSQL is unreachable in the local sandbox).
+- Confirm `git diff -- server/test` is empty and only `.github/workflows/ci.yml`, `brief.md`, and `AI-LOG.md` are modified.
+```
