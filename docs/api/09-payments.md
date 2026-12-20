@@ -116,6 +116,30 @@ Content-Type: application/json
 {"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"DEPOSIT","amount":540000,"status":"PENDING","failureReason":null},"checkoutUrl":"…"}
 ```
 
+## `GET /api/bookings/:bookingId/payments?kind=DEPOSIT|BALANCE`
+
+**Access** authenticated customer owning the booking. Require exactly one `kind` query parameter, either `DEPOSIT` or `BALANCE`; missing, empty, repeated, invalid kinds or unknown query parameters return `400 VALIDATION_ERROR`. Missing authentication returns `401`; other roles return `403`; unknown or unowned bookings return `404 NOT_FOUND`, using the existing error envelope. Discovery does not require current charge-creation eligibility: a pending invoice remains discoverable after booking conditions change.
+
+Return `200 OK` with exactly `{payment,checkoutUrl,resultToken}`. `payment` is the existing public payment DTO for the matching `PENDING` attempt for that booking and kind; `resultToken` is that attempt's persisted `providerRef`. Always return `checkoutUrl: null`, even if a URL is stored. If no matching pending attempt exists, return all three fields as null. Terminal attempts are not pending matches. Preserve the existing creation response and payment-ID retrieval envelope.
+
+```http
+GET /api/bookings/GS-1024/payments?kind=DEPOSIT
+Authorization: Bearer {{token:linh}}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"payment":{"id":"pay-1","bookingId":"GS-1024","kind":"DEPOSIT","amount":540000,"status":"PENDING","failureReason":null},"checkoutUrl":null,"resultToken":"…"}
+```
+
+The correlation value in this illustrative response is the actual persisted invoice, not the literal ellipsis. With no matching pending attempt the exact response is `{"payment":null,"checkoutUrl":null,"resultToken":null}`.
+
+**Recovery limits and frontend coordination with Tài:** This enables pending-attempt discovery and inquiry recovery after a lost creation response, network failure, timeout or failure to persist checkout metadata after gateway token creation. It does not provide complete checkout resumption. The customer can use the recovered payment ID and correlation value with the existing authenticated, strictly verified result endpoint. The frontend must not interpret discovery or the correlation value as payment success, automatically create a replacement charge, or navigate to a stored checkout URL obtained elsewhere without an approved reuse policy.
+
+Discovery must not mutate database or storage state, allocate a payment ID or invoice, create/recreate a checkout token, contact the gateway, replace `providerRef`, or expose stored checkout URLs, credentials or sensitive provider metadata. The existing creation flow durably persists the pending invoice before contacting the provider; losing its response or failing to save the checkout URL must retain that invoice. A timeout or signed `2002` does not prove that no funds were received. Checkout-token creation is not assumed idempotent, and provider-specific token expiry/reuse safety is not established. An inconclusive recovered attempt remains pending for further inquiry, reconciliation or a separately approved provider-specific recovery mechanism. Discovery and subsequent inquiry do not clear reconciliation holds; a held terminal attempt is not returned as pending, and creation remains blocked under the existing hold contract. No refund or reconciliation-resolution endpoint is introduced.
+
 ## `GET /api/payments/:paymentId`
 
 **Access** customer. Return `{payment}` for checkout and return-route rendering. Return `404 NOT_FOUND` for an unknown or unowned attempt
@@ -174,6 +198,8 @@ Content-Type: application/json
 ```
 
 ## Changes
+
+- 2026-12-20 · Approved Stage 7F.1 pending discovery: authenticated owner-only booking/kind lookup returning exactly `{payment,checkoutUrl,resultToken}`, with null checkout URL in every case and all-null empty response. Preserve existing creation/retrieval/result contracts; recover the persisted invoice for verified inquiry without mutation, replacement invoices, token recreation or assumed checkout resumption. Provider-specific safe reuse and reconciliation resolution remain separately agreed work.
 
 - 2026-12-20 · Approved Stage 7E reconciliation clarification: block repeat attempts for the same booking charge while provider-confirmed funds remain unresolved after failed local settlement, using the existing `409 PAYMENT_NOT_ALLOWED` envelope and a Vietnamese reconciliation explanation. Distinguish genuine decline/cancellation retries, preserve holds across replays/inconclusive inquiries and restored eligibility, and require a separately agreed audited resolution process. No automatic refund, flag clearing, replacement invoice, or public shape change.
 
