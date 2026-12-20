@@ -297,6 +297,24 @@ export async function createPaymentAttempt(bookingId, user, kind) {
   let gateway;
   const attempt = await withTransaction(async (client) => {
     const booking = await lockOwnedBooking(client, bookingId, user);
+    // Check every historical attempt under the shared booking lock, before allocation.
+    // Invalid kinds retain the existing validation below; a hold is scoped to a valid charge.
+    if (kind === 'DEPOSIT' || kind === 'BALANCE') {
+      const held = await client.query(
+        `SELECT id FROM payments
+         WHERE booking_id = $1 AND kind = $2 AND status = 'FAILED'
+           AND provider_payload->'settlementEvidence'->>'status' = 'SUCCEEDED'
+           AND provider_payload->'reconciliationRequired' = 'true'::jsonb
+         LIMIT 1`,
+        [bookingId, kind],
+      );
+      if (held.rowCount > 0) {
+        throw conflict(
+          'PAYMENT_NOT_ALLOWED',
+          'Khoản thanh toán trước đang chờ đối soát; chưa thể tạo giao dịch mới.',
+        );
+      }
+    }
     const amount = await assertPaymentEligible(client, booking, kind);
     const pending = await client.query(
       "SELECT id FROM payments WHERE booking_id = $1 AND kind = $2 AND status = 'PENDING' LIMIT 1",
