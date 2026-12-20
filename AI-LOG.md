@@ -487,3 +487,32 @@ By hand: Verified locally on `tasks/pa4-tai-ci` before committing:
 - `server/`: `npm test` failed with `ECONNREFUSED` connecting to PostgreSQL on `127.0.0.1:5432` / `::1:5432` inside the sandbox (0 pass, 4 fail, 8 cancelled in `before` hooks); requires a reachable PostgreSQL 17 instance (outside the sandbox or on GitHub Actions).
 - Scope checks: `git diff -- server/test` empty; `git diff --check` clean; only `.github/workflows/ci.yml`, `brief.md`, and `AI-LOG.md` modified.
 - Pending: Review `git diff`, commit/push `tasks/pa4-tai-ci` and open a PR to verify the live GitHub Actions run, and cross-review/merge Hoàng's remaining `PA4-18` PR.
+
+
+### 2026-12-20 — Fix CI Server quality checks DB guard (Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, `@biomejs/biome` `2.6.9`, Git.
+
+Asked for: On branch `tasks/pa4-hoang-payments-gallery-delivery`, fix the CI `Server quality checks` failure where 5 payment/gallery test files reject the CI PostgreSQL test database name `/gradstudio_test` (`ERR_ASSERTION` at module load time) without editing `.github/workflows/ci.yml`, `server/src/`, other test files, `client/`, `mock/`, or `docs/api/`, and without running `git commit` or `git push`. The verbatim prompt is recorded in [brief.md](brief.md).
+
+Kept: `.github/workflows/ci.yml` (`gradstudio_test`), the `localhost`/`127.0.0.1` hostname guard and normal-database rejection (e.g. `/gradstudio`, `/gradstudio_prod`), all test cases, fixtures, and behavioral assertions, `server/src/`, `server/test/auth-security-reminders.test.js`, `server/test/scheduling-bookings.test.js`, `client/`, `mock/`, `docs/api/`, and all prior entries in `brief.md` and `AI-LOG.md`.
+
+Changed:
+- Updated ONLY the `databaseUrl.pathname` guard regex from `/^\/gradstudio_http_red_test_[a-z0-9_]+$/` to `/^\/gradstudio_(?:test|http_red_test_[a-z0-9_]+)$/` in:
+  - `server/test/gallery-commit-recovery.test.js` (line 11)
+  - `server/test/payments-checkout-recovery.test.js` (line 10)
+  - `server/test/payments-gallery-delivery.test.js` (line 13)
+  - `server/test/payments-inquiry-outcomes.test.js` (line 11)
+  - `server/test/payments-reconciliation.test.js` (line 12)
+- `brief.md`: Appended the verbatim English prompt under `2026-12-20 — Fix CI Server quality checks DB guard (Tài)`.
+- `AI-LOG.md`: Appended this entry with actual observed check results.
+
+Rejected: Changing `POSTGRES_DB` in `.github/workflows/ci.yml`, weakening the hostname check, allowing arbitrary database names such as `/gradstudio`, or editing any test assertions/fixtures.
+
+By hand: Verified locally on `tasks/pa4-hoang-payments-gallery-delivery` (Node.js via `/home/yunie/.nvm/versions/node/v26.13.1/bin`):
+- `npm --prefix gradstudio/server run format:check`: `Checked 52 files in 24ms. No fixes applied.` (exit 0).
+- `npm --prefix gradstudio/server run lint`: `Checked 52 files in 25ms. No fixes applied.` (exit 0).
+- `npm --prefix gradstudio/server test` with `DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/gradstudio_test` and CI-only test env vars: all 7 test files passed module-load guards (0 `ERR_ASSERTION` errors; 312 tests, 4 suites discovered). All 134 error entries were `Error: connect ECONNREFUSED 127.0.0.1:5432` because PostgreSQL is unreachable inside the local sandbox (`pass 0`, `fail 131`, `cancelled 181`, `skipped 0`, `todo 0`).
+- Direct Node regex check: `/gradstudio_test` -> `true`, `/gradstudio_http_red_test_abc123` -> `true`, `/gradstudio` -> `false`, `/gradstudio_prod` -> `false`.
+- Scope check: `git diff -- server/test` shows only the 5 single-line regex updates.
+- Pending: Review `git diff`, commit/push to `tasks/pa4-hoang-payments-gallery-delivery` so GitHub Actions `Server quality checks` runs all 7 test files against the live `postgres:17` service container.

@@ -3,17 +3,27 @@ import { mkdir, open, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import multer from 'multer';
 import { env } from '../config/env.js';
-import { validationError } from '../utils/errors.js';
+import { AppError, validationError } from '../utils/errors.js';
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 const parseFile = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: MAX_UPLOAD_BYTES, files: 1, fields: 0 },
+  // Busboy reports LIMIT_FILE_SIZE at its boundary; validation enforces the inclusive limit.
+  limits: { fileSize: MAX_UPLOAD_BYTES + 1, files: 1, fields: 0 },
 }).single('file');
 
 function invalidFile(message) {
   return validationError({ file: message }, 'Tệp tải lên không hợp lệ.');
+}
+
+function uploadError(error) {
+  if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
+    return new AppError(413, 'UPLOAD_TOO_LARGE', 'Tệp ảnh vượt quá giới hạn 5 MiB.', {
+      file: 'Tệp ảnh phải có dung lượng tối đa 5 MiB.',
+    });
+  }
+  return error;
 }
 
 /** Validate memory contents without writing anything to disk. */
@@ -58,7 +68,7 @@ export function parseUpload(req, res, next) {
   parseFile(req, res, (err) => {
     if (err) {
       if (err instanceof multer.MulterError && err.code === 'LIMIT_FILE_SIZE') {
-        return next(err);
+        return next(uploadError(err));
       }
       return next(invalidFile('Yêu cầu multipart phải chứa đúng một trường file hợp lệ.'));
     }
@@ -66,7 +76,7 @@ export function parseUpload(req, res, next) {
       validateUpload(req.file);
       return next();
     } catch (error) {
-      return next(error);
+      return next(uploadError(error));
     }
   });
 }
@@ -83,11 +93,14 @@ export async function persistUpload(file) {
   const handle = await open(destination, 'wx', 0o600);
   try {
     await handle.writeFile(buffer);
-  } catch (error) {
     await handle.close();
-    await unlink(destination);
+  } catch (error) {
+    try {
+      await handle.close();
+    } finally {
+      await unlink(destination);
+    }
     throw error;
   }
-  await handle.close();
   return { storageKey, mimeType: metadata.mimeType, sizeBytes: metadata.sizeBytes };
 }

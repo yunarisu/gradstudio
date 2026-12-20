@@ -1,10 +1,43 @@
 import { Router } from 'express';
-import { notImplemented } from '../utils/errors.js';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import {
+  assertBodyObject,
+  checkUnknownFields,
+  rejectExtraQueryParams,
+} from '../middleware/validate.js';
+import { listJobsForStaff, updateJobStatus } from '../services/jobs.service.js';
 
 const router = Router();
-const stub = (_req, _res, next) => next(notImplemented());
+router.get(
+  '/jobs',
+  authenticate,
+  requireRole('staff'),
+  rejectExtraQueryParams([]),
+  async (req, res, next) => {
+    try {
+      const items = await listJobsForStaff(req.user.id);
+      res.status(200).json({ items });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
-router.get('/jobs', stub);
-router.patch('/jobs/:jobId', stub);
+router.patch(
+  '/jobs/:jobId',
+  authenticate,
+  requireRole('staff'),
+  rejectExtraQueryParams([]),
+  async (req, res, next) => {
+    try {
+      const body = assertBodyObject(req.body);
+      checkUnknownFields(body, ['status']);
+      const job = await updateJobStatus(req.params.jobId, body.status, req.user.id);
+      res.status(200).json({ job });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export default router;
