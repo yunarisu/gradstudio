@@ -130,18 +130,21 @@ function invalidPaymentResult() {
 }
 
 const TERMINAL_PROVIDER_OUTCOMES = new Set(['SUCCEEDED', 'FAILED', 'CANCELLED']);
+const NONTERMINAL_PROVIDER_OUTCOMES = new Set(['PENDING', 'UNCONFIRMED', 'UNKNOWN']);
+
+function evidenceMatchesAttempt(attempt, evidence) {
+  return (
+    evidence?.paymentId === attempt.id &&
+    evidence?.bookingId === attempt.booking_id &&
+    evidence?.kind === attempt.kind &&
+    evidence?.provider === attempt.provider &&
+    evidence?.providerRef === attempt.provider_ref &&
+    evidence?.amount === attempt.amount
+  );
+}
 
 function assertEvidenceBinding(attempt, evidence) {
-  if (
-    evidence.paymentId !== attempt.id ||
-    evidence.bookingId !== attempt.booking_id ||
-    evidence.kind !== attempt.kind ||
-    evidence.provider !== attempt.provider ||
-    evidence.providerRef !== attempt.provider_ref ||
-    evidence.amount !== attempt.amount
-  ) {
-    throw invalidPaymentResult();
-  }
+  if (!evidenceMatchesAttempt(attempt, evidence)) throw invalidPaymentResult();
 }
 
 /** No writes or independent transaction. Lookup uses the supplied client; inquiry is fresh.
@@ -280,7 +283,8 @@ export async function resolveVerifiedPaymentResult(dbClient, evidence, user) {
   // Recheck ownership through the supplied client, including for settled replays.
   const current = await loadOwnedPayment(dbClient, evidence.paymentId, user, { lock: true });
   assertEvidenceBinding(current, evidence);
-  if (evidence.status === 'UNCONFIRMED' && evidence.responseCode === '2002') {
+  if (NONTERMINAL_PROVIDER_OUTCOMES.has(evidence.status)) {
+    // Fresh verified uncertainty neither settles pending attempts nor alters terminal history.
     return {
       payment: formatPayment(current),
       booking: await getBookingDto(dbClient, current.booking_id, user.role),
@@ -291,11 +295,17 @@ export async function resolveVerifiedPaymentResult(dbClient, evidence, user) {
   }
   if (current.status !== 'PENDING') {
     const original = current.provider_payload?.settlementEvidence;
-    // A legacy/local FAILED status does not establish the original provider outcome.
-    if (!original || !TERMINAL_PROVIDER_OUTCOMES.has(original.status)) {
-      throw notImplemented('Giao dịch thiếu bằng chứng cổng thanh toán tại thời điểm quyết toán.');
+    // Insufficient historical evidence is a reconciliation conflict, not forged current
+    // evidence. Never infer it from public status or reconstruct it from this inquiry.
+    if (
+      !TERMINAL_PROVIDER_OUTCOMES.has(original?.status) ||
+      !evidenceMatchesAttempt(current, original)
+    ) {
+      throw conflict(
+        'PAYMENT_ALREADY_SETTLED',
+        'Giao dịch đã quyết toán nhưng thiếu bằng chứng cổng thanh toán; cần đối soát trước khi xác minh lại kết quả.',
+      );
     }
-    assertEvidenceBinding(current, original);
     if (original.status !== evidence.status) {
       throw conflict('PAYMENT_ALREADY_SETTLED', 'Giao dịch đã quyết toán với kết quả khác.');
     }
