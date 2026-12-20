@@ -59,14 +59,18 @@ export async function loadOwnedPayment(dbClient, paymentId, user, { lock = false
   return result.rows[0];
 }
 
-/** Shared charge preconditions, using trusted booking data under its row lock. */
-export async function assertPaymentEligible(dbClient, booking, kind) {
+function requirePaymentKind(kind) {
   if (kind !== 'DEPOSIT' && kind !== 'BALANCE') {
     throw validationError(
       { kind: 'Loại thanh toán phải là DEPOSIT hoặc BALANCE.' },
       'Dữ liệu thanh toán không hợp lệ.',
     );
   }
+}
+
+/** Shared charge preconditions, using trusted booking data under its row lock. */
+export async function assertPaymentEligible(dbClient, booking, kind) {
+  requirePaymentKind(kind);
   const disallowed = () =>
     conflict('PAYMENT_NOT_ALLOWED', 'Lịch hẹn chưa đủ điều kiện thanh toán khoản này.');
   if (kind === 'DEPOSIT') {
@@ -93,6 +97,32 @@ export async function assertPaymentEligible(dbClient, booking, kind) {
 
 export async function getPaymentForUser(paymentId, user) {
   return formatPayment(await loadOwnedPayment(pool, paymentId, user));
+}
+
+/** Read ownership and the pending attempt from one snapshot, without locks or gateway I/O. */
+export async function discoverPendingPayment(bookingId, user, kind) {
+  requireCustomer(user);
+  requirePaymentKind(kind);
+  const result = await pool.query(
+    `SELECT p.id, p.booking_id, p.kind, p.amount, p.status, p.failure_reason, p.provider_ref
+     FROM bookings b
+     LEFT JOIN LATERAL (
+       SELECT id, booking_id, kind, amount, status, failure_reason, provider_ref
+       FROM payments
+       WHERE booking_id = b.id AND kind = $3 AND status = 'PENDING'
+       ORDER BY created_at DESC, id DESC
+       LIMIT 1
+     ) p ON true
+     WHERE b.id = $1 AND b.customer_id = $2`,
+    [bookingId, user.id, kind],
+  );
+  if (result.rowCount === 0) throw notFound('Không tìm thấy lịch hẹn.');
+  const pending = result.rows[0];
+  return {
+    payment: pending.id === null ? null : formatPayment(pending),
+    checkoutUrl: null,
+    resultToken: pending.provider_ref ?? null,
+  };
 }
 
 function invalidPaymentResult() {
@@ -370,6 +400,6 @@ export async function createPaymentAttempt(bookingId, user, kind) {
     return result.rows[0];
   });
   // Retain only the verified checkout URL internally for operational recovery.
-  // GET's public envelope intentionally remains {payment}; no recovery endpoint is invented.
+  // Payment-ID retrieval remains {payment}; discovery never exposes this stored URL.
   return { payment: formatPayment(current), checkoutUrl: checkout.checkoutUrl };
 }

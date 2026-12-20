@@ -7,11 +7,27 @@ import {
 } from '../middleware/validate.js';
 import {
   createPaymentAttempt,
+  discoverPendingPayment,
   getPaymentForUser,
   processPaymentResult,
 } from '../services/payments.service.js';
 
 const router = Router();
+
+router.get(
+  '/bookings/:bookingId/payments',
+  authenticate,
+  requireRole('customer'),
+  rejectExtraQueryParams(['kind']),
+  async (req, res, next) => {
+    try {
+      const result = await discoverPendingPayment(req.params.bookingId, req.user, req.query.kind);
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 router.post(
   '/bookings/:bookingId/payments',
