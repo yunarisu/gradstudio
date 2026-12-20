@@ -5,11 +5,13 @@ import {
   checkUnknownFields,
   rejectExtraQueryParams,
 } from '../middleware/validate.js';
-import { createPaymentAttempt, getPaymentForUser } from '../services/payments.service.js';
-import { notImplemented } from '../utils/errors.js';
+import {
+  createPaymentAttempt,
+  getPaymentForUser,
+  processPaymentResult,
+} from '../services/payments.service.js';
 
 const router = Router();
-const stub = (_req, _res, next) => next(notImplemented());
 
 router.post(
   '/bookings/:bookingId/payments',
@@ -43,7 +45,21 @@ router.get(
   },
 );
 
-// Stage 7A deliberately leaves result verification and settlement unimplemented.
-router.post('/payments/:paymentId/result', stub);
+router.post(
+  '/payments/:paymentId/result',
+  authenticate,
+  requireRole('customer'),
+  rejectExtraQueryParams([]),
+  async (req, res, next) => {
+    try {
+      const body = assertBodyObject(req.body);
+      checkUnknownFields(body, ['resultToken']);
+      const result = await processPaymentResult(req.params.paymentId, req.user, body.resultToken);
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 export default router;

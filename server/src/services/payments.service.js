@@ -2,8 +2,16 @@ import { env } from '../config/env.js';
 import { nextId } from '../db/counters.js';
 import { pool, withTransaction } from '../db/pool.js';
 import { getNow } from '../utils/clock.js';
-import { conflict, forbidden, notFound, validationError } from '../utils/errors.js';
+import {
+  AppError,
+  conflict,
+  forbidden,
+  notFound,
+  notImplemented,
+  validationError,
+} from '../utils/errors.js';
 import { createPaymentGateway, generateProviderInvoice } from '../utils/paymentGateway.js';
+import { getBookingDto } from './bookings.service.js';
 
 /** Public DTO: never expose invoice references, provider payloads or credentials. */
 export function formatPayment(row) {
@@ -82,6 +90,130 @@ export async function assertPaymentEligible(dbClient, booking, kind) {
 
 export async function getPaymentForUser(paymentId, user) {
   return formatPayment(await loadOwnedPayment(pool, paymentId, user));
+}
+
+function invalidPaymentResult() {
+  return new AppError(400, 'INVALID_PAYMENT_RESULT', 'Kết quả thanh toán không hợp lệ.');
+}
+
+const TERMINAL_PROVIDER_OUTCOMES = new Set(['SUCCEEDED', 'FAILED', 'CANCELLED']);
+
+function assertEvidenceBinding(attempt, evidence) {
+  if (
+    evidence.paymentId !== attempt.id ||
+    evidence.bookingId !== attempt.booking_id ||
+    evidence.kind !== attempt.kind ||
+    evidence.provider !== attempt.provider ||
+    evidence.providerRef !== attempt.provider_ref ||
+    evidence.amount !== attempt.amount
+  ) {
+    throw invalidPaymentResult();
+  }
+}
+
+/** No writes or independent transaction. Lookup uses the supplied client; inquiry is fresh.
+ * Call outside a long-lived transaction, then recheck its binding under the booking lock.
+ */
+export async function verifyPaymentResult(dbClient, paymentId, user, resultToken) {
+  const attempt = await loadOwnedPayment(dbClient, paymentId, user);
+  if (typeof resultToken !== 'string' || resultToken.length < 1 || resultToken.length > 2048) {
+    throw validationError({ resultToken: 'Mã đối chiếu phải là chuỗi từ 1 đến 2048 ký tự.' });
+  }
+  if (
+    resultToken !== attempt.provider_ref ||
+    attempt.provider !== '2c2p' ||
+    typeof attempt.provider_ref !== 'string' ||
+    !/^[a-zA-Z0-9]{1,50}$/.test(attempt.provider_ref)
+  ) {
+    throw invalidPaymentResult();
+  }
+  let verified;
+  try {
+    verified = await createPaymentGateway(env.payment).inquirePayment({
+      providerRef: attempt.provider_ref,
+      amount: attempt.amount,
+    });
+  } catch (error) {
+    // The shared adapter uses a 502 for invalid evidence; the result API specifies 400.
+    // Transport/timeout and other gateway errors retain the adapter's existing behavior.
+    if (error instanceof AppError && error.code === 'INVALID_PAYMENT_RESULT') {
+      throw invalidPaymentResult();
+    }
+    throw error;
+  }
+  return {
+    paymentId: attempt.id,
+    bookingId: attempt.booking_id,
+    kind: attempt.kind,
+    provider: attempt.provider,
+    providerRef: verified.providerRef,
+    amount: attempt.amount,
+    status: verified.status,
+    responseCode: verified.responseCode,
+  };
+}
+
+/** Stage 7C must store this under provider_payload.settlementEvidence in the SAME
+ * transaction as terminal business settlement, even if verified funds fail local eligibility.
+ * This deliberately differs from payment.status and contains no raw JWT/provider payload.
+ */
+export function formatSettlementEvidence(attempt, evidence) {
+  assertEvidenceBinding(attempt, evidence);
+  if (!TERMINAL_PROVIDER_OUTCOMES.has(evidence.status)) throw invalidPaymentResult();
+  return {
+    paymentId: evidence.paymentId,
+    bookingId: evidence.bookingId,
+    kind: evidence.kind,
+    provider: evidence.provider,
+    providerRef: evidence.providerRef,
+    amount: evidence.amount,
+    status: evidence.status,
+    responseCode: evidence.responseCode,
+  };
+}
+
+/** Caller holds the booking lock; acquire the payment lock next. No writes or new transaction. */
+export async function resolveVerifiedPaymentResult(dbClient, evidence, user) {
+  requireCustomer(user);
+  // Recheck ownership through the supplied client, including for settled replays.
+  const current = await loadOwnedPayment(dbClient, evidence.paymentId, user, { lock: true });
+  assertEvidenceBinding(current, evidence);
+  if (evidence.status === 'UNCONFIRMED' && evidence.responseCode === '2002') {
+    return {
+      payment: formatPayment(current),
+      booking: await getBookingDto(dbClient, current.booking_id, user.role),
+    };
+  }
+  if (!TERMINAL_PROVIDER_OUTCOMES.has(evidence.status)) {
+    throw notImplemented('Chưa có quy tắc xử lý kết quả xác minh chưa xác định này.');
+  }
+  if (current.status !== 'PENDING') {
+    const original = current.provider_payload?.settlementEvidence;
+    // A legacy/local FAILED status does not establish the original provider outcome.
+    if (!original || !TERMINAL_PROVIDER_OUTCOMES.has(original.status)) {
+      throw notImplemented('Giao dịch thiếu bằng chứng cổng thanh toán tại thời điểm quyết toán.');
+    }
+    assertEvidenceBinding(current, original);
+    if (original.status !== evidence.status) {
+      throw conflict('PAYMENT_ALREADY_SETTLED', 'Giao dịch đã quyết toán với kết quả khác.');
+    }
+    return {
+      payment: formatPayment(current),
+      booking: await getBookingDto(dbClient, current.booking_id, user.role),
+    };
+  }
+  // Stage 7B verifies terminal evidence but never pretends to settle it.
+  throw notImplemented(
+    'Đã xác minh kết quả cổng thanh toán; chức năng quyết toán chưa triển khai.',
+  );
+}
+
+export async function processPaymentResult(paymentId, user, resultToken) {
+  const evidence = await verifyPaymentResult(pool, paymentId, user, resultToken);
+  return withTransaction(async (client) => {
+    await lockOwnedBooking(client, evidence.bookingId, user);
+    return resolveVerifiedPaymentResult(client, evidence, user);
+  });
 }
 
 export async function createPaymentAttempt(bookingId, user, kind) {
