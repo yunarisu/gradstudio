@@ -460,3 +460,42 @@ Work on the current branch `tasks/pa4-tai-ci` to complete PA#4 task `PA4-19` (ex
   - From `server/`: `npm run format:check`, `npm run lint`, and `npm test` (report accurately if PostgreSQL is unreachable in the local sandbox).
 - Confirm `git diff -- server/test` is empty and only `.github/workflows/ci.yml`, `brief.md`, and `AI-LOG.md` are modified.
 ```
+
+
+## 2026-12-20 — Fix CI Server quality checks DB guard (Tài)
+
+### 1. Allow `/gradstudio_test` in the 5 payment/gallery test DB guards
+
+```text
+Work on the current branch `tasks/pa4-hoang-payments-gallery-delivery` to fix the CI `Server quality checks` failure where 5 payment/gallery test files reject the CI PostgreSQL test database name `/gradstudio_test`. Do not run `git commit` or `git push`.
+
+## Root cause
+- `.github/workflows/ci.yml` provisions a disposable PostgreSQL 17 test database named `gradstudio_test` (`DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/gradstudio_test`).
+- Five test files on this branch currently enforce `assert.match(databaseUrl.pathname, /^\/gradstudio_http_red_test_[a-z0-9_]+$/)` at module load time, causing all 5 files to fail with `ERR_ASSERTION` before any test case executes on CI.
+
+## Strict scope
+- Modify ONLY:
+  - `server/test/gallery-commit-recovery.test.js`
+  - `server/test/payments-checkout-recovery.test.js`
+  - `server/test/payments-gallery-delivery.test.js`
+  - `server/test/payments-inquiry-outcomes.test.js`
+  - `server/test/payments-reconciliation.test.js`
+  - `brief.md` (append this prompt verbatim under a dated `2026-12-20` section)
+  - `AI-LOG.md` (append a dated `2026-12-20` entry under `## PA#4` documenting the fix and actual verified command outputs)
+- NEVER edit `.github/workflows/ci.yml`, `server/src/`, `server/test/auth-security-reminders.test.js`, `server/test/scheduling-bookings.test.js`, `client/`, `mock/`, or `docs/api/`.
+
+## Requirements
+1. In each of the 5 test files listed above, update ONLY the `databaseUrl.pathname` safety-guard regex from:
+   `assert.match(databaseUrl.pathname, /^\/gradstudio_http_red_test_[a-z0-9_]+$/);`
+   to:
+   `assert.match(databaseUrl.pathname, /^\/gradstudio_(?:test|http_red_test_[a-z0-9_]+)$/);`
+2. Keep the localhost/127.0.0.1 hostname guard intact and continue refusing normal application databases (such as `/gradstudio`).
+3. Do NOT weaken, skip, or alter any test cases, fixtures, or behavioral assertions in any test file.
+
+## Verification
+- From `server/`, run:
+  - `npm run format:check`
+  - `npm run lint`
+  - `npm test` with `DATABASE_URL` pointing to a disposable local `gradstudio_test` database (or report accurately if PostgreSQL is unreachable locally).
+- Inspect `git diff -- server/test` to confirm only the 5 `databaseUrl.pathname` guard lines changed.
+```

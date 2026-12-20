@@ -9,7 +9,7 @@ import jwt from 'jsonwebtoken';
 // Refuse the ordinary application database before importing any application modules.
 const databaseUrl = new URL(process.env.DATABASE_URL);
 assert.ok(['localhost', '127.0.0.1'].includes(databaseUrl.hostname));
-assert.match(databaseUrl.pathname, /^\/gradstudio_http_red_test_[a-z0-9_]+$/);
+assert.match(databaseUrl.pathname, /^\/gradstudio_(?:test|http_red_test_[a-z0-9_]+)$/);
 const uploadDir = await fs.mkdtemp(path.join(os.tmpdir(), 'gradstudio-reconciliation-red-'));
 const merchantId = 'RECONCILIATIONTEST';
 const merchantSecret = 'synthetic-reconciliation-merchant-secret';

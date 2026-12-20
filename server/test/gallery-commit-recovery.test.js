@@ -8,7 +8,7 @@ import pg from 'pg';
 // Refuse normal databases before importing application configuration or destructive helpers.
 const databaseUrl = new URL(process.env.DATABASE_URL);
 assert.ok(['localhost', '127.0.0.1'].includes(databaseUrl.hostname));
-assert.match(databaseUrl.pathname, /^\/gradstudio_http_red_test_[a-z0-9_]+$/);
+assert.match(databaseUrl.pathname, /^\/gradstudio_(?:test|http_red_test_[a-z0-9_]+)$/);
 const uploadDir = await fs.mkdtemp(path.join(os.tmpdir(), 'gradstudio-gallery-commit-red-'));
 Object.assign(process.env, {
   JWT_SECRET: 'synthetic-gallery-commit-secret',
