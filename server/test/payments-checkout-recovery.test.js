@@ -392,7 +392,7 @@ test('concurrent discovery returns the same pending invoice without records, cou
   assert.ok(results.every((result) => result.resultToken === persisted.provider_ref));
 });
 for (const [name, route, user, status, code] of [
-  ['unauthenticated', discoveryPath(), null, 401, 'UNAUTHORIZED'],
+  ['unauthenticated', discoveryPath(), null, 401, 'UNAUTHENTICATED'],
   ['staff', discoveryPath(), 'staff', 403, 'FORBIDDEN'],
   ['admin', discoveryPath(), 'admin', 403, 'FORBIDDEN'],
   ['superadmin', discoveryPath(), 'superadmin', 403, 'FORBIDDEN'],
