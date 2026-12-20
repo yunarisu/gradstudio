@@ -51,6 +51,7 @@ export async function assertUploadAllowed(bookingId, user) {
 
 export async function createPreview(bookingId, user, file) {
   let stored;
+  let readyToCommit = false;
   try {
     return await withTransaction(async (client) => {
       // Recheck after multipart parsing; rescheduling/cancellation may have revoked assignment.
@@ -75,11 +76,19 @@ export async function createPreview(bookingId, user, file) {
         );
       } while (result.rowCount === 0);
       // seq is allocated by PostgreSQL's SERIAL sequence, never by MAX(seq) + 1.
-      return formatPreview(result.rows[0]);
+      const preview = formatPreview(result.rows[0]);
+      readyToCommit = true;
+      return preview;
     });
   } catch (error) {
-    // Compensate disk persistence if insertion or the enclosing transaction fails.
-    if (stored) {
+    // Before the callback completes, withTransaction cannot have sent COMMIT.
+    // Afterward, only explicit serialization/deadlock rollback diagnostics establish
+    // failure; transport errors (and SQLSTATE 40003) leave completion ambiguous.
+    const definitelyRolledBack = error.code === '40001' || error.code === '40P01';
+    // Retain uncertain files even if a separate session sees no row or cannot connect.
+    // This may leave orphans: future storage reconciliation must first establish the
+    // original transaction's final outcome, never delete merely on temporary absence.
+    if (stored && (!readyToCommit || definitelyRolledBack)) {
       try {
         await unlink(path.join(env.uploadDir, stored.storageKey));
       } catch (cleanupError) {
