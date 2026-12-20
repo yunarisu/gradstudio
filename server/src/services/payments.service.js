@@ -11,7 +11,10 @@ import {
   validationError,
 } from '../utils/errors.js';
 import { createPaymentGateway, generateProviderInvoice } from '../utils/paymentGateway.js';
+import { checkAvailability } from './availability.service.js';
 import { getBookingDto } from './bookings.service.js';
+import { createJobsForBooking } from './jobs.service.js';
+import { createReminderForBooking } from './reminders.service.js';
 
 /** Public DTO: never expose invoice references, provider payloads or credentials. */
 export function formatPayment(row) {
@@ -153,8 +156,8 @@ export async function verifyPaymentResult(dbClient, paymentId, user, resultToken
   };
 }
 
-/** Stage 7C must store this under provider_payload.settlementEvidence in the SAME
- * transaction as terminal business settlement, even if verified funds fail local eligibility.
+/** Store under provider_payload.settlementEvidence in the SAME transaction as terminal
+ * business settlement, even if verified funds fail local eligibility.
  * This deliberately differs from payment.status and contains no raw JWT/provider payload.
  */
 export function formatSettlementEvidence(attempt, evidence) {
@@ -172,7 +175,76 @@ export function formatSettlementEvidence(attempt, evidence) {
   };
 }
 
-/** Caller holds the booking lock; acquire the payment lock next. No writes or new transaction. */
+/** Settle only freshly verified terminal evidence, using the caller's locked transaction. */
+async function settlePendingPayment(dbClient, attempt, evidence, user) {
+  const booking = await lockOwnedBooking(dbClient, attempt.booking_id, user);
+  let failureReason = null;
+  if (evidence.status === 'FAILED') {
+    failureReason = 'Cổng thanh toán đã từ chối giao dịch.';
+  } else if (evidence.status === 'CANCELLED') {
+    failureReason = 'Giao dịch đã được hủy tại cổng thanh toán.';
+  } else {
+    try {
+      const outstanding = await assertPaymentEligible(dbClient, booking, attempt.kind);
+      if (outstanding !== attempt.amount) {
+        failureReason = 'Số tiền cần thanh toán đã thay đổi; khoản tiền đã nhận cần đối soát.';
+      }
+    } catch (error) {
+      if (!(error instanceof AppError) || error.code !== 'PAYMENT_NOT_ALLOWED') throw error;
+      failureReason =
+        'Lịch hẹn không còn đủ điều kiện thanh toán; khoản tiền đã nhận cần đối soát.';
+    }
+    if (!failureReason && attempt.kind === 'DEPOSIT') {
+      const segments = (await getBookingDto(dbClient, booking.id, user.role)).segments;
+      try {
+        const availability = await checkAvailability(dbClient, {
+          segments,
+          excludeBookingId: booking.id,
+          includeAlternative: false,
+        });
+        if (!availability.available) {
+          failureReason = `Không thể xác nhận lịch: ${availability.conflicts[0].reason} Khoản tiền đã nhận cần đối soát.`;
+        }
+      } catch (error) {
+        if (!(error instanceof AppError) || error.code !== 'VALIDATION_ERROR') throw error;
+        failureReason =
+          'Lịch chụp hoặc tài nguyên không còn hợp lệ; khoản tiền đã nhận cần đối soát.';
+      }
+    }
+    if (!failureReason) {
+      if (attempt.kind === 'DEPOSIT') {
+        await dbClient.query(
+          "UPDATE bookings SET status = 'CONFIRMED', payment_status = 'DEPOSIT_PAID' WHERE id = $1",
+          [booking.id],
+        );
+        await createJobsForBooking(dbClient, booking.id);
+        await createReminderForBooking(dbClient, booking);
+      } else {
+        await dbClient.query("UPDATE bookings SET payment_status = 'PAID' WHERE id = $1", [
+          booking.id,
+        ]);
+      }
+    }
+  }
+  const metadata = {
+    settlementEvidence: formatSettlementEvidence(attempt, evidence),
+    reconciliationRequired: evidence.status === 'SUCCEEDED' && failureReason !== null,
+  };
+  const result = await dbClient.query(
+    `UPDATE payments SET status = $2, failure_reason = $3, settled_at = NOW(),
+       provider_payload = COALESCE(provider_payload, '{}'::jsonb) || $4::jsonb
+     WHERE id = $1 RETURNING *`,
+    [attempt.id, failureReason ? 'FAILED' : 'SUCCEEDED', failureReason, JSON.stringify(metadata)],
+  );
+  return {
+    payment: formatPayment(result.rows[0]),
+    booking: await getBookingDto(dbClient, booking.id, user.role),
+  };
+}
+
+/** Caller holds booking lock (and the scheduling lock for successful deposits).
+ * Acquire the payment lock next; all settlement writes use this same transaction.
+ */
 export async function resolveVerifiedPaymentResult(dbClient, evidence, user) {
   requireCustomer(user);
   // Recheck ownership through the supplied client, including for settled replays.
@@ -202,15 +274,20 @@ export async function resolveVerifiedPaymentResult(dbClient, evidence, user) {
       booking: await getBookingDto(dbClient, current.booking_id, user.role),
     };
   }
-  // Stage 7B verifies terminal evidence but never pretends to settle it.
-  throw notImplemented(
-    'Đã xác minh kết quả cổng thanh toán; chức năng quyết toán chưa triển khai.',
-  );
+  return settlePendingPayment(dbClient, current, evidence, user);
 }
 
 export async function processPaymentResult(paymentId, user, resultToken) {
   const evidence = await verifyPaymentResult(pool, paymentId, user, resultToken);
   return withTransaction(async (client) => {
+    if (evidence.kind === 'DEPOSIT' && evidence.status === 'SUCCEEDED') {
+      // Existing lifecycle mutations take ROW SHARE via SELECT ... FOR UPDATE before
+      // checking schedules. EXCLUSIVE conflicts with that implicit lock, so take it
+      // BEFORE any booking/payment row lock. This also serializes competing deposits.
+      // Plain readers remain allowed; no network I/O occurs while holding this lock.
+      // Replace only with a resource-lock protocol adopted by every scheduling writer.
+      await client.query('LOCK TABLE bookings IN EXCLUSIVE MODE');
+    }
     await lockOwnedBooking(client, evidence.bookingId, user);
     return resolveVerifiedPaymentResult(client, evidence, user);
   });
