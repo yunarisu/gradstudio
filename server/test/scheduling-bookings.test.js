@@ -11,6 +11,7 @@ import {
   insertUser,
   mintJwt,
   resetEmptyDb,
+  runSeed,
   startTestServer,
 } from './helpers/db.js';
 
@@ -490,5 +491,75 @@ describe('PA#4 Scheduling, Proposals, Bookings & Ownership (R1, R2, R3, R7, S4)'
     const paidCustomerView = await api('GET', '/api/bookings/GS-PAID', { token: linhToken });
     assert.equal(paidCustomerView.status, 200);
     assert.equal(paidCustomerView.data.booking.finalFileUrl, '/assets/graduation.svg');
+  });
+
+  test('Stage 8B regression: fresh-seed conversation, message, and proposal counters match seed.js', async () => {
+    await runSeed();
+
+    const linhLogin = await api('POST', '/api/auth/login', {
+      body: { email: 'linh@gradstudio.test', password: 'linh-demo' },
+    });
+    assert.equal(linhLogin.status, 200);
+    const thaoLogin = await api('POST', '/api/auth/login', {
+      body: { email: 'thao@gradstudio.test', password: 'thao-demo' },
+    });
+    assert.equal(thaoLogin.status, 200);
+
+    const created = await api('POST', '/api/conversations', {
+      token: linhLogin.data.token,
+      body: {
+        message: 'Em muốn chụp tốt nghiệp có trang điểm lúc 09:00.',
+        bookingRequest: {
+          serviceId: 'graduation',
+          preferredStartAt: '2026-10-24T09:00:00+07:00',
+          extraIds: ['makeup'],
+        },
+      },
+    });
+    assert.equal(created.status, 201);
+    assert.equal(created.data.conversation.id, 'conv-1024');
+    assert.equal(created.data.conversation.messages[0].id, 'msg-1');
+
+    const replied = await api('POST', '/api/conversations/conv-1024/messages', {
+      token: thaoLogin.data.token,
+      body: { text: 'Studio sẽ kiểm tra lịch và gửi giờ thay thế.' },
+    });
+    assert.equal(replied.status, 201);
+    assert.equal(replied.data.conversation.messages[1].id, 'msg-2');
+
+    const proposed = await api('POST', '/api/conversations/conv-1024/proposals', {
+      token: thaoLogin.data.token,
+      body: {
+        packageId: 'graduation-premium',
+        extraIds: ['makeup'],
+        segments: [
+          {
+            kind: 'MAKEUP',
+            startAt: '2026-10-24T13:00:00+07:00',
+            endAt: '2026-10-24T14:00:00+07:00',
+            staffId: 'u-mai',
+            roomId: null,
+          },
+          {
+            kind: 'SHOOT',
+            startAt: '2026-10-24T14:00:00+07:00',
+            endAt: '2026-10-24T16:00:00+07:00',
+            staffId: 'u-tuan',
+            roomId: 'room-b',
+          },
+        ],
+      },
+    });
+    assert.equal(proposed.status, 201);
+    assert.equal(proposed.data.conversation.proposal.id, 'prop-1');
+
+    const counterRows = await pool.query('SELECT name FROM id_counters ORDER BY name ASC');
+    const names = counterRows.rows.map((r) => r.name);
+    assert.ok(
+      !names.includes('conversation'),
+      `Unexpected counter name 'conversation' in ${names}`,
+    );
+    assert.ok(!names.includes('message'), `Unexpected counter name 'message' in ${names}`);
+    assert.ok(!names.includes('proposal'), `Unexpected counter name 'proposal' in ${names}`);
   });
 });
