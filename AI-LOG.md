@@ -623,3 +623,20 @@ Changed:
 Rejected: Trusting 2C2P POST return fields, bypassing `paymentInquiry`, forcing gitignored `client/dist/` into Git, or altering any pre-existing server test.
 
 By hand: Reviewed route ordering so `/payments/return` precedes `/payments/:paymentId` without shadowing auth checks on missing IDs, and confirmed `client/dist/` stays fresh on disk for packaging and `PA4-23` preview checks.
+
+
+### 2026-12-21 — PA4-22: Complete all 10 sections of BACKEND.md (Tài for Phúc)
+
+Tool: Antigravity; repository inspection (`server/sql/schema.sql`, `server/.env.example`, `server/test/*.test.js`, `client/src/shared/session/SessionProvider.jsx`), Git.
+
+Asked for: Finalize all 10 rubric-required sections of `BACKEND.md` on `tasks/pa4-phuc-backend-md`, incorporating the lecturer's 2026-12-14 R8 clarification, exact test names, all 18 DB tables, every `.env.example` variable, frontend `sessionStorage` rationale, and exact 2C2P sandbox hosts.
+
+Kept: Zero real secrets/credentials/private card numbers in `BACKEND.md`, zero edits to `server/src/`, `server/test/`, `client/`, or `docs/api/`.
+
+Changed:
+- Updated `BACKEND.md` with all 10 complete sections (team, run instructions + 16-variable `.env.example` table, 7-row `Demo accounts` with `Name in examples`, 18-table data model with constraints/FKs, 14-row `Rules and checks` table + standalone checks for `R1`–`R9`/`S1`–`S5`, uploads, sign-in with `sessionStorage` rationale, 2C2P Sandbox hosts + `paymentInquiry` + `/api/payments/return` + `npm run reminders`, lecturer 2026-12-14 R8 decision, and candid `Not done` items).
+- Appended the prompt to `brief.md` and this log entry to `AI-LOG.md`.
+
+Rejected: Printing or embedding `marking.env` credentials or claiming unrun live `09-payments.md` sandbox checkout automation passed without credentials.
+
+By hand: Cross-checked every variable in `server/.env.example` (16/16), every table in `server/sql/schema.sql` (18/18), and every cited test name against `server/test/*.test.js`.

@@ -895,3 +895,22 @@ Work on the current branch `tasks/pa4-tai-client-build` to complete PA#4 task `P
    - Update `PaymentReturnPage` to discover pending payments when redirected to `/payments/return` with no query params, and show a "Kiểm tra lại kết quả" recheck button when status remains `PENDING`.
    - Add unit tests in `client/tests/client.test.mjs` and rebuild `client/dist/`.
 ```
+
+
+## 2026-12-21 — PA4-22: Complete all 10 sections of BACKEND.md (Tài for Phúc)
+
+```text
+Work on the current branch `tasks/pa4-phuc-backend-md` to complete PA#4 task `PA4-22` by finalizing all 10 required sections of `BACKEND.md` per the PA#4 rubric (pages 5–6) and the lecturer's 2026-12-14 R8 clarification.
+
+## Requirements
+1. Team (`24120434`, `24120415`, `24120316`) and ownership.
+2. How to run it: PostgreSQL 17, Node >= 22, Mailpit, exact commands, and a one-line explanation for every variable in `server/.env.example`.
+3. Demo accounts table including `Name in examples` matching `contract-check.mjs`.
+4. Data model: all 18 tables from `server/sql/schema.sql` with main columns, constraints, and FK relationships.
+5. Rules and checks (`R1`–`R9`, `S1`–`S5`): 14-row overview table mapping each rule to enforcement file(s) and exact test name(s) in `server/test/*.test.js`, plus standalone fresh-seed checks (including all 3 lecturer R8 checks, S2 commands, and S5 curl commands).
+6. Uploads: magic bytes, 5 MiB limit, `UPLOAD_DIR`, UUID filenames, 31 seeded PNGs, private retrieval.
+7. Sign-in: backend `HS256` JWT + frontend `sessionStorage` storage and rationale + unified `401` expiry redirect.
+8. Payments and reminders: 2C2P Sandbox API 4.5, exact sandbox hosts (`sandbox-pgw.2c2p.com`, `sandbox-pgw-ui.2c2p.com`), test card/OTP reference, `paymentInquiry` verification, `/api/payments/return` bridge, `marking.env` outside zip, and `npm run reminders`.
+9. Product owner decisions including Lecturer Khánh Nguyễn Huy's 2026-12-14 R8 clarification.
+10. Not done: honest remaining items requiring live `marking.env`/interactive OTP.
+```
