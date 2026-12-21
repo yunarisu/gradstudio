@@ -846,3 +846,35 @@ Documentation requirements:
 Do not commit or push.
 ```
 
+
+
+## 2026-12-21 — Stage 8B counter fix and PA4-21 contract check (Tài for Phúc)
+
+### 1. Stage 8B fresh-seed counter mismatch — TDD red regression test
+
+```text
+Work on the current branch `tasks/pa4-phuc-fix-counters-and-contract-check` to write a TDD RED regression test for the Stage 8B fresh-seed conversation/message/proposal counter mismatch bug. Do not run `git commit` or `git push`.
+
+## Root cause
+- `server/src/db/seed.js` initializes `id_counters` with short names (`conv` = 1024, `msg` = 1, `prop` = 1), whereas `server/src/services/conversations.service.js` (lines 164, 165, 242) calls `nextId` with `'conversation'` and `'message'`, and `server/src/services/proposals.service.js` (line 74) calls `nextId` with `'proposal'`.
+- Because `nextCounterValue` inserts a new counter row starting at `1` on miss, `POST /api/conversations` on a fresh seed returns `conv-1` instead of `conv-1024` as required by `docs/api/03-conversations.md` and `docs/api/09-payments.md`.
+
+## Strict scope
+- Modify ONLY `server/test/scheduling-bookings.test.js`.
+- Add a regression test calling `runSeed()`, creating `conv-1024` (`msg-1`), replying (`msg-2`), creating proposal (`prop-1`), and asserting `id_counters` has no `'conversation'`, `'message'`, or `'proposal'` rows.
+- Run `npm run format:check`, `npm run lint`, and `node --test test/scheduling-bookings.test.js` against PostgreSQL 17 and observe the expected RED failure (`conv-1` vs `conv-1024`).
+```
+
+### 2. Fix counter names and execute PA4-21 per-file fresh-seed contract check
+
+```text
+Work on the current branch `tasks/pa4-phuc-fix-counters-and-contract-check` (after committing the red regression test) to fix the fresh-seed counter mismatch bug and complete PA#4 task `PA4-21` (per-file fresh-seed contract check across all `docs/api/*.md`).
+
+## Requirements
+1. Standardize counter names to match `server/src/db/seed.js` (`INITIAL_COUNTERS`):
+   - In `server/src/services/conversations.service.js` (lines 164, 165, 242): change `'conversation'` -> `'conv'` and `'message'` -> `'msg'`.
+   - In `server/src/services/proposals.service.js` (line 74): change `'proposal'` -> `'prop'`.
+2. Audit all other `nextId(...)` calls across `server/src/services/` against `INITIAL_COUNTERS`.
+3. Run `npm run format:check`, `npm run lint`, and `npm test` against an empty disposable PostgreSQL 17 `gradstudio_test` database without modifying `server/test/`.
+4. Run `node ../Docs/pa4/contract-check.mjs --repo . --base http://127.0.0.1:3001 --only <file>` for all 15 files in `docs/api/*.md` with stop server -> `npm run seed` -> `npm start` before each file.
+```

@@ -161,8 +161,8 @@ export async function createConversation(user, body) {
   try {
     await client.query('BEGIN');
     const normalizedRequest = await validateBookingRequest(client, body.bookingRequest);
-    const convId = await nextId(client, 'conversation', 'conv-');
-    const msgId = await nextId(client, 'message', 'msg-');
+    const convId = await nextId(client, 'conv', 'conv-');
+    const msgId = await nextId(client, 'msg', 'msg-');
 
     await client.query(
       `INSERT INTO conversations (id, customer_id, status, booking_request)
@@ -239,7 +239,7 @@ export async function addConversationMessage(conversationId, user, body) {
       ]);
     }
 
-    const msgId = await nextId(client, 'message', 'msg-');
+    const msgId = await nextId(client, 'msg', 'msg-');
     await client.query(
       `INSERT INTO conversation_messages (id, conversation_id, sender_id, text)
        VALUES ($1, $2, $3, $4)`,
