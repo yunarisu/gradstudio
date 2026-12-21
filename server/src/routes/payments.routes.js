@@ -46,6 +46,14 @@ router.post(
   },
 );
 
+function redirectPaymentReturn(_req, res) {
+  res.set('Cache-Control', 'no-store');
+  res.redirect(303, '/payments/return');
+}
+
+router.get('/payments/return', redirectPaymentReturn);
+router.post('/payments/return', redirectPaymentReturn);
+
 router.get(
   '/payments/:paymentId',
   authenticate,

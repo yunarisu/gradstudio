@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ApiError, requestJson } from '../src/shared/api/request.js';
+import { checkoutDestination } from '../src/features/customer/bookings/bookings.js';
 
 // Only the network boundary is mocked. Each test's mock is restored by node:test.
 // Keep these tests sequential because they replace the same global fetch.
@@ -150,4 +151,25 @@ test('non-API destinations are rejected before any token can be sent', async (t)
     TypeError,
   );
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test('checkoutDestination allows local mock checkout and trusted 2C2P sandbox HTTPS URLs only', () => {
+  const origin = 'http://localhost:4173';
+  assert.deepEqual(checkoutDestination('/payments/test/pay-1', origin), {
+    external: false,
+    url: '/payments/test/pay-1',
+  });
+  const sandboxUrl = 'https://sandbox-pgw-ui.2c2p.com/payment/4.5/#/token/sample-token';
+  assert.deepEqual(checkoutDestination(sandboxUrl, origin), {
+    external: true,
+    url: sandboxUrl,
+  });
+  assert.throws(() =>
+    checkoutDestination('http://sandbox-pgw-ui.2c2p.com/payment/4.5/#/token/x', origin),
+  );
+  assert.throws(() => checkoutDestination('https://evil.example/pay', origin));
+  assert.throws(() => checkoutDestination('javascript:alert(1)', origin));
+  assert.throws(() =>
+    checkoutDestination('https://user:pass@sandbox-pgw-ui.2c2p.com/payment/4.5/#/token/x', origin),
+  );
 });

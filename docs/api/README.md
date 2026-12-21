@@ -68,7 +68,10 @@ Run the course checker against a fresh mock in `normal` mode. The numbered files
 | `POST` | `/api/admin-accounts` | superadmin | [07-admin-accounts.md](07-admin-accounts.md) | G11 |
 | `GET` | `/api/settings` | superadmin | [08-settings.md](08-settings.md) | G11 |
 | `PUT` | `/api/settings` | superadmin | [08-settings.md](08-settings.md) | G11 |
+| `GET` | `/api/bookings/:bookingId/payments` | customer | [09-payments.md](09-payments.md) | G7/G9 |
 | `POST` | `/api/bookings/:bookingId/payments` | customer | [09-payments.md](09-payments.md) | G7/G9 |
+| `GET` | `/api/payments/return` | Public (redirect) | [09-payments.md](09-payments.md) | G7/G9 |
+| `POST` | `/api/payments/return` | Public (redirect) | [09-payments.md](09-payments.md) | G7/G9 |
 | `GET` | `/api/payments/:paymentId` | customer | [09-payments.md](09-payments.md) | G7/G9 |
 | `POST` | `/api/payments/:paymentId/result` | customer | [09-payments.md](09-payments.md) | G7/G9 |
 | `GET` | `/api/reminders` | customer | [10-reminders.md](10-reminders.md) | G7 |
@@ -85,3 +88,4 @@ Run the course checker against a fresh mock in `normal` mode. The numbered files
 
 - 2026-11-24 · Initial PA#3 contract for mock and React integration.
 - 2026-12-17 · PA#4 fresh-seed: document `u-staff3`, `GS-1021`, `job-1023`, `rem-1023`, `BACKEND.md` demo accounts, and standalone per-file fresh-seed execution.
+- 2026-12-21 · PA#4 contract sync: list `GET /api/bookings/:bookingId/payments` (pending payment discovery) and zero-trust `GET`/`POST /api/payments/return` redirect bridge in the endpoint index.

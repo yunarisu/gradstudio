@@ -9,9 +9,11 @@ import { formatVnd } from '../../../shared/format.js';
 import {
   bookingEndpoint,
   bookingPath,
+  bookingPaths,
   bookingStatuses,
   checkoutDestination,
   rememberCheckout,
+  rememberPendingPayment,
   savedCheckout,
 } from '../bookings/bookings.js';
 import './gallery.css';
@@ -37,7 +39,7 @@ function PrivatePreview({ preview }) {
       if (!response.ok) {
         const payload = await response.json().catch(() => null);
         if (response.status === 401 && !controller.signal.aborted && latest.current.token === token)
-          latest.current.signOut();
+          latest.current.expireSession();
         throw new ApiError(response.status, payload?.error);
       }
       const blob = await response.blob();
@@ -76,6 +78,7 @@ function GalleryEditor({ initialBooking, data, refresh }) {
   const [draft, setDraft] = useState(data.selection.previewIds);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [pendingPaymentHint, setPendingPaymentHint] = useState(false);
   const { request, user } = useSession();
   const { pending, submit } = useSubmission();
   const navigate = useNavigate();
@@ -87,6 +90,7 @@ function GalleryEditor({ initialBooking, data, refresh }) {
     shoots.length > 0 && shoots.every((segment) => Date.parse(segment.endAt) <= Date.now());
   const canPay = editable && afterShoot && saved.previewIds.length > 0 && !dirty;
   const resume = savedCheckout(user.id, booking.id);
+  const externalResume = Boolean(resume?.startsWith('https://'));
   const finalUrl =
     typeof booking.finalFileUrl === 'string' &&
     (/^https:\/\//.test(booking.finalFileUrl) || /^\/assets\//.test(booking.finalFileUrl))
@@ -129,8 +133,30 @@ function GalleryEditor({ initialBooking, data, refresh }) {
           });
           if (signal.aborted) return;
           const destination = checkoutDestination(result.checkoutUrl);
-          rememberCheckout(user.id, booking.id, destination);
-          navigate(destination);
+          rememberCheckout(user.id, booking.id, destination.url);
+          rememberPendingPayment(user.id, {
+            bookingId: booking.id,
+            kind: 'BALANCE',
+            paymentId: result.payment.id,
+            checkoutUrl: destination.url,
+          });
+          if (destination.external) window.location.assign(destination.url);
+          else navigate(destination.url);
+        } else if (kind === 'check-pending') {
+          const result = await request(`${bookingEndpoint(booking.id)}/payments?kind=BALANCE`, {
+            protected: true,
+            signal,
+          });
+          if (signal.aborted) return;
+          if (result.payment && result.resultToken) {
+            const queryString = new URLSearchParams({
+              paymentId: result.payment.id,
+              resultToken: result.resultToken,
+            });
+            navigate(`${bookingPaths.paymentReturn}?${queryString}`);
+          } else {
+            setError('Hiện chưa có giao dịch thanh toán phần còn lại nào đang chờ xác minh.');
+          }
         } else {
           const result = await request(`${bookingEndpoint(booking.id)}/receive`, {
             protected: true,
@@ -140,12 +166,14 @@ function GalleryEditor({ initialBooking, data, refresh }) {
           if (!signal.aborted) setBooking(result.booking);
         }
       } catch (cause) {
-        if (!signal.aborted)
+        if (!signal.aborted) {
+          if (cause.code === 'PAYMENT_PENDING') setPendingPaymentHint(true);
           setError(
             cause.fields?.previewIds ||
               cause.message ||
               'Không thể kết nối với studio. Hãy thử lại.',
           );
+        }
       }
     });
   }
@@ -206,10 +234,27 @@ function GalleryEditor({ initialBooking, data, refresh }) {
             Thanh toán 70% còn lại
           </button>
         )}
-        {editable && resume && !dirty && (
-          <Link className="text-link" to={resume}>
-            Tiếp tục giao dịch đã mở
-          </Link>
+        {editable &&
+          resume &&
+          !dirty &&
+          (externalResume ? (
+            <a className="text-link" href={resume}>
+              Tiếp tục giao dịch đã mở
+            </a>
+          ) : (
+            <Link className="text-link" to={resume}>
+              Tiếp tục giao dịch đã mở
+            </Link>
+          ))}
+        {editable && (resume || pendingPaymentHint) && !dirty && (
+          <button
+            className="button button-secondary"
+            type="button"
+            disabled={!!pending}
+            onClick={() => action('check-pending')}
+          >
+            Kiểm tra giao dịch đang chờ
+          </button>
         )}
         <button
           className="button button-secondary"

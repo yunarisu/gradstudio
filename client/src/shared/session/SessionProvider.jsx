@@ -92,6 +92,7 @@ export function SessionProvider({ children }) {
         token: session?.token ?? null,
         signIn,
         signOut: () => clearSession(),
+        expireSession: () => clearSession(true),
         sessionExpired,
         request,
       }}

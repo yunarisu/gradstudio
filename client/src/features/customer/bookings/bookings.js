@@ -28,6 +28,7 @@ export const paymentKinds = { DEPOSIT: 'Tiền cọc 30%', BALANCE: 'Thanh toán
 
 // A refresh must not lose the checkout already created in this tab.
 const attemptKey = (userId, bookingId) => `gradstudio.checkout.${userId}.${bookingId}`;
+const pendingPaymentKey = (userId) => `gradstudio.pendingPayment.${userId}`;
 export function rememberCheckout(userId, bookingId, checkoutUrl) {
   try {
     sessionStorage.setItem(attemptKey(userId, bookingId), checkoutUrl);
@@ -42,18 +43,61 @@ export function savedCheckout(userId, bookingId) {
     return null;
   }
 }
+export function rememberPendingPayment(userId, context) {
+  try {
+    sessionStorage.setItem(pendingPaymentKey(userId), JSON.stringify(context));
+  } catch {
+    /* Navigation still works without storage. */
+  }
+}
+export function savedPendingPayment(userId) {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(pendingPaymentKey(userId)));
+    if (
+      raw &&
+      typeof raw.bookingId === 'string' &&
+      (raw.kind === 'DEPOSIT' || raw.kind === 'BALANCE')
+    ) {
+      return raw;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+export function forgetPendingPayment(userId, bookingId = null) {
+  try {
+    if (!bookingId) {
+      sessionStorage.removeItem(pendingPaymentKey(userId));
+      return;
+    }
+    const existing = savedPendingPayment(userId);
+    if (existing?.bookingId === bookingId) {
+      sessionStorage.removeItem(pendingPaymentKey(userId));
+    }
+  } catch {
+    /* Optional refresh recovery. */
+  }
+}
 export function forgetCheckout(userId, bookingId) {
   try {
     sessionStorage.removeItem(attemptKey(userId, bookingId));
+    forgetPendingPayment(userId, bookingId);
   } catch {
     /* Optional refresh recovery. */
   }
 }
 
-export function checkoutDestination(value) {
-  const url = new URL(value, window.location.origin);
-  if (url.origin !== window.location.origin || !/^\/payments\/test\/[^/]+$/.test(url.pathname)) {
+export function checkoutDestination(value, origin = window.location.origin) {
+  const url = new URL(value, origin);
+  if (url.username || url.password) {
     throw new Error('Địa chỉ thanh toán trả về chưa được hỗ trợ. Vui lòng liên hệ studio.');
   }
-  return url.pathname + url.search + url.hash;
+  if (url.origin === origin && /^\/payments\/test\/[^/]+$/.test(url.pathname)) {
+    return { external: false, url: url.pathname + url.search + url.hash };
+  }
+  if (url.origin === 'https://sandbox-pgw-ui.2c2p.com') {
+    return { external: true, url: url.href };
+  }
+  throw new Error('Địa chỉ thanh toán trả về chưa được hỗ trợ. Vui lòng liên hệ studio.');
 }
