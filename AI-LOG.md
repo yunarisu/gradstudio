@@ -570,3 +570,37 @@ Changed: Added the following evidence as Hoàng-reported manual evidence only:
 Rejected: Claiming that Codex independently observed the sandbox checkout; inventing raw gateway responses, screenshots, transcripts, invoice numbers, or checkout details; treating the synthetic 312-test gateway fixtures as real sandbox transactions; claiming full frontend sandbox end-to-end completion; or reproducing credentials and payment data.
 
 By hand: Hoàng supplied the evidence from manual Terminal commands and browser sandbox interactions on 2026-12-21. Codex did not run a new payment, did not contact the gateway, and did not modify application code, tests, contracts, or environment files. The exact original Stage 7 prompts remain only where already present in [brief.md](brief.md); no additional Stage 7 prompt was recoverable from the accessible history, so the remaining gaps are still reported rather than reconstructed.
+
+
+### 2026-12-21 — Stage 8B fresh-seed counter bug fix and PA4-21 contract check (Tài for Phúc)
+
+Tool: Antigravity; Node.js `v26.13.1`, Docker `postgres:17` (isolated `gradstudio_test` on `127.0.0.1:5439`), `@biomejs/biome` `2.6.9`, `Docs/pa4/contract-check.mjs`, Git.
+
+Asked for: Execute the Stage 8B fresh-seed counter mismatch bug fix using strict TDD (`red` test committed before implementation) and run PA#4 task `PA4-21` (per-file fresh-seed contract check across all 15 files in `docs/api/*.md`) on branch `tasks/pa4-phuc-fix-counters-and-contract-check`.
+
+Kept: `server/sql/schema.sql`, `server/src/db/seed.js` (`INITIAL_COUNTERS`), `server/src/db/counters.js`, `client/`, `mock/`, and all existing test cases in `server/test/`. No secrets from `server/.env` or `marking.env` were printed or committed.
+
+Changed:
+- **Red regression test (`08d2a8b`):** Added `Stage 8B regression: fresh-seed conversation, message, and proposal counters match seed.js` in `server/test/scheduling-bookings.test.js`. Verified RED before fixing: `4 pass, 1 fail` (`AssertionError: actual 'conv-1', expected 'conv-1024'`).
+- **Counter fix (`260f9f9`):** Updated `server/src/services/conversations.service.js` (lines 164, 165, 242: `'conversation'` -> `'conv'`, `'message'` -> `'msg'`) and `server/src/services/proposals.service.js` (line 74: `'proposal'` -> `'prop'`). Audited all other `nextId(...)` calls across `server/src/services/` (`job`, `booking`, `admin`, `rem`, `preview`, `pay`) and confirmed exact parity with `INITIAL_COUNTERS`.
+- **Full suite after fix:** `npm run format:check` (52 files, exit 0), `npm run lint` (52 files, exit 0), `npm test` against `gradstudio_test` (`313 pass, 0 fail, 0 skipped`, 4 suites, `78.1s`), and `git diff 08d2a8b..HEAD -- server/test` empty.
+- **PA4-21 per-file fresh-seed `contract-check.mjs` results** (`stop -> seed -> start` before each file, temporary `UPLOAD_DIR`):
+  - `README.md`: 0/0, 0 FAIL
+  - `01-catalog.md`: 1/1 PASS, 0 FAIL
+  - `02-auth.md`: 1/1 PASS, 0 FAIL
+  - `03-conversations.md`: 5/5 PASS, 0 FAIL
+  - `04-availability.md`: 2/2 PASS, 0 FAIL (non-failing `note`: alternative slot returned `12:00–13:00` / `13:00–15:00` vs example `13:00–14:00` / `14:00–16:00`; both are valid after Mai's busy slot)
+  - `05-proposals.md`: 5/5 PASS, 0 FAIL
+  - `06-bookings.md`: 10/10 PASS, 0 FAIL
+  - `07-admin-accounts.md`: 4/4 PASS, 0 FAIL
+  - `08-settings.md`: 2/2 PASS, 0 FAIL
+  - `09-payments.md`: 5/10 PASS, 5 FAIL (all 5 setup examples through `POST /api/bookings` PASS; `POST /api/bookings/GS-1024/payments` returned `400` because `TWO_C2P_MERCHANT_ID` and `TWO_C2P_SECRET_KEY` are intentionally absent from local `server/.env`, causing subsequent `pay-1` examples to return `404`; checker also flagged `GET /api/bookings/:bookingId/payments` as missing from the endpoint table in `docs/api/README.md`)
+  - `10-reminders.md`: 1/1 PASS, 0 FAIL
+  - `11-jobs.md`: 2/2 PASS, 0 FAIL
+  - `12-gallery.md`: 4/4 PASS, 0 FAIL (non-failing binary PNG preview body note)
+  - `13-final-link.md`: 1/1 PASS, 0 FAIL
+  - `14-delivery.md`: 3/3 PASS, 0 FAIL
+
+Rejected: Weakening any existing test or claiming `09-payments.md` live payment creation passed without `TWO_C2P_*` credentials.
+
+By hand: Verified `TWO_C2P_MERCHANT_ID` and `TWO_C2P_SECRET_KEY` were empty via boolean grep without echoing values, and flagged the missing `GET /api/bookings/:bookingId/payments` row in `docs/api/README.md` to be updated contract-first in the next step alongside the `/api/payments/return` redirect bridge.
