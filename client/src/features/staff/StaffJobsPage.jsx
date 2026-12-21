@@ -41,7 +41,7 @@ function useMediaRequest() {
     if (!response.ok) {
       const payload = await response.json().catch(() => null);
       if (response.status === 401 && !signal?.aborted && latest.current.token === token)
-        latest.current.signOut();
+        latest.current.expireSession();
       throw new ApiError(response.status, payload?.error);
     }
     return binary ? response.blob() : response.json();

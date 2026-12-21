@@ -15,6 +15,7 @@ import {
   paymentStatuses,
   checkoutDestination,
   rememberCheckout,
+  rememberPendingPayment,
   savedCheckout,
 } from './bookings.js';
 import './bookings.css';
@@ -143,9 +144,11 @@ function BookingDetail({ id }) {
   const navigate = useNavigate();
   const { pending, submit } = useSubmission();
   const [error, setError] = useState('');
+  const [pendingPaymentHint, setPendingPaymentHint] = useState(false);
   const booking = query.data?.booking;
   const canDeposit = booking?.status === 'PENDING_DEPOSIT' && booking?.paymentStatus === 'UNPAID';
   const resume = savedCheckout(user.id, id);
+  const externalResume = Boolean(resume?.startsWith('https://'));
   function deposit() {
     if (!canDeposit) return;
     void submit('deposit', async (signal) => {
@@ -159,15 +162,49 @@ function BookingDetail({ id }) {
         });
         if (signal.aborted) return;
         const destination = checkoutDestination(result.checkoutUrl);
-        rememberCheckout(user.id, id, destination);
-        navigate(destination);
+        rememberCheckout(user.id, id, destination.url);
+        rememberPendingPayment(user.id, {
+          bookingId: id,
+          kind: 'DEPOSIT',
+          paymentId: result.payment.id,
+          checkoutUrl: destination.url,
+        });
+        if (destination.external) window.location.assign(destination.url);
+        else navigate(destination.url);
       } catch (cause) {
-        if (!signal.aborted)
+        if (!signal.aborted) {
+          if (cause.code === 'PAYMENT_PENDING') setPendingPaymentHint(true);
           setError(
             cause.code === 'PAYMENT_PENDING'
-              ? 'Đã có giao dịch đang chờ. Hãy tiếp tục giao dịch đã mở; nếu không còn địa chỉ thanh toán, liên hệ studio.'
+              ? 'Đã có giao dịch đặt cọc đang chờ. Hãy kiểm tra giao dịch đang chờ hoặc tiếp tục giao dịch đã mở.'
               : cause.message || 'Chưa tạo được giao dịch. Vui lòng thử lại.',
           );
+        }
+      }
+    });
+  }
+  function checkPendingDeposit() {
+    void submit('check-pending-deposit', async (signal) => {
+      setError('');
+      try {
+        const result = await request(`${bookingEndpoint(id)}/payments?kind=DEPOSIT`, {
+          protected: true,
+          signal,
+        });
+        if (signal.aborted) return;
+        if (result.payment && result.resultToken) {
+          const queryString = new URLSearchParams({
+            paymentId: result.payment.id,
+            resultToken: result.resultToken,
+          });
+          navigate(`${bookingPaths.paymentReturn}?${queryString}`);
+        } else {
+          setError('Hiện chưa có giao dịch đặt cọc nào đang chờ xác minh.');
+        }
+      } catch (cause) {
+        if (!signal.aborted) {
+          setError(cause.message || 'Chưa kiểm tra được giao dịch đang chờ. Vui lòng thử lại.');
+        }
       }
     });
   }
@@ -240,10 +277,27 @@ function BookingDetail({ id }) {
                         ? 'Thử lại đặt cọc 30%'
                         : 'Đặt cọc 30%'}
                   </button>
-                  {resume && (
-                    <Link className="button button-secondary" to={resume}>
-                      Tiếp tục giao dịch đã mở
-                    </Link>
+                  {resume &&
+                    (externalResume ? (
+                      <a className="button button-secondary" href={resume}>
+                        Tiếp tục giao dịch đã mở
+                      </a>
+                    ) : (
+                      <Link className="button button-secondary" to={resume}>
+                        Tiếp tục giao dịch đã mở
+                      </Link>
+                    ))}
+                  {(resume || pendingPaymentHint) && (
+                    <button
+                      className="button button-secondary"
+                      disabled={Boolean(pending)}
+                      onClick={checkPendingDeposit}
+                      type="button"
+                    >
+                      {pending === 'check-pending-deposit'
+                        ? 'Đang kiểm tra…'
+                        : 'Kiểm tra giao dịch đang chờ'}
+                    </button>
                   )}
                 </div>
               </>

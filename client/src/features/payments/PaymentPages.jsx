@@ -7,12 +7,14 @@ import { useSubmission } from '../../shared/forms/useSubmission.js';
 import { formatVnd } from '../../shared/format.js';
 import {
   attemptStatuses,
+  bookingEndpoint,
   bookingStatuses,
   bookingPaths,
   bookingPath,
   paymentEndpoint,
   paymentKinds,
   forgetCheckout,
+  savedPendingPayment,
 } from '../customer/bookings/bookings.js';
 import '../customer/bookings/bookings.css';
 
@@ -178,6 +180,21 @@ function PaymentResult({ id, resultToken }) {
             Trạng thái lịch hẹn:{' '}
             <strong>{bookingStatuses[result.booking.status] ?? result.booking.status}</strong>
           </p>
+          {result.payment.status === 'PENDING' && (
+            <div className="stack">
+              <p className="notice">
+                Cổng thanh toán chưa chốt kết quả cuối cùng. Bạn có thể kiểm tra lại cùng giao dịch
+                này mà không tạo giao dịch mới.
+              </p>
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={() => setAttempt((value) => value + 1)}
+              >
+                Kiểm tra lại kết quả
+              </button>
+            </div>
+          )}
           {result.payment.status === 'FAILED' && (
             <p>
               Bạn có thể quay về lịch hẹn để kiểm tra và thử thanh toán lại nếu còn đủ điều kiện.
@@ -197,8 +214,100 @@ function PaymentResult({ id, resultToken }) {
   );
 }
 
+function PendingPaymentReturn() {
+  const { request, user } = useSession();
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState({ loading: true });
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: attempt retries pending payment discovery
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    setState({ loading: true });
+
+    async function discover() {
+      const remembered = savedPendingPayment(user.id);
+      if (remembered) {
+        const res = await request(
+          `${bookingEndpoint(remembered.bookingId)}/payments?kind=${encodeURIComponent(remembered.kind)}`,
+          { protected: true, signal },
+        );
+        if (res.payment && res.resultToken) {
+          return { paymentId: res.payment.id, resultToken: res.resultToken };
+        }
+      }
+
+      const list = await request('/api/bookings', { protected: true, signal });
+      for (const booking of list.items ?? []) {
+        const candidateKind =
+          booking.status === 'PENDING_DEPOSIT' && booking.paymentStatus === 'UNPAID'
+            ? 'DEPOSIT'
+            : booking.status === 'CONFIRMED' && booking.paymentStatus === 'DEPOSIT_PAID'
+              ? 'BALANCE'
+              : null;
+        if (!candidateKind) continue;
+        const res = await request(`${bookingEndpoint(booking.id)}/payments?kind=${candidateKind}`, {
+          protected: true,
+          signal,
+        });
+        if (res.payment && res.resultToken) {
+          return { paymentId: res.payment.id, resultToken: res.resultToken };
+        }
+      }
+      return null;
+    }
+
+    discover()
+      .then((found) => {
+        if (!signal.aborted) setState({ loading: false, found });
+      })
+      .catch((error) => {
+        if (!signal.aborted) setState({ loading: false, error });
+      });
+
+    return () => controller.abort();
+  }, [request, user.id, attempt]);
+
+  if (state.found) {
+    return (
+      <PaymentResult
+        key={`${state.found.paymentId}:${state.found.resultToken}`}
+        id={state.found.paymentId}
+        resultToken={state.found.resultToken}
+      />
+    );
+  }
+  return (
+    <div className="stack">
+      <h1>Kết quả thanh toán</h1>
+      {state.loading && <Loading>Đang tìm giao dịch thanh toán đang chờ…</Loading>}
+      {state.error && (
+        <LoadError
+          error={state.error}
+          message={state.error.message || 'Không kiểm tra được giao dịch đang chờ.'}
+          onRetry={() => setAttempt((value) => value + 1)}
+        />
+      )}
+      {!state.loading && !state.error && !state.found && (
+        <p className="notice" role="status">
+          Không tìm thấy giao dịch đang chờ xác minh. Bạn có thể kiểm tra lại trạng thái trong danh
+          sách lịch chụp của mình.
+        </p>
+      )}
+      <Link className="button button-secondary" to={bookingPaths.list}>
+        Về lịch chụp của tôi
+      </Link>
+    </div>
+  );
+}
+
 export function PaymentReturnPage() {
   const [params] = useSearchParams();
+  const hasPaymentId = params.has('paymentId');
+  const hasResultToken = params.has('resultToken');
+  if (!hasPaymentId && !hasResultToken) {
+    return <PendingPaymentReturn />;
+  }
   const id = params.get('paymentId');
   const token = params.get('resultToken');
   if (
