@@ -71,7 +71,7 @@ export async function createProposal(conversationId, body) {
       roomId: s.roomId,
     }));
 
-    const propId = await nextId(client, 'proposal', 'prop-');
+    const propId = await nextId(client, 'prop', 'prop-');
     await client.query(
       `INSERT INTO proposals (id, conversation_id, package_id, extra_ids, segments, status)
        VALUES ($1, $2, $3, $4, $5::jsonb, 'PENDING')`,
