@@ -914,3 +914,21 @@ Work on the current branch `tasks/pa4-phuc-backend-md` to complete PA#4 task `PA
 9. Product owner decisions including Lecturer Khánh Nguyễn Huy's 2026-12-14 R8 clarification.
 10. Not done: honest remaining items requiring live `marking.env`/interactive OTP.
 ```
+
+
+## 2026-12-21 — PA4-23 clean-clone rehearsal & PA4-24 AI dossier audit (Tài for Hoàng & Team)
+
+```text
+Perform PA#4 tasks `PA4-23` (final clean-clone verification and S2 security audit) and `PA4-24` (audit `brief.md` and `AI-LOG.md`) against the merged `main` branch (`713009c337b0f08c98d94217a9dfd3f4d260abe1`) in an isolated `/tmp/gradstudio-clean-check` clone using disposable Docker `postgres:17` and `axllent/mailpit` containers. Do not edit `SELF_ASSESSMENT_REPORT.md` or create any submission zip (`PA4-25` waits for user approval).
+
+## Checks executed
+1. Confirm zero `hasInstallScript` entries in `server/package-lock.json`, run `npm ci --ignore-scripts`, `npm run format:check`, and `npm run lint`.
+2. `S2`: confirm `node src/index.js` without `JWT_SECRET` fails fast; scan full Git history for `server/.env`, `marking.env`, `server/uploads`, and leaked secret patterns.
+3. Run empty-DB `npm test` (8 test files) against `gradstudio_test`.
+4. Run `npm run seed` twice consecutively (idempotency + 31 PNGs).
+5. Run per-file fresh-seed `Docs/pa4/contract-check.mjs` across all 15 `docs/api/*.md` files.
+6. Run `npm run reminders` twice against Mailpit (`R9` single send, zero duplicates).
+7. Run clean-clone `client/` `npm ci`, `format:check`, `lint`, `test:ci`, and `npm run build`.
+8. Smoke-test `vite preview` (4173) + Express (3001): `/` HTML, `/api/payments/return` `303` bridge, `conv-1024`/`msg-1` creation, preview upload, `401` after rotating `JWT_SECRET`, and restart-without-reseed persistence.
+9. Audit `AI-LOG.md` (`## PA#3` preserved, standard fields under `## PA#4`, >= 2 verified defect-fix commits) and append this prompt and exact results.
+```

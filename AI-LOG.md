@@ -640,3 +640,30 @@ Changed:
 Rejected: Printing or embedding `marking.env` credentials or claiming unrun live `09-payments.md` sandbox checkout automation passed without credentials.
 
 By hand: Cross-checked every variable in `server/.env.example` (16/16), every table in `server/sql/schema.sql` (18/18), and every cited test name against `server/test/*.test.js`.
+
+
+### 2026-12-21 — PA4-23 clean-clone rehearsal & PA4-24 AI dossier audit (Tài for Hoàng & Team)
+
+Tool: Antigravity; Node.js `v26.13.1`, Docker `postgres:17` (`127.0.0.1:5439`) and `axllent/mailpit` (`127.0.0.1:1026` / `127.0.0.1:8026`), `@biomejs/biome` `2.6.9`, Vite `v8.3.5`, `Docs/pa4/contract-check.mjs`, Git.
+
+Asked for: Execute `PA4-23` clean-clone verification against merged `main` commit `713009c337b0f08c98d94217a9dfd3f4d260abe1` (isolated clone `/tmp/gradstudio-clean-check`), audit `brief.md` and `AI-LOG.md` for `PA4-24`, and pause before `PA4-25` (`SELF_ASSESSMENT_REPORT.md` and submission zip).
+
+Kept: All PA#1–PA#3 entries (`## PA#3` at line 72 and earlier entries preserved untouched), zero edits to `SELF_ASSESSMENT_REPORT.md`, zero secrets or `marking.env` printed/committed, and no `git push`.
+
+Changed:
+- **Clean-clone `PA4-23` results on `713009c337b0f08c98d94217a9dfd3f4d260abe1`:**
+  - `server/package-lock.json`: `hasInstallScript count: 0 []`; `npm ci --ignore-scripts --prefer-offline` (`added 106 packages in 1s`); `format:check` (53 files, exit 0); `lint` (53 files, exit 0).
+  - `S2` Git history scan: zero commits touching `server/.env`, `marking.env`, or `server/uploads`; tracked-file grep matched only the placeholder in `server/.env.example:3`.
+  - `S2` fail-fast without `JWT_SECRET`: exited `1` with `Error: Missing required environment variable: JWT_SECRET`.
+  - Empty-DB `npm test`: `317 pass, 0 fail, 0 skipped` (5 suites, `72.3s`).
+  - Idempotent `npm run seed` × 2: both exited `0` cleanly; `PNG count: 31` in temporary `UPLOAD_DIR`.
+  - Per-file fresh-seed `contract-check.mjs`: **14/15 files PASS with 0 FAIL** (`README.md` 0/0, `01` 1/1, `02` 1/1, `03` 5/5, `04` 2/2, `05` 5/5, `06` 10/10, `07` 4/4, `08` 2/2, `10` 1/1, `11` 2/2, `12` 4/4, `13` 1/1, `14` 3/3) and **0 `README.md` endpoint-index warnings**. `09-payments.md`: 5/10 setup examples PASS, 5 FAIL because `TWO_C2P_MERCHANT_ID`/`TWO_C2P_SECRET_KEY` are intentionally absent outside `marking.env`.
+  - `R9` Mailpit (`rem-mailpit-1` inserted due for seeded `CONFIRMED` `GS-1021`): run 1 `Processed 1 due reminders (sent: 1, failed: 0)`; run 2 `Processed 0 due reminders (sent: 0, failed: 0)`; Mailpit API `total: 1`, subject `[GradStudio] Nhắc lịch hẹn GS-1021`, body contains `GS-1021`, `2026-10-22`, and `Phòng B`.
+  - `client/` clean clone: `npm ci --prefer-offline` (24 packages), `format:check` (49 files), `lint` (53 files), `test:ci` (`11 pass, 0 fail`), `npm run build` (`dist/index.html`, `dist/assets/index-2mBi2A2A.css`, `dist/assets/index-DN1UoJDM.js` matching main repo build).
+  - `vite preview` (`127.0.0.1:4173`) + Express (`3001`): `/` returned HTML root; `POST /api/payments/return` returned `303`, `Location: /payments/return`, `Cache-Control: no-store`; created `conv-1024`/`msg-1` and uploaded `preview-1` (`../../evil.png`); restarted Express with rotated `JWT_SECRET` (no seed) -> `401`; restarted Express with original `JWT_SECRET` (no seed) -> `conv-1024` returned `200`, private preview returned `200` (`image/png`, `Cache-Control: private, no-store`, `bytes: 68`).
+  - Removed disposable containers (`gradstudio-pa4-pg17`, `gradstudio-pa4-mailpit`) and temporary directories (`/tmp/gradstudio-clean-check`, `/tmp/gradstudio-clean-uploads`, `/tmp/gradstudio-test-uploads-1`).
+- **`PA4-24` audit:** Confirmed `## PA#3` preserved above `## PA#4` (line 321), standard fields present, and >= 2 verified real defect-fix commits exist in Git (`6e3f599` test-concurrency fix, `3ef7d78` 2C2P adapter fixes, `260f9f9` Stage 8B counter mismatch fix). Appended this prompt to `brief.md` and recorded results here.
+
+Rejected: Claiming live interactive 2C2P hosted checkout browser completion without `marking.env`, modifying `SELF_ASSESSMENT_REPORT.md` before user approval, or fabricating a `Tool: none` entry.
+
+By hand: Verified every cited commit hash (`6e3f599`, `3ef7d78`, `260f9f9`, `08d2a8b`, `67cbe7a`, `77b9e82`, `6345c4d`, `68be405`, `b74845b`) via `git cat-file -t`. Manual note for team before `PA4-25`: if a `Tool: none` entry is still required by the rubric, add one entry describing a manually executed step (e.g., manual browser E2E walkthrough with `marking.env` or final zip verification).
