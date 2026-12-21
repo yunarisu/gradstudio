@@ -878,3 +878,20 @@ Work on the current branch `tasks/pa4-phuc-fix-counters-and-contract-check` (aft
 3. Run `npm run format:check`, `npm run lint`, and `npm test` against an empty disposable PostgreSQL 17 `gradstudio_test` database without modifying `server/test/`.
 4. Run `node ../Docs/pa4/contract-check.mjs --repo . --base http://127.0.0.1:3001 --only <file>` for all 15 files in `docs/api/*.md` with stop server -> `npm run seed` -> `npm start` before each file.
 ```
+
+
+## 2026-12-21 — PA4-20: Client 401 handling, zero-trust 2C2P return bridge, and dist rebuild (Tài)
+
+```text
+Work on the current branch `tasks/pa4-tai-client-build` to complete PA#4 task `PA4-20` (update `client/` for `401` handling on expired/invalidated JWTs, align sandbox payment return URL flow, and rebuild `client/dist/`).
+
+## Requirements
+1. Contract first: document the zero-trust `/api/payments/return` (`GET`/`POST` -> `303 See Other` to `/payments/return` with `Cache-Control: no-store`, discarding all untrusted provider callback fields) in `docs/api/09-payments.md`, and sync `GET /api/bookings/:bookingId/payments` plus `/api/payments/return` into `docs/api/README.md`.
+2. TDD red-then-green: add `server/test/payment-return-bridge.test.js`, observe RED (`404`/`401`), commit red tests, then implement the routes in `server/src/routes/payments.routes.js` before `/payments/:paymentId` and update `PAYMENT_RETURN_URL` in `server/.env.example` and `server/src/config/env.js` to `http://localhost:4173/api/payments/return`.
+3. Client updates:
+   - Expose `expireSession` in `SessionProvider.jsx` and call it on `401` in `CustomerGalleryPage.jsx` and `StaffJobsPage.jsx` so rotating `JWT_SECRET` clears the session and displays the Vietnamese session-expired banner on `/sign-in`.
+   - Update `checkoutDestination` in `bookings.js` to allow trusted `https://sandbox-pgw-ui.2c2p.com` URLs alongside local `/payments/test/:id` while rejecting untrusted origins/credentials/`http:`/`javascript:`.
+   - Add pending payment context helpers and "Kiểm tra giao dịch đang chờ" discovery buttons on booking and gallery pages.
+   - Update `PaymentReturnPage` to discover pending payments when redirected to `/payments/return` with no query params, and show a "Kiểm tra lại kết quả" recheck button when status remains `PENDING`.
+   - Add unit tests in `client/tests/client.test.mjs` and rebuild `client/dist/`.
+```

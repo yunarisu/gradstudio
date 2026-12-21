@@ -604,3 +604,22 @@ Changed:
 Rejected: Weakening any existing test or claiming `09-payments.md` live payment creation passed without `TWO_C2P_*` credentials.
 
 By hand: Verified `TWO_C2P_MERCHANT_ID` and `TWO_C2P_SECRET_KEY` were empty via boolean grep without echoing values, and flagged the missing `GET /api/bookings/:bookingId/payments` row in `docs/api/README.md` to be updated contract-first in the next step alongside the `/api/payments/return` redirect bridge.
+
+
+### 2026-12-21 — PA4-20: Client 401 expiry handling, zero-trust 2C2P return bridge, and dist rebuild (Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, Docker `postgres:17`, `@biomejs/biome` `2.6.9`, Vite `v8.3.5`, Git.
+
+Asked for: Complete PA#4 task `PA4-20` on `tasks/pa4-tai-client-build`: unify `401` session-expiry handling across JSON and media requests, resolve the 2C2P `POST` browser-return conflict with a zero-trust redirect bridge, add pending-payment discovery/recheck UI, update unit tests, and rebuild `client/dist/`.
+
+Kept: Zero-trust payment verification rules (no untrusted return parameters settle a payment or bypass `paymentInquiry`), all existing server tests (`git diff 77b9e82..HEAD -- server/test` empty), `client/dist/` ignored by `.gitignore` (rebuilt locally on disk), and PA#3 responsive/Vietnamese UI conventions.
+
+Changed:
+- **Contract-first (`67cbe7a`):** Updated `docs/api/09-payments.md` with the zero-trust `GET`/`POST /api/payments/return` redirect bridge contract and updated `docs/api/README.md` endpoint index with `GET /api/bookings/:bookingId/payments` and `GET`/`POST /api/payments/return`.
+- **Red HTTP test (`77b9e82`):** Added `server/test/payment-return-bridge.test.js` (4 tests). Observed RED before implementation: `1 pass, 3 fail` (`404`, `404`, `401` vs expected `303`).
+- **Server bridge (`6345c4d`):** Added `redirectPaymentReturn` (`Cache-Control: no-store`, `303 See Other` to `/payments/return`) before `/payments/:paymentId` in `server/src/routes/payments.routes.js`, and updated `PAYMENT_RETURN_URL` in `server/src/config/env.js` and `server/.env.example` to `http://localhost:4173/api/payments/return`. Verified `npm run format:check` (53 files), `npm run lint` (53 files), and full `npm test` (`317 pass, 0 fail, 0 skipped`, 5 suites, `64.1s`).
+- **Client updates:** Exposed `expireSession` in `SessionProvider.jsx` and wired `CustomerGalleryPage.jsx` and `StaffJobsPage.jsx` media `401` handlers to `expireSession()`; updated `bookings.js` `checkoutDestination()` and pending-payment helpers; updated `CustomerBookings.jsx`, `CustomerGalleryPage.jsx`, and `PaymentPages.jsx` for trusted 2C2P hosted checkout redirection, pending-payment discovery on bare `/payments/return`, and explicit `PENDING` recheck button; added `checkoutDestination` test in `client/tests/client.test.mjs`. Verified `client/`: `npm run format:check` (49 files), `npm run lint` (53 files), `npm run test:ci` (`11 pass, 0 fail`), and `npm run build` (`dist/index.html`, `dist/assets/index-2mBi2A2A.css`, `dist/assets/index-DN1UoJDM.js` built in `164ms`).
+
+Rejected: Trusting 2C2P POST return fields, bypassing `paymentInquiry`, forcing gitignored `client/dist/` into Git, or altering any pre-existing server test.
+
+By hand: Reviewed route ordering so `/payments/return` precedes `/payments/:paymentId` without shadowing auth checks on missing IDs, and confirmed `client/dist/` stays fresh on disk for packaging and `PA4-23` preview checks.
