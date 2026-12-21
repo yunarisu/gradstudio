@@ -499,3 +499,350 @@ Work on the current branch `tasks/pa4-hoang-payments-gallery-delivery` to fix th
   - `npm test` with `DATABASE_URL` pointing to a disposable local `gradstudio_test` database (or report accurately if PostgreSQL is unreachable locally).
 - Inspect `git diff -- server/test` to confirm only the 5 `databaseUrl.pathname` guard lines changed.
 ```
+
+
+## 2026-12-21 — Hoàng PA4 Stage 8 verification prompts available from the conversation
+
+The following prompts are copied from the available conversation in chronological order. Their wording is retained; no unavailable prompt is reconstructed.
+
+### Stage 8A — clean-clone verification
+
+```text
+Perform PA4 Stage 8A: clean-clone verification of the merged GradStudio main branch.
+
+Read AGENTS.md, BACKEND.md, FRONTEND.md, package manifests, lockfiles, environment examples and CI configuration.
+
+Verify:
+
+1. The repository is a fresh clone of main.
+2. Git working tree is clean.
+3. Identify the exact commit SHA.
+Server verification:
+
+- Use a new disposable PostgreSQL 17 test database with a name accepted by the committed test guards.
+- Verify database isolation before running any destructive test helpers.
+- Use temporary upload storage and synthetic payment credentials.
+- Run npm ci --ignore-scripts.
+- Check for dependencies requiring installation scripts.
+- Run format:check, lint and the complete server test suite.
+- Verify application startup fails correctly when JWT_SECRET or DATABASE_URL is missing.
+- Verify seed setup and idempotency against a separate disposable demonstration database.
+- Verify seeded accounts, bookings, jobs, reminders and 31 generated PNG previews.
+Client verification:
+
+- Run npm ci --ignore-scripts.
+- Run format:check, lint and test:ci.
+- Run npm run build.
+- Verify that client/dist can be served by Vite preview and that relative API requests proxy to the real Express server on port 3001.
+Safety:
+
+- Never use the existing normal project database or upload directory.
+- Do not expose credentials or commit environment files.
+- Do not modify application code, frozen tests or contracts.
+- Do not bypass failures by using the PA3 mock server.
+- Do not initiate live payment transactions.
+Report exact commit, Node and PostgreSQL versions, dependency installation results, test counts, seed evidence, client build results, startup behavior, remaining integration blockers and any tracked files changed by the build.
+
+Do not commit or push. Stop after clean-clone verification.
+```
+
+### Stage 8B — browser integration preflight
+
+```text
+Perform PA4 Stage 8B: browser integration preflight against the real GradStudio Express backend.
+
+Read AGENTS.md, BACKEND.md, FRONTEND.md and all relevant API contracts.
+
+Verify the exact main commit and working-tree status. Report whether the frontend 2C2P integration has been merged.
+
+Environment:
+
+- Use an isolated PostgreSQL 17 demonstration database and temporary upload directory.
+- Run npm run seed.
+- Start the real Express server on port 3001.
+- Serve the built client through Vite preview on port 4173.
+- Do not use the PA3 mock server.
+- Do not initiate live sandbox payment transactions at this stage.
+Browser verification:
+
+1. G1: Public catalog and images.
+2. G2: Login, logout, protected navigation and role enforcement.
+3. G3–G6: Customer consultation, admin scheduling, proposal acceptance and booking creation.
+4. G7 partial: Booking details and reminders without initiating checkout.
+5. G8: Assigned staff jobs, status transitions, image upload and private image retrieval.
+6. G9 partial: Customer gallery, valid photo selection and receipt confirmation using eligible seeded paid fixtures.
+7. G10: Admin reschedule, cancellation and final-file link.
+8. G11: Superadmin account creation and settings updates.
+9. Security: Wrong-role access, expired or invalid JWT, unowned resources, staff3 and customer2 restrictions.
+10. Verify user-facing error handling, refresh behavior and protected URLs.
+Use contract-compliant seeded fixtures and an intentional APP_NOW setting where required. Do not manufacture payment success or modify the database directly to make a browser journey pass.
+Record screenshots and sanitized HTTP evidence for successful and failed checks. Distinguish complete journeys from partial journeys tested using seeded fixtures.
+Report:
+
+- Exact commit and environment.
+- G1–G11 PASS, FAIL, PARTIAL or BLOCKED status.
+- Expected versus observed results.
+- Relevant HTTP responses and browser evidence.
+- Bugs with file references and responsible team member.
+- Remaining requirements for genuine 2C2P sandbox end-to-end testing.
+Do not modify application code, frozen tests, API contracts or other members' files. Do not commit or push. Stop after verification.
+```
+
+### Stage 8C.1 — SMTP Mailpit and persistence verification
+
+```text
+Perform PA4 Stage 8C.1: real SMTP Mailpit integration and database persistence verification.
+
+Continue from the Stage 8B clean-clone environment. Read AGENTS.md, BACKEND.md, docs/api/10-reminders.md, the relevant booking/job/gallery/delivery contracts and the reminder dispatcher implementation.
+
+Use a new isolated PostgreSQL 17 demonstration database, temporary upload storage and a local disposable Mailpit instance. Never send email to external recipients or use the normal project database.
+
+Part A — SMTP reminder verification:
+
+1. Run seed once.
+2. Configure SMTP to use the local Mailpit instance.
+3. Use a deliberate APP_NOW value based on documented reminder eligibility.
+4. Run npm run reminders.
+5. Verify Mailpit receives the expected reminder email containing the booking identifier, appointment time and location.
+6. Verify the reminder is marked SENT with its sent timestamp.
+7. Run the dispatcher again and verify that no duplicate email is sent.
+8. Verify cancelled or suppressed reminders do not send, using contract-compliant API operations and eligible fixtures.
+9. Capture sanitized Mailpit and database evidence.
+Part B — Persistence verification:
+
+1. Start the real Express server and built client.
+2. Perform representative browser/API mutations using legitimate authenticated flows: create a conversation, create or update eligible booking data, update an assigned job, upload a valid preview, save a selection and modify settings.
+3. Record the resulting IDs, statuses, metadata and uploaded file hashes.
+4. Restart Express using the same database and upload directory, without running seed.
+5. Reauthenticate if needed and retrieve the same records.
+6. Verify exact data preservation and private retrieval of the uploaded image after restart.
+7. Confirm sent reminders remain sent and are not dispatched again.
+Do not initiate live gateway payments or manufacture successful payment states.
+
+Known counter and frontend payment integration defects must remain explicitly reported if they affect verification.
+
+Record exact commit, environment, PASS/FAIL results, sanitized HTTP evidence, Mailpit evidence, restart evidence and remaining blockers.
+
+Do not modify application code, tests, contracts or tracked repository files. Do not commit or push. Stop after verification.
+```
+
+### Stage 8C.1 — first-send SMTP completion
+
+```text
+Complete only the missing first-send SMTP verification for Stage 8C.1.
+
+Reuse the existing isolated PostgreSQL container gradstudio-stage8c-pg17-20261221 and Mailpit container gradstudio-stage8c-mailpit-20261221.
+
+Verify the database identity and isolation before proceeding.
+
+1. Find an eligible CONFIRMED seeded booking without an active reminder, preferably GS-1021 if it remains eligible.
+2. Use the existing createReminderForBooking transaction-aware helper to prepare a new PENDING reminder as an explicitly documented integration-test fixture.
+3. If no suitable fixture remains, use a separate disposable seeded database. Do not overwrite previous verification evidence.
+4. Do not change payment or booking status directly, reset a SENT reminder or modify seed.js.
+5. Configure SMTP_HOST=127.0.0.1 and SMTP_PORT=11025 to use the existing local Mailpit instance.
+6. Set APP_NOW to an appropriate time at or after the new reminder's dueAt.
+7. Run npm run reminders and verify:
+
+- Exactly one new email is captured by Mailpit.
+- The email contains the booking ID, appointment time and location.
+- The new reminder becomes SENT with a sent timestamp.
+8. Run the dispatcher again and verify no duplicate email appears.
+9. Capture sanitized evidence and report the results.
+Use the actual SMTP transport, not a mocked mail sender.
+
+Do not run Express, Vite, browser automation, the full test suite or live payment transactions. Do not modify tracked files, commit or push.
+
+Use bounded execution. If a blocker persists, stop and report it rather than retrying indefinitely.
+```
+
+### Stage 8C.2A — genuine 2C2P sandbox preparation
+
+```text
+Prepare Stage 8C.2A: genuine 2C2P sandbox integration verification through the actual GradStudio Payment API.
+
+Preparation only. Do not initiate a payment transaction yet.
+
+- Verify the current main commit and read AGENTS.md, BACKEND.md and docs/api/09-payments.md.
+- Use a separate isolated PostgreSQL 17 demonstration database and temporary upload directory. Preserve previous Stage 8C.1 evidence.
+- Reuse existing disposable infrastructure where safe.
+- Locate the operator's marking.env outside the repository.
+- Verify required sandbox configuration by variable presence only. Never print merchant secrets, JWT secrets or raw credentials.
+- Confirm the gateway is configured exclusively for 2C2P sandbox.
+- Verify the configured return URL and explain the existing frontend POST-return limitation.
+- Seed the isolated demonstration database once.
+- Prepare a legitimate customer booking eligible for deposit payment through documented API operations.
+- Identify the payment creation, pending-payment discovery and verified-result requests required for this booking.
+- Provide exact sanitized Terminal commands for the operator to initiate one sandbox checkout manually.
+- Do not create a payment attempt yet.
+- Avoid foreground blocking commands and indefinite waits.
+Report environment readiness, booking ID, expected server-derived deposit amount, configuration readiness and remaining blockers.
+
+Do not modify application code, tests, contracts or tracked files. No commit or push.
+```
+
+### Stage 8C.2A — configuration readiness continuation
+
+```text
+Resume Stage 8C.2A configuration readiness.
+
+The operator has confirmed that the external marking.env exists and contains all five required 2C2P variables.
+
+- Ask for the exact file path if necessary. Do not search unrelated directories.
+- Verify nonempty required variables without printing their values.
+- Confirm the configured provider and base URL are sandbox-only.
+- Use the existing disposable Stage 8C.2A PostgreSQL container on port 55436 and database gradstudio_stage8c2a_demo_20261221.
+- Reuse the existing Stage 8C.2A temporary upload directory.
+- Explicitly override DATABASE_URL, UPLOAD_DIR, JWT_SECRET and SMTP configuration with isolated test settings.
+- Set APP_NOW to an intentional time before the seeded GS-1022 appointment.
+- Verify database identity, booking ownership, PENDING_DEPOSIT / UNPAID status, 540000 VND deposit, and zero existing payment attempts.
+- Prepare a bounded startup command for real Express on port 3002, preferably bound to loopback.
+- Verify GET /api/catalog returns HTTP 200 from port 3002.
+Do not initiate payment creation or contact the gateway yet.
+
+Do not use the old PostgreSQL instance or existing Express server on port 3001.
+
+Report readiness and exact commands for the operator to start one sandbox checkout.
+
+Do not expose secrets, modify tracked files, commit or push. File directory marking.env: /Users/thaihoang/Downloads/marking.env
+```
+
+### Documentation request
+
+```text
+Complete Hoang's PA4 documentation in brief.md and AI-LOG.md, following the course rubric and AI-LOG template.
+
+Read AGENTS.md, the existing brief.md, AI-LOG.md, relevant API contracts and Git history.
+
+Scope:
+
+- Modify only brief.md and AI-LOG.md.
+- Preserve all existing PA1–PA4 entries and other team members' contributions.
+- Record Hoang's missing PA4 work chronologically.
+- Do not modify application code, tests, contracts, BACKEND.md or SELF_ASSESSMENT_REPORT.md yet.
+For brief.md:
+
+- Append the actual original prompts used for the implementation, regression testing, review and verification stages.
+- Include the backend RED/GREEN stages, reconciliation, checkout discovery, gallery recovery, inquiry handling, final audit, clean-clone, browser integration, Mailpit, persistence and sandbox verification tasks.
+- Retain the original wording and language.
+- If an original prompt cannot be recovered from the available conversation history, report it as missing. Do not invent or paraphrase a prompt while presenting it as original.
+For AI-LOG.md:
+Add dated entries under the existing PA#4 heading using:
+
+- Tool
+- Asked for
+- Kept
+- Changed
+- Rejected
+- By hand
+Use actual Git commits and verification evidence to document:
+
+1. Initial 151-test RED/GREEN backend implementation.
+2. Secure jobs, gallery, delivery and payment settlement.
+3. Stage 7D review findings and reproduced failures.
+4. Reconciliation hold and the 185-test baseline.
+5. Pending payment discovery and the 218-test baseline.
+6. Gallery ambiguous COMMIT recovery and the 233-test baseline.
+7. Inquiry outcome handling and the 312-test baseline.
+8. The incorrect UNAUTHORIZED assertion and its explicitly documented correction to UNAUTHENTICATED.
+9. The later CI database-name guard adjustments. Explain precisely what changed without claiming frozen tests were byte-for-byte unchanged afterward.
+10. PR #28, merged main commit d5dc554, and actual GitHub Actions verification of 312 PASS, 0 FAIL, 0 SKIP.
+11. Clean-clone server and client verification.
+12. Browser integration results: eight complete flows and three partial flows at that verification point.
+13. Actual Mailpit first-send and duplicate-send verification.
+14. Persistence after restart without reseeding.
+15. Genuine GradStudio backend 2C2P sandbox deposit of 540000 VND and balance of 1260000 VND, both verified successfully.
+16. Booking GS-1022 reaching COMPLETED / PAID, with job-1 DONE, one selected photo and an attached test final-file link.
+Distinguish:
+
+- Automated synthetic gateway tests.
+- Real sandbox transactions manually performed by Hoang.
+- AI-generated implementation and verification scripts.
+- Direct operator actions.
+- Outstanding frontend POST-return integration and conversation counter issues.
+Do not claim full frontend sandbox end-to-end completion if it has not been verified.
+
+Do not invent manual work, Tool:none entries, dates, commit hashes, prompts or verification results. Report missing evidence honestly.
+
+Do not reproduce merchant secrets, JWTs, checkout tokens, card details or private environment contents.
+
+Verify the diff, Markdown formatting, Git whitespace and preservation of existing content.
+
+Report appended entries, prompt provenance, commit references and remaining documentation gaps.
+
+Do not commit or push.
+```
+
+## 2026-12-21 — Stage 9A.2 genuine 2C2P sandbox supplement prompt (verbatim)
+
+```text
+Complete PA4 Stage 9A.2: supplement the missing genuine 2C2P sandbox verification evidence.
+
+Modify only AI-LOG.md and, when original prompts are recoverable, brief.md.
+
+The following evidence is supplied by Thái Hoàng from manually executed Terminal commands and browser sandbox interactions guided by ChatGPT on 2026-12-21. It was not independently observed by this Codex session. Attribute it accordingly.
+
+Environment:
+
+- Main commit: d5dc5542365067f8cad429bf2f212fc6b82053d3.
+- Real Express backend on port 3002.
+- Isolated PostgreSQL 17.12 container: gradstudio-stage8c2a-pg17-20261221.
+- Isolated database: gradstudio_stage8c2a_demo_20261221.
+- Booking: GS-1022.
+- Customer: u-customer2.
+- Real 2C2P sandbox hosted checkout, using a test JCB card.
+- No production payments or real funds.
+Deposit verification:
+
+- Initial booking: PENDING_DEPOSIT / UNPAID.
+- Deposit amount: 540000 VND.
+- Payment ID: pay-1.
+- Payment kind: DEPOSIT.
+- Payment status: SUCCEEDED.
+- Recorded provider outcome: SUCCEEDED.
+- Payment Inquiry response code: 0000.
+- Booking became CONFIRMED / DEPOSIT_PAID.
+- Job job-1 was created for u-tuan, kind SHOOT, status ASSIGNED.
+- Reminder rem-1 was created with email_status PENDING and suppressed=false.
+- Hoàng confirmed that replay verification produced the expected result without duplicate settlement effects.
+Gallery and balance verification:
+
+- Staff progressed job-1 to IN_PROGRESS and DONE.
+- A preview was uploaded and the customer saved a selection containing one photo.
+- Express was restarted with the same isolated database and without reseeding.
+- APP_NOW was advanced beyond the scheduled appointment for balance eligibility.
+- Hoàng manually completed the remaining 1260000 VND payment through the 2C2P sandbox and confirmed the expected verification results.
+- Total expected successful sandbox charges: 1800000 VND.
+
+Final delivery:
+
+- Admin attached /assets/graduation.svg as the test final-file link.
+- Customer completed the receive operation.
+- Final SQL evidence supplied by Hoàng:
+
+- GS-1022 status: COMPLETED.
+- GS-1022 payment_status: PAID.
+- final_file_url: /assets/graduation.svg.
+- job-1 status: DONE.
+- selected_photos: 1.
+Important limitations:
+
+- This verifies the backend business lifecycle against real 2C2P sandbox responses.
+- The React frontend POST-return bridge remains unresolved.
+- Backend settlement was triggered through the authenticated result API and fresh Payment Inquiry, not claimed as an automated browser-return integration.
+- The previous 312 automated tests used synthetic signed gateway fixtures.
+- Do not fabricate missing raw gateway responses, screenshots, transcripts, invoice numbers or commit hashes.
+- Do not claim independent Codex observation of operator-reported evidence.
+Documentation requirements:
+
+1. Supplement the previously recorded evidence gap without deleting the historical uncertainty or other members' entries.
+2. Follow the AI-LOG template and correctly distinguish Tool, Asked for, Kept, Changed, Rejected and By hand.
+3. Preserve all existing original prompts.
+4. Append this prompt verbatim to brief.md.
+5. Recover missing Stage 7 original prompts from accessible conversation history only. Explicitly report any remaining gaps.
+6. Do not expose secrets, JWTs, checkout tokens, card details or marking.env contents.
+7. Do not modify application code, tests, contracts, dependencies or self-assessment.
+8. Do not run any new payment transactions or long-running verification.
+9. Perform bounded Markdown and Git checks. If Git is unavailable, report the exact limitation and stop.
+Do not commit or push.
+```
+
