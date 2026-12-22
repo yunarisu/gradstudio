@@ -932,3 +932,10 @@ Perform PA#4 tasks `PA4-23` (final clean-clone verification and S2 security audi
 8. Smoke-test `vite preview` (4173) + Express (3001): `/` HTML, `/api/payments/return` `303` bridge, `conv-1024`/`msg-1` creation, preview upload, `401` after rotating `JWT_SECRET`, and restart-without-reseed persistence.
 9. Audit `AI-LOG.md` (`## PA#3` preserved, standard fields under `## PA#4`, >= 2 verified defect-fix commits) and append this prompt and exact results.
 ```
+
+
+## 2026-12-22 — PA4-25: Final verification, BACKEND.md polish, and SELF_ASSESSMENT_REPORT.md draft (Tài)
+
+```text
+Làm PA-25 cho tôi, chạy lại các test và kiểm tra lại repo để đảm bảo chính xác, báo lại tóm tắt kết quả và nội dung report ở đây để tôi duyệt trước khi commit lên main
+```

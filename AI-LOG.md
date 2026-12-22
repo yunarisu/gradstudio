@@ -667,3 +667,49 @@ Changed:
 Rejected: Claiming live interactive 2C2P hosted checkout browser completion without `marking.env`, modifying `SELF_ASSESSMENT_REPORT.md` before user approval, or fabricating a `Tool: none` entry.
 
 By hand: Verified every cited commit hash (`6e3f599`, `3ef7d78`, `260f9f9`, `08d2a8b`, `67cbe7a`, `77b9e82`, `6345c4d`, `68be405`, `b74845b`) via `git cat-file -t`. Manual note for team before `PA4-25`: if a `Tool: none` entry is still required by the rubric, add one entry describing a manually executed step (e.g., manual browser E2E walkthrough with `marking.env` or final zip verification).
+
+
+### 2026-12-22 — Manual browser verification on `main` (Tài)
+
+Tool: none (manual browser walkthrough, local terminal, Docker PostgreSQL 17 and Mailpit).
+
+Asked for: Manually configure local `server/.env` with 2C2P Sandbox Vietnam (`VND`) demo credentials (`JT08`), switch to `main`, and verify the built web app (`vite preview` on `http://localhost:4173`) against the real Express server (`http://localhost:3001`) before starting `PA4-25`.
+
+Kept: Zero secrets, real `TWO_C2P_SECRET_KEY`, `JWT_SECRET`, card data, or `.env` contents committed to Git or reproduced in this log.
+
+Changed: Configured untracked local `server/.env` (`DATABASE_URL` pointing to `gradstudio_test`, `PAYMENT_RETURN_URL=http://localhost:4173/api/payments/return`, `CORS_ORIGIN=http://localhost:4173`, `SMTP_HOST=127.0.0.1`, `SMTP_PORT=1025`, and 2C2P Sandbox `JT08` credentials) and manually tested the web application on `main` after initially discovering the checkout was still on the older `tasks/pa4-hoang-final-evidence` branch (which reproduced `conv-1`).
+
+Rejected: Using the outdated `tasks/pa4-hoang-final-evidence` branch for final testing, or relying on the dead `developer.2c2p.com/docs/testing-cards` link.
+
+By hand: Executed directly by Nguyễn Phạm Thái Tài (`24120434`) without an assistant modifying application code.
+
+
+### 2026-12-22 — PA4-25: Final repo audit, full test/contract re-run, BACKEND.md & SELF_ASSESSMENT_REPORT.md draft (Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, Docker `postgres:17` (`127.0.0.1:5439`) and `axllent/mailpit` (`127.0.0.1:1026` / `127.0.0.1:8026`), `@biomejs/biome` `2.6.9`, Vite `v8.3.5`, `Docs/pa4/contract-check.mjs`, Git.
+
+Asked for: Prepare `PA4-25` by re-running all tests and repo audits to verify accuracy, updating `BACKEND.md` and drafting `SELF_ASSESSMENT_REPORT.md`, and presenting the summary and report content for user review **before committing to `main`** or creating the submission zip. Verbatim prompt appended to [brief.md](brief.md).
+
+Kept: Zero edits to `server/src/`, `server/test/`, `client/`, `docs/api/`, or `server/.env`. Zero commits, pushes, or zip archives created. Zero secrets printed or committed. User-owned Docker containers/servers untouched.
+
+Changed:
+- **Offline & security audit (`main` at `d84e9cd`):**
+  - `server/package-lock.json`: `hasInstallScript count: 0 []`.
+  - `S2` Git history scan (`git log --all --stat -- server/.env marking.env server/uploads`): empty. No fallback `JWT_SECRET ||` or open `cors()` in `server/src/`; no `.skip`/`.only`/`todo` in `server/test/`; no SQL string concatenation matches in `server/src/`.
+  - `S2` fail-fast without `JWT_SECRET`: exited `1` with `Error: Missing required environment variable: JWT_SECRET`.
+  - `server/`: `npm run format:check` (53 files, exit 0), `npm run lint` (53 files, exit 0).
+  - `client/`: `npm run format:check` (49 files, exit 0), `npm run lint` (53 files, exit 0), `npm run test:ci` (`11 pass, 0 fail`), `npm run build` (`dist/index.html`, `dist/assets/index-2mBi2A2A.css`, `dist/assets/index-DN1UoJDM.js` built in `152ms`).
+- **Live DB, Mailpit `R9`, and 15/15 fresh-seed `contract-check.mjs` (disposable containers cleaned up afterwards):**
+  - `server/` empty-DB `npm test`: `317 pass, 0 fail, 0 cancelled, 0 skipped, 0 todo` (5 suites, `76.4s`).
+  - Idempotent `npm run seed` × 2: both exited `0`; `PNG_COUNT=31`.
+  - `R9` Mailpit (`rem-pa425-1` due for `CONFIRMED` `GS-1021`): run 1 `Processed 1 due reminders (sent: 1, failed: 0).`; run 2 `Processed 0 due reminders (sent: 0, failed: 0).`; Mailpit API `MAILPIT_TOTAL= 1`, subject `[GradStudio] Nhắc lịch hẹn GS-1021`, `HAS_GS1021= true`, `HAS_DATE= true`, `HAS_ROOM= true`.
+  - Per-file fresh-seed `Docs/pa4/contract-check.mjs` (`stop -> seed -> start` before each file; `TWO_C2P_*` read silently from `server/.env` without echoing): **15/15 files, 51/51 examples PASS, 0 FAIL** (`README.md` 0/0, `01` 1/1, `02` 1/1, `03` 5/5, `04` 2/2 [informational slot note], `05` 5/5, `06` 10/10, `07` 4/4, `08` 2/2, `09` **10/10** live against 2C2P Sandbox `JT08`, `10` 1/1, `11` 2/2, `12` 4/4 [informational binary PNG note], `13` 1/1, `14` 3/3).
+- **Docs finalized:**
+  - `BACKEND.md`: Replaced dead `/docs/testing-cards` URL in Section 8 with official 2C2P Sandbox Visa/JCB test card details and OTP `123456`; updated Section 10 to reflect live `09-payments.md` 10/10 pass and clarify manual vs unattended 3DS OTP automation; removed internal team task/stage labels from Section 1.
+  - `SELF_ASSESSMENT_REPORT.md`: Rewritten for PA#4 (all 10 rubric criteria, calibrated honest total **`91 / 100`**), with internal team task/milestone/stage labels removed after review.
+  - `brief.md`: Appended the verbatim `PA4-25` request.
+  - `AI-LOG.md`: Added Tài's `Tool: none` manual testing entry and this `PA4-25` verification entry.
+
+Rejected: Claiming unattended Chromium automation for 2C2P 3DS OTP; including internal team task-plan IDs in lecturer-facing documentation (`SELF_ASSESSMENT_REPORT.md`, `BACKEND.md`); or inflating scores for Criterion 7/8/9/10 where known history gaps exist (`485e771` bundled commit, GitHub handles).
+
+By hand: All checks verified live in this turn. Tài reviewed the report, requested removing internal team task IDs/milestone/stage labels from `SELF_ASSESSMENT_REPORT.md` and `BACKEND.md`, and approved committing on `main`, creating external `marking.env`, and packaging `24120316-24120415-24120434_91.zip`.

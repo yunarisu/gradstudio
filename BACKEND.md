@@ -4,7 +4,7 @@
 
 | Member | Student ID | Primary PA#4 Ownership | Cross-Review |
 | --- | --- | --- | --- |
-| Nguyễn Phạm Thái Tài | 24120434 | Infrastructure, PostgreSQL 17 schema & seed, auth/JWT/CORS/errors, `01-catalog`, `02-auth`, `07-admin-accounts`, `08-settings`, `10-reminders`, CI, `client/` & `client/dist/` updates (`PA4-20`, plus completion of Stage 8B fix, `PA4-21`–`PA4-24` on behalf of the team) | Reviews Phúc |
+| Nguyễn Phạm Thái Tài | 24120434 | Infrastructure, PostgreSQL 17 schema & seed, auth/JWT/CORS/errors, `01-catalog`, `02-auth`, `07-admin-accounts`, `08-settings`, `10-reminders`, CI, `client/` & `client/dist/`, fresh-seed counter fix, full contract verification, and final documentation | Reviews Phúc |
 | Vũ Lê Bá Phúc | 24120415 | Scheduling, booking lifecycle & contracts (`README`, `03-conversations`, `04-availability`, `05-proposals`, `06-bookings`, `13-final-link`), `R1/R2/R3/R7/S4`, `BACKEND.md` | Reviews Hoàng |
 | Thái Hoàng | 24120316 | Payment sandbox (`09-payments`, `marking.env`), upload magic bytes (`upload.js`, `12-gallery`), `11-jobs`, `14-delivery`, `R4/R5/R6/R8/S5`, E2E & clean-clone rehearsal | Reviews Tài |
 
@@ -393,7 +393,10 @@ curl -i -X POST http://localhost:3001/api/bookings/GS-1023/previews \
 - **Sandbox hosts (required for grading network allowlist):**
   - `sandbox-pgw.2c2p.com` (server-to-server `paymentToken` and `paymentInquiry` APIs)
   - `sandbox-pgw-ui.2c2p.com` (browser hosted checkout UI)
-- **Test card / OTP:** Use the official 2C2P Sandbox test JCB card and 3D Secure OTP flow documented on the [2C2P Developer Portal](https://developer.2c2p.com/docs/testing-cards) (real merchant credentials are placed strictly in `marking.env` outside the Git repo and submission zip).
+- **Test card / OTP:** Use the official 2C2P Sandbox test cards documented on `developer.2c2p.com` (the legacy `/docs/testing-cards` URL now redirects/404s by region):
+  - **Visa:** `4111111111111111`, any future expiry (e.g., `12/30`), CVV `123`, 3DS OTP `123456`.
+  - **JCB:** `3562808775869340` (CVV `495`) or `3566111111111113` (CVV `123`), any future expiry (e.g., `12/30`), 3DS OTP `123456`.
+  - Real merchant credentials are placed strictly in `marking.env` outside the Git repo and submission zip (Vietnam VND sandbox demo merchant ID `JT08` configured locally for verification).
 - **How the server confirms payment:**
   1. Server generates a unique random `invoiceNo` (`provider_ref`) per attempt, persists it with the booking/amount in PostgreSQL, and calls `POST https://sandbox-pgw.2c2p.com/payment/4.5/paymentToken` signed with HS256 JWT.
   2. Browser completes hosted checkout and returns to `PAYMENT_RETURN_URL` (`http://localhost:4173/api/payments/return`). Express discards all untrusted return parameters and responds `303 See Other` to `/payments/return`.
@@ -411,5 +414,5 @@ curl -i -X POST http://localhost:3001/api/bookings/GS-1023/previews \
 
 ## 10. Not done
 
-- Live automated `contract-check.mjs` pass on examples 6–10 of `docs/api/09-payments.md` requires `TWO_C2P_MERCHANT_ID` and `TWO_C2P_SECRET_KEY` from `marking.env` (excluded from Git; verified during grading and manual sandbox walkthroughs).
-- Full automated Chromium walkthrough of the external 2C2P hosted checkout + 3DS OTP form with the new `/api/payments/return` bridge requires live `marking.env` credentials and interactive OTP entry by the operator (synthetic gateway tests, bridge tests, and client unit tests all pass offline).
+- **Unattended Chromium automation of 3DS OTP checkout:** All 15/15 contract files (51/51 examples, including `09-payments.md` 10/10 against live 2C2P Sandbox `JT08`) pass fresh-seed `contract-check.mjs`, synthetic gateway/bridge/client tests pass offline (`317/317` server, `11/11` client), and the live 2C2P hosted checkout + `/api/payments/return` flow was exercised manually in the browser on `main`. Because the external 2C2P hosted page requires interactive 3DS OTP entry and `marking.env` credentials excluded from Git, it is not executed by unattended CI/Chromium automation.
+- **Minor informational checker notes:** `04-availability.md` returns the earliest valid alternative slot `12:00–13:00` / `13:00–15:00` (example shows `13:00–14:00` / `14:00–16:00`; both valid after Mai's `08:00–12:00` busy block), and `12-gallery.md:42` prints a non-failing note because the PNG file endpoint returns raw binary image bytes.
