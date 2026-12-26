@@ -728,8 +728,7 @@ Changed:
 - Fast-forwarded local `main` to `origin/main` at `b8103fa` and created `tasks/pa5-phuc-harness`.
 - Added only sections 1, 5, and 7 to `HARNESS.md`: the team/work summary, five PA#3/PA#4 incidents with verified commit and rule references, and the proposed first gate for a future project.
 - Committed `HARNESS.md` separately as `0596b7a` (`docs(pa5): add Phuc harness sections and incident review`).
-- Added this PA#5 entry without rewriting prior log entries.
+- Added this PA#5 entry in the five-field template without rewriting prior log entries.
+- Inspected cited commits with `git show`/`git cat-file`, confirmed the AGENTS history references `e31d8be` and `2b1e509`, and ran `git diff --cached --check` before the HARNESS commit; no application tests were run for this documentation-only task.
 
 Rejected: Applying the old local PA#4 documentation stash over the newer `origin/main` files after Git reported conflicts. The original stash was retained for later review.
-
-By hand: `git fetch origin` updated remote-tracking refs; `git pull --ff-only origin main` fast-forwarded from `aa7eec5` to `b8103fa`. Inspected the cited commits with `git show`/`git cat-file`, confirmed the AGENTS history references `e31d8be` and `2b1e509`, and ran `git diff --cached --check` before the HARNESS commit (no output). No application tests were run for this documentation-only task.
