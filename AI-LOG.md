@@ -713,3 +713,23 @@ Changed:
 Rejected: Claiming unattended Chromium automation for 2C2P 3DS OTP; including internal team task-plan IDs in lecturer-facing documentation (`SELF_ASSESSMENT_REPORT.md`, `BACKEND.md`); or inflating scores for Criterion 7/8/9/10 where known history gaps exist (`485e771` bundled commit, GitHub handles).
 
 By hand: All checks verified live in this turn. Tài reviewed the report, requested removing internal team task IDs/milestone/stage labels from `SELF_ASSESSMENT_REPORT.md` and `BACKEND.md`, and approved committing on `main`, creating external `marking.env`, and packaging `24120316-24120415-24120434_91.zip`.
+
+## PA#5
+
+### 2026-12-26 — Phúc: HARNESS sections 1, 5, and 7
+
+Tool: Codex; Git; Google Drive browser (read-only review of `pa5-team-task.md`).
+
+Asked for: Continue the PA#5 work assigned to Vũ Lê Bá Phúc (24120415): create HARNESS sections 1 (team), 5 (self-review), and 7 (what we would change), after pulling the latest `main` and creating a suitable PA#5 branch. Preserve existing PA#2–PA#4 log entries and keep harness/documentation commits separate.
+
+Kept: Existing PA#2–PA#4 content on the pulled `main`; the PA#5 work of Tài and Hoàng remains assigned to them. Before pulling, two pre-existing local PA#4 documentation edits were saved in a Git stash because they conflicted with newer, fuller `AI-LOG.md` and `BACKEND.md` versions already on `origin/main`. The stash remains available and was not dropped.
+
+Changed:
+- Fast-forwarded local `main` to `origin/main` at `b8103fa` and created `tasks/pa5-phuc-harness`.
+- Added only sections 1, 5, and 7 to `HARNESS.md`: the team/work summary, five PA#3/PA#4 incidents with verified commit and rule references, and the proposed first gate for a future project.
+- Committed `HARNESS.md` separately as `0596b7a` (`docs(pa5): add Phuc harness sections and incident review`).
+- Added this PA#5 entry without rewriting prior log entries.
+
+Rejected: Applying the old local PA#4 documentation stash over the newer `origin/main` files after Git reported conflicts. The original stash was retained for later review.
+
+By hand: `git fetch origin` updated remote-tracking refs; `git pull --ff-only origin main` fast-forwarded from `aa7eec5` to `b8103fa`. Inspected the cited commits with `git show`/`git cat-file`, confirmed the AGENTS history references `e31d8be` and `2b1e509`, and ran `git diff --cached --check` before the HARNESS commit (no output). No application tests were run for this documentation-only task.
