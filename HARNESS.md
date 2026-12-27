@@ -88,7 +88,8 @@ npm run lint
 npm run test:ci
 npm run build            # verifies Vite production bundle into client/dist/
 
-# 3. Server gates (from repo root)
+# 3. Server gates (return to repo root, then enter server/)
+cd ..
 cd server
 npm ci --ignore-scripts
 cp .env.example .env     # set DATABASE_URL to 127.0.0.1:5432/gradstudio_test and JWT_SECRET
