@@ -716,6 +716,22 @@ By hand: All checks verified live in this turn. Tài reviewed the report, reques
 
 ## PA#5
 
+### 2026-12-26 — Phúc: HARNESS sections 1, 5, and 7
+
+Tool: Codex; Git; Google Drive browser (read-only review of `pa5-team-task.md`).
+
+Asked for: Continue the PA#5 work assigned to Vũ Lê Bá Phúc (24120415): create HARNESS sections 1 (team), 5 (self-review), and 7 (what we would change), after pulling the latest `main` and creating a suitable PA#5 branch. Preserve existing PA#2–PA#4 log entries and keep harness/documentation commits separate.
+
+Kept: Existing PA#2–PA#4 content on the pulled `main`; the PA#5 work of Tài and Hoàng remains assigned to them. Before pulling, two pre-existing local PA#4 documentation edits were saved in a Git stash because they conflicted with newer, fuller `AI-LOG.md` and `BACKEND.md` versions already on `origin/main`. The stash remains available and was not dropped.
+
+Changed:
+- Fast-forwarded local `main` to `origin/main` at `b8103fa` and created `tasks/pa5-phuc-harness`.
+- Added only sections 1, 5, and 7 to `HARNESS.md`: the team/work summary, five PA#3/PA#4 incidents with verified commit and rule references, and the proposed first gate for a future project.
+- Committed `HARNESS.md` separately as `0596b7a` (`docs(pa5): add Phuc harness sections and incident review`).
+- Added this PA#5 entry in the five-field template without rewriting prior log entries.
+- Inspected cited commits with `git show`/`git cat-file`, confirmed the AGENTS history references `e31d8be` and `2b1e509`, and ran `git diff --cached --check` before the HARNESS commit; no application tests were run for this documentation-only task.
+
+Rejected: Applying the old local PA#4 documentation stash over the newer `origin/main` files after Git reported conflicts. The original stash was retained for later review.
 ### 2026-12-24 — Server formatter and linter negative controls (Thái Hoàng)
 
 Tool: ChatGPT (task planning) and Codex (local Git worktree, npm, Biome 2.6.9).
