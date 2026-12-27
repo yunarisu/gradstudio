@@ -713,3 +713,89 @@ Changed:
 Rejected: Claiming unattended Chromium automation for 2C2P 3DS OTP; including internal team task-plan IDs in lecturer-facing documentation (`SELF_ASSESSMENT_REPORT.md`, `BACKEND.md`); or inflating scores for Criterion 7/8/9/10 where known history gaps exist (`485e771` bundled commit, GitHub handles).
 
 By hand: All checks verified live in this turn. Tài reviewed the report, requested removing internal team task IDs/milestone/stage labels from `SELF_ASSESSMENT_REPORT.md` and `BACKEND.md`, and approved committing on `main`, creating external `marking.env`, and packaging `24120316-24120415-24120434_91.zip`.
+
+## PA#5
+
+### 2026-12-24 — Server formatter and linter negative controls (Thái Hoàng)
+
+Tool: ChatGPT (task planning) and Codex (local Git worktree, npm, Biome 2.6.9).
+
+Asked for: Demonstrate that the existing server formatting and linting gates reject intentional defects without changing GradStudio's application code or CI configuration.
+
+Kept: The actual scripts in `server/package.json` and `.github/workflows/ci.yml`, the existing Biome rules, and the detached worktree at `b8103fa`. Both baseline gates exited 0.
+
+Changed: Used separate temporary JavaScript probes for each gate. `npm run format:check` rejected the misformatted probe (exit 1); `npm run lint` rejected the unused variable with `lint/correctness/noUnusedVariables` (exit 1). Removed both probes and reran the original commands: both exited 0. Kept the sanitized transcript in [checks/pa5-server-gate-evidence.txt](checks/pa5-server-gate-evidence.txt), committed in `e87f3bf`. The install also reported one high-severity npm audit finding; this exercise did not investigate or fix that dependency advisory.
+
+Rejected: Describing deliberately failing probes as actual historical defects or green final-submission evidence; leaving the probes in the application; weakening or bypassing either gate.
+
+By hand: I requested the isolated checks, supplied the Codex result for review, and committed the evidence. Codex executed the probes and wrote the evidence report; I did not write the probe implementation by hand.
+
+### 2026-12-24 — GitHub Actions screenshots across PA#3 and PA#4 (Thái Hoàng)
+
+Tool: ChatGPT (evidence selection and interpretation); GitHub Actions and macOS screenshot capture (manual).
+
+Asked for: Capture CI history showing genuine failed runs and subsequent successful runs across the previous milestones.
+
+Kept: The original screenshots, including the PA#4 CI #20 failure and #21 successful rerun, and the PA#3 CI #1 failure followed by successful runs.
+
+Changed: The Actions history spanned two pages, so I retained both screenshots instead of forcing them into a single image: [checks/ci-runs.png](checks/ci-runs.png) and [checks/ci-runs-page-2.png](checks/ci-runs-page-2.png). Together with the server negative-control transcript, both images were committed in `e87f3bfb277315d0874634dc9f0d7b6a51e7dfe6`.
+
+Rejected: Relying only on the first page, which would omit PA#3 run #1; treating the intentional local PA#5 probes as GitHub Actions runs.
+
+By hand: I opened the Actions history, captured both pages, supplied both original images to ChatGPT, and made the evidence commit. The assistant helped interpret the runs; it did not fabricate the screenshots.
+
+### 2026-12-25 — HARNESS Section 2: automated gates and integrity review (Thái Hoàng)
+
+Tool: ChatGPT (historical GitHub evidence review and Markdown drafting); local Git for verification.
+
+Asked for: Prepare and review Section 2 of HARNESS.md against the actual gate commands, historical failures, repairs, CI screenshots and local negative-control evidence.
+
+Kept: Separate client/server format, lint and test commands, CI orchestration, and the local API contract checker; references to the observed historical run IDs and commits. The section distinguishes CI failures from local failures and intentional negative controls.
+
+Changed: Clarified the test database guard fix (`5d01f41`), test serialization (`6e3f599`), contract-aligned authentication assertion (`b8a439d`), and the targeted Biome suppressions (`2fde9e9`) rather than treating these changes as skipped checks. Identified the client installation-command mismatch in the audited AGENTS.md for the rules-file owner to address. Updated the draft after checking the evidence commit and its three files.
+
+Rejected: Inventing a historical server lint failure, treating an intentional probe as a historical failure, or claiming a new final-contract-check run when the available result was from PA#4.
+
+By hand: I supplied `git status`, `git log`, `git ls-files` and the server gate transcript for review and sent the Section 2 Markdown draft to Tài for integration. ChatGPT drafted the text. Evidence: `e87f3bf`; the separately prepared Section 2 draft is not itself part of that evidence commit.
+
+### 2026-12-26 — Human-gates evidence and secret-history audit (Thái Hoàng)
+
+Tool: ChatGPT (planning and review); Codex (local Git, Gitleaks 8.30.1 and redacted report).
+
+Asked for: Audit sensitive filenames, Git history, `server/.env.example` and ignore rules; fix the specific ignore gap and reconcile the scanner's coverage before reporting the result.
+
+Kept: The empty required-path audit, non-shallow available Git history, existing environment/upload ignore rules, and the template's blank sensitive fields or placeholders. The initial audit was blocked because Gitleaks was unavailable and `marking.env` was not ignored.
+
+Changed: Added only `marking.env` to the root `.gitignore`; verified both root and nested paths with `git check-ignore --no-index`. The default Gitleaks scan found two redacted historical `generic-api-key` matches. The local contextual review classified both as the same disposable Stage 8C test fixture, not a genuine secret. After the commit-count mismatch was raised, the audit explicitly compared Git reachability with Gitleaks patch processing: 160 reachable commits (36 merges, 124 non-merges); default scan 105; merge-inclusive scan (`--all --diff-merges=separate`) 141, exit 1, the same two matches and no additional findings. The earlier 156/104 counts were retained only as an older snapshot. The report preserves the nonzero exit and states that no genuine or unresolved secret was identified in the reviewed scope.
+
+Rejected: Calling the initial blocked audit a pass, equating the scanner count with all reachable Git objects, suppressing scanner findings, claiming an absolute secret-free certification, or rewriting history to remove synthetic fixtures. No raw credential values were copied into the new evidence.
+
+By hand: I supplied the initial and follow-up Codex reports, requested the scope reconciliation, and committed the ignore control in `e6b9fe4552921025d446ee4af16a9287a762785b` and the [redacted audit report](checks/pa5-secret-audit.txt) in `54c23fdc78a08dafda0e08f5a88f779906aa93e2`. Codex performed the scans and report edits; I did not independently rerun Gitleaks outside that local assisted workflow.
+
+### 2026-12-26 — HARNESS Section 6: human gates (Thái Hoàng)
+
+Tool: ChatGPT (documentation drafting and source review); Codex (local evidence review).
+
+Asked for: Describe GradStudio's human-controlled database operations, publication and merges, real-email dispatch, sandbox payments and secret handling, with named owners and traceable records.
+
+Kept: Actual PA#4 AI-LOG entries and commit/PR references, including Tài's 2026-12-22 `Tool: none` manual browser verification, and the PA#5 secret audit results.
+
+Changed: Documented why a person retains authority over database targets, real recipients, payment environment and interactive authentication, publication, and secret handling. Distinguished the historically documented local Mailpit and sandbox work from real-world effects; added the ignore fix and merge-inclusive scan results. The Section 6 draft is for Tài to integrate, not a claim that HARNESS.md has already been merged.
+
+Rejected: Claiming enforced branch protection or independent proof of all PR approvals without evidence, claiming an independently observed 2C2P checkout, inventing a new `Tool: none` entry, or repeating credential values.
+
+By hand: I provided the local audit and commit output and retained control of the commits and handoff. ChatGPT drafted Section 6; the manual verification recorded in the existing 2026-12-22 entry belongs to Tài, not me. Evidence: `e6b9fe4`, `54c23fd`, and the existing PA#4 AI-LOG entries.
+
+### 2026-12-27 — PA#5 AI-LOG preparation (Thái Hoàng)
+
+Tool: ChatGPT (Markdown drafting, read-only GitHub verification and local file validation).
+
+Asked for: Assemble my PA#5 AI-use entries using the lecturer's CSC13008 template and preserve the team's earlier AI-LOG entries.
+
+Kept: The entire existing AI-LOG.md from the task branch, identical to main at the time of the read (original Git blob `c113280f6ddb14745c7a8bdde445e479a3075ff7`), the existing `Tool: none` entry, and the three actual evidence commits `e87f3bf`, `e6b9fe4` and `54c23fd`.
+
+Changed: Appended only this PA#5 section using the six fields in the template. Cross-checked commit authors, dates, file names, the redacted audit, negative-control evidence and my Section 2/6 drafts; distinguished the evidence commits from the separate Markdown drafts and the work still awaiting team integration.
+
+Rejected: Rewriting or deleting earlier milestones, attributing other members' work to me, inventing a commit for this log before it is made, or claiming final green CI/clean-clone, cross-review or self-assessment work that has not been verified.
+
+By hand: I supplied the lecturer's template and the previous terminal results, and specified that Tài owns the self-assessment report. ChatGPT drafted and validated this append-only version. Human review and the separate AI-LOG commit remain to be done at the time of drafting.
