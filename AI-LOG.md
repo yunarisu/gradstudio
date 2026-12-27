@@ -716,22 +716,6 @@ By hand: All checks verified live in this turn. Tài reviewed the report, reques
 
 ## PA#5
 
-### 2026-12-26 — Phúc: HARNESS sections 1, 5, and 7
-
-Tool: Codex; Git; Google Drive browser (read-only review of `pa5-team-task.md`).
-
-Asked for: Continue the PA#5 work assigned to Vũ Lê Bá Phúc (24120415): create HARNESS sections 1 (team), 5 (self-review), and 7 (what we would change), after pulling the latest `main` and creating a suitable PA#5 branch. Preserve existing PA#2–PA#4 log entries and keep harness/documentation commits separate.
-
-Kept: Existing PA#2–PA#4 content on the pulled `main`; the PA#5 work of Tài and Hoàng remains assigned to them. Before pulling, two pre-existing local PA#4 documentation edits were saved in a Git stash because they conflicted with newer, fuller `AI-LOG.md` and `BACKEND.md` versions already on `origin/main`. The stash remains available and was not dropped.
-
-Changed:
-- Fast-forwarded local `main` to `origin/main` at `b8103fa` and created `tasks/pa5-phuc-harness`.
-- Added only sections 1, 5, and 7 to `HARNESS.md`: the team/work summary, five PA#3/PA#4 incidents with verified commit and rule references, and the proposed first gate for a future project.
-- Committed `HARNESS.md` separately as `0596b7a` (`docs(pa5): add Phuc harness sections and incident review`).
-- Added this PA#5 entry in the five-field template without rewriting prior log entries.
-- Inspected cited commits with `git show`/`git cat-file`, confirmed the AGENTS history references `e31d8be` and `2b1e509`, and ran `git diff --cached --check` before the HARNESS commit; no application tests were run for this documentation-only task.
-
-Rejected: Applying the old local PA#4 documentation stash over the newer `origin/main` files after Git reported conflicts. The original stash was retained for later review.
 ### 2026-12-24 — Server formatter and linter negative controls (Thái Hoàng)
 
 Tool: ChatGPT (task planning) and Codex (local Git worktree, npm, Biome 2.6.9).
@@ -802,6 +786,23 @@ Rejected: Claiming enforced branch protection or independent proof of all PR app
 
 By hand: I provided the local audit and commit output and retained control of the commits and handoff. ChatGPT drafted Section 6; the manual verification recorded in the existing 2026-12-22 entry belongs to Tài, not me. Evidence: `e6b9fe4`, `54c23fd`, and the existing PA#4 AI-LOG entries.
 
+### 2026-12-26 — Phúc: HARNESS sections 1, 5, and 7
+
+Tool: Codex; Git; Google Drive browser (read-only review of `pa5-team-task.md`).
+
+Asked for: Continue the PA#5 work assigned to Vũ Lê Bá Phúc (24120415): create HARNESS sections 1 (team), 5 (self-review), and 7 (what we would change), after pulling the latest `main` and creating a suitable PA#5 branch. Preserve existing PA#2–PA#4 log entries and keep harness/documentation commits separate.
+
+Kept: Existing PA#2–PA#4 content on the pulled `main`; the PA#5 work of Tài and Hoàng remains assigned to them. Before pulling, two pre-existing local PA#4 documentation edits were saved in a Git stash because they conflicted with newer, fuller `AI-LOG.md` and `BACKEND.md` versions already on `origin/main`. The stash remains available and was not dropped.
+
+Changed:
+- Fast-forwarded local `main` to `origin/main` at `b8103fa` and created `tasks/pa5-phuc-harness`.
+- Added only sections 1, 5, and 7 to `HARNESS.md`: the team/work summary, five PA#3/PA#4 incidents with verified commit and rule references, and the proposed first gate for a future project.
+- Committed `HARNESS.md` separately as `0596b7a` (`docs(pa5): add Phuc harness sections and incident review`).
+- Added this PA#5 entry in the five-field template without rewriting prior log entries.
+- Inspected cited commits with `git show`/`git cat-file`, confirmed the AGENTS history references `e31d8be` and `2b1e509`, and ran `git diff --cached --check` before the HARNESS commit; no application tests were run for this documentation-only task.
+
+Rejected: Applying the old local PA#4 documentation stash over the newer `origin/main` files after Git reported conflicts. The original stash was retained for later review.
+
 ### 2026-12-27 — PA#5 AI-LOG preparation (Thái Hoàng)
 
 Tool: ChatGPT (Markdown drafting, read-only GitHub verification and local file validation).
@@ -815,3 +816,22 @@ Changed: Appended only this PA#5 section using the six fields in the template. C
 Rejected: Rewriting or deleting earlier milestones, attributing other members' work to me, inventing a commit for this log before it is made, or claiming final green CI/clean-clone, cross-review or self-assessment work that has not been verified.
 
 By hand: I supplied the lecturer's template and the previous terminal results, and specified that Tài owns the self-assessment report. ChatGPT drafted and validated this append-only version. Human review and the separate AI-LOG commit remain to be done at the time of drafting.
+
+### 2026-12-27 — PA#5 rules sync, HARNESS assembly, clean-clone gates, and self-assessment (Nguyễn Phạm Thái Tài)
+
+Tool: Antigravity; Node.js `v26.13.1`, npm `11.20.0`, Docker `postgres:17`, Git, Python 3.
+
+Asked for: On branch `tasks/pa5-tai-harness` (from `main` at `e81fddf` after merging PR #30 and PR #31), update `AGENTS.md`, assemble and polish all seven sections of `HARNESS.md`, run a clean-clone gate rehearsal into `checks/gates-final.txt`, replace `SELF_ASSESSMENT_REPORT.md` with the PA#5 self-assessment, and clean up `## PA#5` ordering/formatting in `AI-LOG.md` without modifying PA#2–PA#4 or committing/pushing automatically.
+
+Kept: Lines 1–715 of `AI-LOG.md` (PA#2–PA#4) byte-for-byte identical to `b8103fa:AI-LOG.md`; the exact wording and attribution of Thái Hoàng's and Vũ Lê Bá Phúc's existing PA#5 entries; and all application source code, database schema, seed data, tests, API contracts, and `.github/workflows/ci.yml` untouched.
+
+Changed:
+- `AGENTS.md`: Updated title and added `HARNESS.md` to English docs; synchronized `client/` install command from `npm ci --ignore-scripts` to `npm ci` (matching `.github/workflows/ci.yml` and `AI-LOG.md`, 2026-12-19); added concise rules traced to `260f9f9` (`id_counters` keys matching `INITIAL_COUNTERS`), `6e3f599` (sequential `--test-concurrency=1`), and `5d01f41` (test DB guards allowing localhost/disposable names including CI's `gradstudio_test`).
+- `HARNESS.md`: Assembled all seven sections (1–7), combining Phúc's Sections 1, 5, and 7, Hoàng's Sections 2 and 6 drafts, and newly written Sections 3 and 4 (built from `git log --follow -p -- AGENTS.md`). Cleaned outdated pre-integration notes, removed references to external team planning docs and internal task/stage labels, switched Section 7 to team voice ("we"), updated cross-references between Sections 2, 4, and 5, and corrected Section 6 so it reports the current repository state (`142` reachable commits at `e81fddf`) separately from Hoàng's broader local Gitleaks snapshot (`checks/pa5-secret-audit.txt`) without citing unreachable commit hashes.
+- `checks/gates-final.txt`: Recorded verbatim outputs from a fresh clone (`/tmp/gradstudio-pa5-clean-check`, removed after verification) with disposable Docker PostgreSQL 17 (`gradstudio_test`, stopped and removed after verification): `client/` `npm ci` (exit 0), `format:check` (49 files, exit 0), `lint` (53 files, exit 0), `test:ci` (11/11 pass, exit 0), `build` (62 modules, 149 ms, exit 0); `server/` `npm ci --ignore-scripts` (exit 0), `format:check` (53 files, exit 0), `lint` (53 files, exit 0), and `set -a && . ./.env && set +a && npm test` (317/317 pass, 0 fail, 0 skipped, 77.8 s, exit 0). Also documented the sensitive-path history check, `git check-ignore` results, and tracked-file verification.
+- `SELF_ASSESSMENT_REPORT.md`: Replaced PA#4's report with a PA#5 six-criterion self-assessment (93/100 claimed, pending team review) with concrete repository evidence and honest limitations.
+- `AI-LOG.md` (`## PA#5` only): Restored the missing blank line after Phúc's 2026-12-26 entry, reordered existing `## PA#5` entries chronologically (`2026-12-24` → `2026-12-25` → `2026-12-26` → `2026-12-27`) without altering any teammate's wording, and appended this entry.
+
+Rejected: Editing lines 1–715 of `AI-LOG.md`; inventing a `By hand:` line for Phúc's `8bbac65` entry or a hash for the uncommitted PA#5 `AGENTS.md` commit; citing two local-only commit hashes from Hoàng's draft that do not exist in this repository (`e81fddf`); altering test files to load `dotenv` during PA#5; claiming an offline PA#5 re-run of live 2C2P sandbox `09-payments.md` contract checks; or committing/pushing/tagging before review.
+
+By hand: Verified `git status`, `git log --follow -p -- AGENTS.md`, and cited commit hashes against Git; discovered during the clean-clone run that five payment/gallery test files read `process.env.DATABASE_URL` before `dotenv` runs, so documented the shell export step in `HARNESS.md` Section 3 and `checks/gates-final.txt`; ran the clean-clone gates against Docker PostgreSQL 17 and cleaned up the temporary clone and container. Human review, team score approval, separate commits, green CI check, `git tag final`, and zip packaging remain pending.
