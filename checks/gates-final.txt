@@ -1,0 +1,527 @@
+PA#5 Clean-Clone Gate Rehearsal and Sensitive-Path Audit
+Date: 2026-12-27
+Base commit on tasks/pa5-tai-harness: e81fddf51a1779cd2f1ae6ef7d8b4c3824d48f69 (main after PR #30 and PR #31)
+Note: Local working-tree AGENTS.md updates were copied into the clean clone before running checks; no application source code, schema, seed, test, API contract, or CI workflow files changed since b8103fa.
+
+Environment
+-----------
+Clean clone path: /tmp/gradstudio-pa5-clean-check (removed after verification)
+Node.js: v26.13.1
+npm: 11.20.0
+PostgreSQL: 17.12 (disposable Docker container gradstudio-pa5-test-pg, database gradstudio_test, stopped and removed after verification)
+Network note: client npm ci and server npm ci --ignore-scripts ran with --offline using the local npm cache; exact scripts match Section 3 and .github/workflows/ci.yml.
+Server test env: copied server/.env.example to server/.env and configured local disposable values only (DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/gradstudio_test, non-production test JWT_SECRET placeholder, CORS_ORIGIN=http://localhost:4173, UPLOAD_DIR=./uploads, APP_NOW=2026-10-25T12:00:00+07:00, SMTP_HOST=127.0.0.1, SMTP_PORT=1025, MAIL_FROM=no-reply@gradstudio.test; 2C2P merchant/secret fields left blank). No real secrets were used or recorded.
+
+========================================================================
+1. CLIENT GATES (working directory: /tmp/gradstudio-pa5-clean-check/client)
+========================================================================
+
+Command: npm ci
+(executed with --offline using local npm cache)
+Output:
+added 24 packages, and audited 25 packages in 879ms
+
+10 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit code: 0
+
+Command: npm run format:check
+Output:
+> gradstudio-client@0.1.0 format:check
+> biome format .
+
+Checked 49 files in 11ms. No fixes applied.
+Exit code: 0
+
+Command: npm run lint
+Output:
+> gradstudio-client@0.1.0 lint
+> biome lint --error-on-warnings .
+
+Checked 53 files in 20ms. No fixes applied.
+Exit code: 0
+
+Command: npm run test:ci
+Output:
+> gradstudio-client@0.1.0 test:ci
+> node --test tests/client.test.mjs
+
+✔ authenticated writes send Bearer token and JSON and return API data (26.919517ms)
+✔ public reads default to GET without authentication or a JSON body (0.387379ms)
+✔ validation failures preserve HTTP status, error code, message and field feedback (0.905737ms)
+✔ authentication failures retain 401 and UNAUTHENTICATED for session handling (0.774707ms)
+✔ non-JSON HTTP failures retain status with a fallback API error (0.914774ms)
+✔ network failures become NETWORK_ERROR with status zero (0.308244ms)
+✔ cancelled requests preserve the abort error instead of reporting a network failure (0.314745ms)
+✔ successful HTTP responses with malformed JSON are rejected as INVALID_RESPONSE (0.381347ms)
+✔ successful HTTP responses with null payload are rejected as INVALID_RESPONSE (1.113758ms)
+✔ non-API destinations are rejected before any token can be sent (0.271827ms)
+✔ checkoutDestination allows local mock checkout and trusted 2C2P sandbox HTTPS URLs only (0.349779ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.459306
+Exit code: 0
+
+Command: npm run build
+Output:
+> gradstudio-client@0.1.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+✓ 62 modules transformed.
+rendering chunks (1)...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:   0.43 kB
+dist/assets/index-2mBi2A2A.css   13.42 kB │ gzip:   3.28 kB
+dist/assets/index-DN1UoJDM.js   357.77 kB │ gzip: 105.64 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/react-router/dist/development/index.mjs" may not be preserved when bundling.
+    ╭─[ node_modules/react-router/dist/development/index.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────
+    │       ╰──────── module level directive may not be preserved
+    │
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use client" in "node_modules/react-router/dist/development/dom-export.mjs" may not be preserved when bundling.
+    ╭─[ node_modules/react-router/dist/development/dom-export.mjs:11:1 ]
+    │
+ 11 │ "use client";
+    │ ──────┬──────
+    │       ╰──────── module level directive may not be preserved
+    │
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 149ms
+Exit code: 0
+
+========================================================================
+2. SERVER GATES (working directory: /tmp/gradstudio-pa5-clean-check/server)
+========================================================================
+
+Command: npm ci --ignore-scripts
+(executed with --offline using local npm cache)
+Output:
+added 106 packages, and audited 107 packages in 939ms
+
+35 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+Exit code: 0
+
+Command: npm run format:check
+Output:
+> gradstudio-server@0.1.0 format:check
+> biome format .
+
+Checked 53 files in 16ms. No fixes applied.
+Exit code: 0
+
+Command: npm run lint
+Output:
+> gradstudio-server@0.1.0 lint
+> biome lint --error-on-warnings .
+
+Checked 53 files in 26ms. No fixes applied.
+Exit code: 0
+
+Initial observation (before exporting .env into shell):
+Running `npm test` with only `server/.env` present (without exporting variables into the shell environment) exited 1 because five payment/gallery test files read `process.env.DATABASE_URL` at module load before `dotenv` runs inside `src/config/env.js`, throwing `TypeError: Invalid URL` (`input: 'undefined'`). GitHub Actions CI passes because `.github/workflows/ci.yml` injects `DATABASE_URL` and the other test variables directly into the job environment. Exporting `server/.env` first (`set -a && . ./.env && set +a && npm test`) fixes this cleanly locally and is documented in HARNESS.md Section 3.
+
+Command: set -a && . ./.env && set +a && npm test
+Output:
+> gradstudio-server@0.1.0 test
+> node --test --test-concurrency=1 "test/*.test.js"
+
+▶ PA#4 Auth, Security, Catalog, Admin Accounts, Settings & Reminders (S1-S4, R9)
+  ✔ S1: SQL/NoSQL injection, malformed JSON, and unknown fields never return 500 or leak stack traces (145.861064ms)
+  ✔ S2: server fails fast on startup when JWT_SECRET or DATABASE_URL is missing (207.9797ms)
+  ✔ S3: CORS rejects untrusted origins without wildcard or reflection and allows configured origin (91.981301ms)
+  ✔ 01-catalog & 02-auth: public catalog works; login returns HS256 JWT <= 24h and identical 401 errors (146.613291ms)
+  ✔ S4: rejects missing, wrong-secret, alg:none, expired, and tampered JWTs with 401 (96.445849ms)
+  ✔ 07-admin-accounts & 08-settings: superadmin-only access, forced admin role, duplicate email 409, and settings validation (295.979708ms)
+  ✔ 10-reminders & S4: customer only sees own non-suppressed reminders sorted by dueAt ASC; non-customers get 403 (113.815647ms)
+  ✔ R9: send-reminders dispatches due CONFIRMED reminders via SMTP once and skips future, cancelled, or suppressed rows (348.416131ms)
+✔ PA#4 Auth, Security, Catalog, Admin Accounts, Settings & Reminders (S1-S4, R9) (1544.431521ms)
+Confirmed disposable commit-recovery targets: gradstudio_test 17.12 (Debian 17.12-1.pgdg13+1) /tmp/gradstudio-gallery-commit-red-vRCjvx
+✔ normal upload commits the public DTO, UUID key and exact bytes without touching existing files (227.236593ms)
+✔ definite insert-failure removes only the newly created file and preserves existing previews (120.062787ms)
+✔ definite rollback removes only the newly created file and preserves existing previews (116.209727ms)
+Real COMMIT independently observed before injected acknowledgement loss: preview-1 aa9a4e1f-6a6d-4407-b404-7b0fff1cd356.png
+✔ lost-commit: genuine committed preview retains its file after acknowledgement loss (119.778326ms)
+Real COMMIT independently observed before injected acknowledgement loss: preview-1 4e7ad34c-cba7-4ccb-8a6f-5788f358d522.png
+✔ lost-commit-unavailable: genuine committed preview retains its file after acknowledgement loss (122.182574ms)
+✔ private retrieval after a real committed upload with lost acknowledgement returns MIME and exact bytes (123.433283ms)
+Unresolved transaction absent to witness, then genuinely committed: preview-1 50be31fd-c24d-4083-8c07-9acbf916e503.png
+✔ unresolved: absence in another session cannot justify deletion before the original transaction resolves (127.675674ms)
+Unresolved transaction absent to witness, then genuinely committed: preview-1 e15bbdf6-3dd6-4b0c-801f-38d56fb7f5a6.png
+✔ unresolved-unavailable: absence in another session cannot justify deletion before the original transaction resolves (124.554624ms)
+✔ concurrent uploads isolate definite rollback cleanup from successful upload files (148.999897ms)
+✔ concurrent lost acknowledgement and successful upload preserve both committed files independently (141.898035ms)
+✔ missing authentication cannot persist or remove any preview or file (108.654164ms)
+✔ customer upload cannot persist or remove any preview or file (111.614541ms)
+✔ unassigned staff cannot persist or remove any preview or file (115.954932ms)
+✔ HTML disguised as PNG cannot persist or remove any preview or file (117.365481ms)
+✔ MIME mismatch cannot persist or remove any preview or file (112.681302ms)
+▶ Zero-trust /api/payments/return redirect bridge
+  ✔ POST /api/payments/return discards form-urlencoded payload and redirects 303 to /payments/return (73.780773ms)
+  ✔ POST /api/payments/return discards JSON payload and redirects 303 to /payments/return (22.159702ms)
+  ✔ GET /api/payments/return redirects 303 to /payments/return without echoing query params (16.74176ms)
+  ✔ GET /api/payments/missing-payment still requires auth (401) and returns 404 when authenticated (33.473771ms)
+✔ Zero-trust /api/payments/return redirect bridge (151.206595ms)
+Confirmed disposable recovery fixture targets: gradstudio_test 17.12 (Debian 17.12-1.pgdg13+1) /tmp/gradstudio-checkout-recovery-red-juuSaN
+✔ lost successful creation response: recover by booking/kind without knowing payment ID (203.860606ms)
+✔ network: retain the durable pending invoice and discover it without another checkout (105.832563ms)
+✔ timeout: retain the durable pending invoice and discover it without another checkout (10112.575383ms)
+✔ database failure after gateway checkout creation retains original invoice for discovery (140.128582ms)
+✔ BALANCE discovery returns only the requested charge and preserves existing retrieval envelope (186.3686ms)
+✔ no matching DEPOSIT pending attempt returns the exact all-null response (101.712488ms)
+✔ no matching BALANCE pending attempt returns the exact all-null response (97.989336ms)
+✔ terminal 0000 attempt is excluded from pending discovery (133.645971ms)
+✔ terminal 4051 attempt is excluded from pending discovery (129.256942ms)
+✔ terminal 0003 attempt is excluded from pending discovery (127.000554ms)
+✔ stored URL null is never exposed or recreated (119.561463ms)
+✔ stored URL "" is never exposed or recreated (118.623748ms)
+✔ stored URL "https://attacker.test/token" is never exposed or recreated (136.649767ms)
+✔ stored URL "http://sandbox-pgw-ui.2c2p.com/payment/4.5/#/token/x" is never exposed or recreated (118.182652ms)
+✔ stored URL "../../index.js" is never exposed or recreated (123.638573ms)
+✔ stored URL "https://sandbox-pgw-ui.2c2p.com/payment/4.5/#/token/synthetic-recovery" is never exposed or recreated (115.334511ms)
+✔ changed booking eligibility does not hide an outstanding pending invoice (110.587385ms)
+✔ concurrent discovery returns the same pending invoice without records, counter, storage or gateway changes (126.323806ms)
+✔ discovery rejects unauthenticated without gateway calls or mutation (112.736708ms)
+✔ discovery rejects staff without gateway calls or mutation (109.44202ms)
+✔ discovery rejects admin without gateway calls or mutation (106.3923ms)
+✔ discovery rejects superadmin without gateway calls or mutation (108.102529ms)
+✔ discovery rejects foreign booking without gateway calls or mutation (106.755215ms)
+✔ discovery rejects missing booking without gateway calls or mutation (104.993973ms)
+✔ discovery rejects missing kind without gateway calls or mutation (107.075521ms)
+✔ discovery rejects empty kind without gateway calls or mutation (102.145311ms)
+✔ discovery rejects invalid kind without gateway calls or mutation (103.665021ms)
+✔ discovery rejects lowercase kind without gateway calls or mutation (102.742223ms)
+✔ discovery rejects repeated kind without gateway calls or mutation (102.698984ms)
+✔ discovery rejects unknown query without gateway calls or mutation (105.349833ms)
+✔ discovery cannot expose terminal held funds or bypass the reconciliation creation guard (136.006852ms)
+✔ recovered correlation uses fresh signed inquiry 2002, never discovery as payment proof (112.453951ms)
+✔ recovered correlation uses fresh signed inquiry 0000, never discovery as payment proof (119.195816ms)
+Confirmed disposable fixtures: database=gradstudio_test; UPLOAD_DIR=/tmp/gradstudio-http-red-8ejTvY
+▶ Hoang HTTP red contracts: jobs, payments, gallery and delivery
+  ✔ Fixture preflight: real PostgreSQL rows and real gateway adapter use signed synthetic transport (384.84646ms)
+  ✔ Jobs: list only assigned active jobs in start-time order (295.763667ms)
+  ✔ Jobs: forward transitions and idempotent repeats persist (305.541767ms)
+  ✔ Jobs: invalid status rejected without mutation (271.291734ms)
+  ✔ Jobs: backwards transition rejected (266.93275ms)
+  ✔ Jobs: staff3 has no visibility or assignment through capability alone (268.961061ms)
+  ✔ R4: owned pending deposit creates server-derived amount and persisted unique invoice (291.731521ms)
+  ✔ R4: concurrent creation permits one pending charge only (338.150628ms)
+  ✔ R4: verified deposit confirms booking and creates each segment job plus one reminder (477.873391ms)
+  ✔ R4/R8: concurrent results and owner replay preserve exact payment, job and reminder rows (963.565358ms)
+  ✔ R4: recheck availability after checkout; overlapping confirmed booking prevents confirmation (400.14331ms)
+  ✔ R4: concurrent settlement of overlapping pending bookings confirms at most one (380.592331ms)
+  ✔ R4/R8: verified funds cannot settle cancelled booking (282.897ms)
+  ✔ R4/R8: verified funds cannot settle changed outstanding amount (276.707176ms)
+  ✔ R8: missing correlation token cannot settle (268.356719ms)
+  ✔ R8: forged correlation token cannot settle (269.70214ms)
+  ✔ R8: mismatched correlation token cannot settle (276.89532ms)
+  ✔ R8: signed success with tampered signature rejected by real adapter (267.090673ms)
+  ✔ R8: signed success with merchant mismatch rejected by real adapter (268.205903ms)
+  ✔ R8: signed success with invoice mismatch rejected by real adapter (270.272294ms)
+  ✔ R8: signed success with currency mismatch rejected by real adapter (273.370322ms)
+  ✔ R8: signed success with amount mismatch rejected by real adapter (278.793334ms)
+  ✔ R8: signed success with missing merchant rejected by real adapter (286.6289ms)
+  ✔ R8: signed success with missing invoice rejected by real adapter (282.967752ms)
+  ✔ R8: signed success with missing currency rejected by real adapter (283.373144ms)
+  ✔ R8: signed success with missing amount rejected by real adapter (308.152099ms)
+  ✔ R8: response codes 4005 and 4051 share an idempotent normalized outcome (348.87209ms)
+  ✔ R8: response codes 0003 and 4080 share an idempotent normalized outcome (295.318469ms)
+  ✔ R8: actual signed 2002 placeholder stays pending and creates no business effects (276.187298ms)
+  ✔ R8: verified decline fails payment but leaves booking unchanged (376.15686ms)
+  ✔ R8: verified cancellation fails payment but leaves booking unchanged (301.605112ms)
+  ✔ R8: forged replay cannot bypass verification of an already settled payment (280.808654ms)
+  ✔ R8: unsigned client field amount rejected (267.749441ms)
+  ✔ R8: unsigned client field status rejected (279.255031ms)
+  ✔ R8: unsigned client field respCode rejected (276.491676ms)
+  ✔ R5: owner saves 1 distinct booking-owned previews (274.697603ms)
+  ✔ R5: owner saves 30 distinct booking-owned previews (272.034582ms)
+  ✔ R5: empty selection rejected without replacing previous selection (274.329761ms)
+  ✔ R5: 31 previews selection rejected without replacing previous selection (274.479996ms)
+  ✔ R5: duplicates selection rejected without replacing previous selection (287.96021ms)
+  ✔ R5: foreign selection rejected without replacing previous selection (288.330858ms)
+  ✔ R5: selection forbidden when balance pending (299.246528ms)
+  ✔ R5: selection forbidden when fully paid (287.93858ms)
+  ✔ R5: selection forbidden when pending deposit (288.23322ms)
+  ✔ R5: selection forbidden when cancelled (293.564093ms)
+  ✔ R5: selection forbidden when completed (288.275297ms)
+  ✔ R6: balance disallowed with shoot not finished (292.520384ms)
+  ✔ R6: balance disallowed with no saved selection (274.417192ms)
+  ✔ R6: completed shoot and selection permit server-derived balance attempt (300.359788ms)
+  ✔ R6/R8: verified concurrent balance settlement and replay mark PAID without new jobs or reminders (306.856325ms)
+  ✔ R6: delivery rejected when unconfirmed (277.166854ms)
+  ✔ R6: delivery rejected when unpaid (274.585181ms)
+  ✔ R6: delivery rejected when no final URL (278.106243ms)
+  ✔ R6: owner receive completes linked booking and conversation; concurrent replay is safe (354.428313ms)
+  ✔ S4: missing token gets 401: POST /api/bookings/GS-deposit/payments (279.350179ms)
+  ✔ S4: wrong role gets 403: POST /api/bookings/GS-deposit/payments (280.829096ms)
+  ✔ S4: missing token gets 401: GET /api/payments/pay-fixture (287.72376ms)
+  ✔ S4: wrong role gets 403: GET /api/payments/pay-fixture (282.160411ms)
+  ✔ S4: missing token gets 401: POST /api/payments/pay-fixture/result (282.513307ms)
+  ✔ S4: wrong role gets 403: POST /api/payments/pay-fixture/result (281.601139ms)
+  ✔ S4: missing token gets 401: GET /api/jobs (282.632857ms)
+  ✔ S4: wrong role gets 403: GET /api/jobs (276.950841ms)
+  ✔ S4: missing token gets 401: PATCH /api/jobs/job-gallery (279.63911ms)
+  ✔ S4: wrong role gets 403: PATCH /api/jobs/job-gallery (283.724795ms)
+  ✔ S4: missing token gets 401: POST /api/bookings/GS-gallery/previews (292.721015ms)
+  ✔ S4: wrong role gets 403: POST /api/bookings/GS-gallery/previews (280.74315ms)
+  ✔ S4: missing token gets 401: GET /api/bookings/GS-gallery/previews (286.676116ms)
+  ✔ S4: wrong role gets 403: GET /api/bookings/GS-gallery/previews (294.458234ms)
+  ✔ S4: missing token gets 401: GET /api/bookings/GS-gallery/previews/preview-1/file (291.816962ms)
+  ✔ S4: wrong role gets 403: GET /api/bookings/GS-gallery/previews/preview-1/file (284.669756ms)
+  ✔ S4: missing token gets 401: PUT /api/bookings/GS-gallery/selection (279.876366ms)
+  ✔ S4: wrong role gets 403: PUT /api/bookings/GS-gallery/selection (284.049251ms)
+  ✔ S4: missing token gets 401: POST /api/bookings/GS-gallery/receive (286.073904ms)
+  ✔ S4: wrong role gets 403: POST /api/bookings/GS-gallery/receive (285.228819ms)
+  ✔ S4: customer2 foreign resource concealed: GET /api/payments/pay-fixture (287.660338ms)
+  ✔ S4: customer2 foreign resource concealed: POST /api/payments/pay-fixture/result (290.05002ms)
+  ✔ S4: customer2 foreign resource concealed: POST /api/bookings/GS-deposit/payments (287.894998ms)
+  ✔ S4: customer2 foreign resource concealed: GET /api/bookings/GS-gallery/previews (290.31197ms)
+  ✔ S4: customer2 foreign resource concealed: GET /api/bookings/GS-gallery/previews/preview-1/file (287.79171ms)
+  ✔ S4: customer2 foreign resource concealed: PUT /api/bookings/GS-gallery/selection (290.369155ms)
+  ✔ S4: customer2 foreign resource concealed: POST /api/bookings/GS-gallery/receive (292.757816ms)
+  ✔ S4: staff3 foreign resource concealed: GET /api/bookings/GS-gallery/previews (334.570267ms)
+  ✔ S4: staff3 foreign resource concealed: GET /api/bookings/GS-gallery/previews/preview-1/file (304.553197ms)
+  ✔ S4: staff3 foreign resource concealed: PATCH /api/jobs/job-gallery (287.147912ms)
+  ✔ S4: staff3 upload rejected before any persistence (272.567166ms)
+  ✔ S4: owner can read a pending payment without triggering settlement (286.688482ms)
+  ✔ S4: a foreign preview cannot be retrieved through an owned booking path (279.179564ms)
+  ✔ S5: PNG upload stored by UUID with matching bytes, metadata and private retrieval (321.530431ms)
+  ✔ S5: JPEG upload stored by UUID with matching bytes, metadata and private retrieval (307.885655ms)
+  ✔ S5: WebP upload stored by UUID with matching bytes, metadata and private retrieval (311.565218ms)
+  ✔ S5: exactly 5 MiB upload stored by UUID with matching bytes, metadata and private retrieval (385.286752ms)
+  ✔ S5: larger than 5 MiB rejected without database rows or orphaned files (302.32383ms)
+  ✔ S5: HTML disguised as PNG rejected without database rows or orphaned files (278.856764ms)
+  ✔ S5: missing file rejected without database rows or orphaned files (275.521142ms)
+  ✔ S5: empty file rejected without database rows or orphaned files (293.321791ms)
+  ✔ S5: MIME mismatch rejected without database rows or orphaned files (287.980198ms)
+  ✔ S5: assigned staff cannot upload to a non-confirmed booking (273.002263ms)
+  ✔ R5: owner gallery lists previews in insertion order and saved selection (286.623756ms)
+  ✔ R8: matching verified success replay performs fresh inquiry and is idempotent (323.374017ms)
+  ✔ R8: signed 2002 replay preserves a settled success without terminal conflict (320.257424ms)
+  ✔ R8: matching verified decline replay performs fresh inquiry and is idempotent (309.642764ms)
+  ✔ R8: signed 2002 replay preserves a settled decline without terminal conflict (338.918858ms)
+  ✔ R8: matching verified cancellation replay performs fresh inquiry and is idempotent (306.67844ms)
+  ✔ R8: signed 2002 replay preserves a settled cancellation without terminal conflict (310.366498ms)
+  ✔ R8: verified terminal contradiction 0000 then 4005 returns 409 without effects (329.912651ms)
+  ✔ R8: verified terminal contradiction 0000 then 0003 returns 409 without effects (292.827158ms)
+  ✔ R8: verified terminal contradiction 4005 then 0000 returns 409 without effects (310.739041ms)
+  ✔ R8: verified terminal contradiction 0003 then 0000 returns 409 without effects (294.624808ms)
+  ✔ R8: verified terminal contradiction 4005 then 0003 returns 409 without effects (292.64769ms)
+  ✔ R8: verified terminal contradiction 0003 then 4005 returns 409 without effects (239.59355ms)
+  ✔ R8: settled replay still rejects invalid signature evidence (102.829271ms)
+  ✔ R8: settled replay still rejects invalid merchant evidence (104.243959ms)
+  ✔ R8: settled replay still rejects invalid invoice evidence (109.527617ms)
+  ✔ R8: settled replay still rejects invalid currency evidence (104.384396ms)
+  ✔ R8: settled replay still rejects invalid amount evidence (108.555888ms)
+  ✔ S4/R8: unauthenticated cannot replay Linh's settled invoice (111.31156ms)
+  ✔ S4/R8: tuan cannot replay Linh's settled invoice (106.515386ms)
+  ✔ S4/R8: customer2 cannot replay Linh's settled invoice (110.566498ms)
+  ✔ R8: inconclusive 2002 can later settle from verified success with the same correlation value (119.951739ms)
+  ✔ R4: settlement independently rechecks overlapping staff (119.254804ms)
+  ✔ R4: settlement independently rechecks overlapping room (113.816303ms)
+  ✔ R4: changed server price determines deposit; client cannot supply amount (95.735993ms)
+  ✔ R4: duplicate pending deposit rejected without another checkout or invoice (91.319342ms)
+  ✔ R4/R8: verified failed attempt allows a new attempt with a distinct persisted invoice (150.179406ms)
+  ✔ R4: deposit not allowed for CONFIRMED/DEPOSIT_PAID (81.260818ms)
+  ✔ R4: deposit not allowed for CANCELLED/UNPAID (80.25025ms)
+  ✔ R4: deposit not allowed for COMPLETED/PAID (80.748472ms)
+  ✔ R5: saving a new selection replaces old IDs and preserves requested order (81.329333ms)
+  ✔ R5: unknown preview selection rejected without losing the saved selection (85.722432ms)
+  ✔ R6: balance settlement rechecks shoot moved into future (89.118195ms)
+  ✔ R6: balance settlement rechecks selection removed (86.560285ms)
+  ✔ R6: receive and replay work without a linked conversation (89.411432ms)
+  ✔ S4: missing resource returns 404: GET /api/payments/missing-payment (80.831974ms)
+  ✔ S4: missing resource returns 404: POST /api/payments/missing-payment/result (80.41984ms)
+  ✔ S4: missing resource returns 404: GET /api/bookings/GS-gallery/previews/missing-preview/file (84.916738ms)
+  ✔ S4: assigned staff can list the gallery with an empty selection (88.767043ms)
+  ✔ S5: wrong multipart field rejected with no file changes or other business effects (97.594133ms)
+  ✔ S5: multiple files rejected with no file changes or other business effects (87.002464ms)
+  ✔ S5: unsupported MIME rejected with no file changes or other business effects (84.890299ms)
+✔ Hoang HTTP red contracts: jobs, payments, gallery and delivery (36111.424377ms)
+Confirmed disposable inquiry fixture targets: gradstudio_test 17.12 (Debian 17.12-1.pgdg13+1) /tmp/gradstudio-inquiry-outcomes-red-loUkQn
+✔ PENDING 0001 preserves pending attempt, full evidence and all business state (146.19202ms)
+✔ PENDING 0001 preserves succeeded attempt, full evidence and all business state (83.241312ms)
+✔ PENDING 0001 preserves declined attempt, full evidence and all business state (65.628277ms)
+✔ PENDING 0001 preserves cancelled attempt, full evidence and all business state (67.784392ms)
+✔ PENDING 0001 preserves held attempt, full evidence and all business state (70.050518ms)
+✔ PENDING 2001 preserves pending attempt, full evidence and all business state (59.641634ms)
+✔ PENDING 2001 preserves succeeded attempt, full evidence and all business state (75.349543ms)
+✔ PENDING 2001 preserves declined attempt, full evidence and all business state (60.737107ms)
+✔ PENDING 2001 preserves cancelled attempt, full evidence and all business state (61.329571ms)
+✔ PENDING 2001 preserves held attempt, full evidence and all business state (63.308663ms)
+✔ UNCONFIRMED 2002 preserves pending attempt, full evidence and all business state (56.727962ms)
+✔ UNCONFIRMED 2002 preserves succeeded attempt, full evidence and all business state (62.633648ms)
+✔ UNCONFIRMED 2002 preserves declined attempt, full evidence and all business state (60.582515ms)
+✔ UNCONFIRMED 2002 preserves cancelled attempt, full evidence and all business state (59.166895ms)
+✔ UNCONFIRMED 2002 preserves held attempt, full evidence and all business state (58.810282ms)
+✔ UNCONFIRMED 2003 preserves pending attempt, full evidence and all business state (49.105195ms)
+✔ UNCONFIRMED 2003 preserves succeeded attempt, full evidence and all business state (58.663374ms)
+✔ UNCONFIRMED 2003 preserves declined attempt, full evidence and all business state (53.079888ms)
+✔ UNCONFIRMED 2003 preserves cancelled attempt, full evidence and all business state (57.051584ms)
+✔ UNCONFIRMED 2003 preserves held attempt, full evidence and all business state (57.440617ms)
+✔ UNCONFIRMED 0999 preserves pending attempt, full evidence and all business state (51.106487ms)
+✔ UNCONFIRMED 0999 preserves succeeded attempt, full evidence and all business state (63.123424ms)
+✔ UNCONFIRMED 0999 preserves declined attempt, full evidence and all business state (55.323513ms)
+✔ UNCONFIRMED 0999 preserves cancelled attempt, full evidence and all business state (57.046155ms)
+✔ UNCONFIRMED 0999 preserves held attempt, full evidence and all business state (63.682216ms)
+✔ UNKNOWN 9876 preserves pending attempt, full evidence and all business state (49.146481ms)
+✔ UNKNOWN 9876 preserves succeeded attempt, full evidence and all business state (61.55249ms)
+✔ UNKNOWN 9876 preserves declined attempt, full evidence and all business state (56.252813ms)
+✔ UNKNOWN 9876 preserves cancelled attempt, full evidence and all business state (57.763528ms)
+✔ UNKNOWN 9876 preserves held attempt, full evidence and all business state (58.221656ms)
+✔ signed 4051 with placeholder identity stays adapter-UNCONFIRMED, not terminal (51.831523ms)
+✔ signed 0003 with placeholder identity stays adapter-UNCONFIRMED, not terminal (53.455415ms)
+✔ repeat nonterminal results preserve pending and perform fresh inquiry each time (65.907538ms)
+✔ concurrent nonterminal results preserve pending and perform fresh inquiry each time (77.900962ms)
+✔ repeat nonterminal results preserve succeeded and perform fresh inquiry each time (77.370962ms)
+✔ concurrent nonterminal results preserve succeeded and perform fresh inquiry each time (78.666071ms)
+✔ repeat nonterminal results preserve held and perform fresh inquiry each time (70.339547ms)
+✔ concurrent nonterminal results preserve held and perform fresh inquiry each time (71.900784ms)
+✔ legacy succeeded with null-payload: terminal replay requires 409 reconciliation without inference (67.709355ms)
+✔ legacy succeeded with missing-evidence: terminal replay requires 409 reconciliation without inference (63.930261ms)
+✔ legacy succeeded with incomplete-binding: terminal replay requires 409 reconciliation without inference (65.306859ms)
+✔ legacy declined with null-payload: terminal replay requires 409 reconciliation without inference (68.578355ms)
+✔ legacy declined with missing-evidence: terminal replay requires 409 reconciliation without inference (63.996562ms)
+✔ legacy declined with incomplete-binding: terminal replay requires 409 reconciliation without inference (60.681626ms)
+✔ legacy held with null-payload: terminal replay requires 409 reconciliation without inference (63.916505ms)
+✔ legacy held with missing-evidence: terminal replay requires 409 reconciliation without inference (68.98022ms)
+✔ legacy held with incomplete-binding: terminal replay requires 409 reconciliation without inference (64.686534ms)
+✔ legacy settled attempt without evidence still returns unchanged 200 for nonterminal 0001 (65.961547ms)
+✔ legacy settled attempt without evidence still returns unchanged 200 for nonterminal 2002 (61.755462ms)
+✔ legacy settled attempt without evidence still returns unchanged 200 for nonterminal 2003 (65.222805ms)
+✔ legacy settled attempt without evidence still returns unchanged 200 for nonterminal 9876 (63.824166ms)
+✔ signed nonterminal 0001 with mismatched merchantID remains rejected (60.98915ms)
+✔ signed nonterminal 0001 with mismatched invoiceNo remains rejected (58.245058ms)
+✔ signed nonterminal 0001 with mismatched amount remains rejected (56.695193ms)
+✔ signed nonterminal 0001 with mismatched currencyCode remains rejected (60.383702ms)
+✔ signed nonterminal 2002 with mismatched merchantID remains rejected (54.063277ms)
+✔ signed nonterminal 2002 with mismatched invoiceNo remains rejected (55.333602ms)
+✔ signed nonterminal 2002 with mismatched amount remains rejected (52.155116ms)
+✔ signed nonterminal 2002 with mismatched currencyCode remains rejected (54.636657ms)
+✔ signed nonterminal 9876 with mismatched merchantID remains rejected (58.738512ms)
+✔ signed nonterminal 9876 with mismatched invoiceNo remains rejected (58.066251ms)
+✔ signed nonterminal 9876 with mismatched amount remains rejected (55.169671ms)
+✔ signed nonterminal 9876 with mismatched currencyCode remains rejected (74.317716ms)
+✔ forged signature preserves settled evidence and hold instead of returning inconclusive success (67.401121ms)
+✔ missing gateway payload preserves settled evidence and hold instead of returning inconclusive success (65.208309ms)
+✔ malformed signed response code preserves settled evidence and hold instead of returning inconclusive success (57.621598ms)
+✔ nonnumeric signed response code preserves settled evidence and hold instead of returning inconclusive success (56.497271ms)
+✔ network failure preserves settled evidence and hold instead of returning inconclusive success (57.36054ms)
+✔ gateway HTTP failure preserves settled evidence and hold instead of returning inconclusive success (55.619956ms)
+✔ inquiry timeout preserves settled evidence and hold instead of returning inconclusive success (10074.896135ms)
+✔ nonterminal inquiry cannot bypass missing authorization/correlation (59.7483ms)
+✔ nonterminal inquiry cannot bypass staff authorization/correlation (55.319577ms)
+✔ nonterminal inquiry cannot bypass admin authorization/correlation (57.761285ms)
+✔ nonterminal inquiry cannot bypass other authorization/correlation (59.345994ms)
+✔ nonterminal inquiry cannot bypass owner authorization/correlation (56.777094ms)
+✔ complete succeeded evidence retains matching and contradictory terminal replay semantics (107.597209ms)
+✔ complete declined evidence retains matching and contradictory terminal replay semantics (95.582265ms)
+✔ complete cancelled evidence retains matching and contradictory terminal replay semantics (96.076891ms)
+✔ complete held evidence retains matching and contradictory terminal replay semantics (95.832533ms)
+Confirmed disposable reconciliation fixtures: database=gradstudio_test; UPLOAD_DIR=/tmp/gradstudio-reconciliation-red-tDblWH
+▶ Stage 7E reconciliation hold HTTP regressions
+  ✔ hold blocks DEPOSIT retry after verified success and staff conflict, even after releasing the resource (155.248305ms)
+  ✔ hold blocks DEPOSIT retry after verified success and room conflict, even after releasing the resource (83.908757ms)
+  ✔ hold blocks DEPOSIT retry after amount changed and restored ordinary eligibility (65.838554ms)
+  ✔ hold blocks BALANCE retry after amount changed and restored ordinary eligibility (92.506858ms)
+  ✔ hold blocks BALANCE retry after shoot moved and restored ordinary eligibility (102.305567ms)
+  ✔ hold blocks BALANCE retry after selection lost and restored ordinary eligibility (86.842375ms)
+  ✔ DEPOSIT: cancelled booking keeps verified funds on hold without revival or another checkout (67.000811ms)
+  ✔ DEPOSIT: genuine verified decline permits an eligible retry with a new invoice (61.964967ms)
+  ✔ DEPOSIT: genuine verified terminal cancellation permits an eligible retry with a new invoice (60.868019ms)
+  ✔ DEPOSIT: six concurrent retries cannot bypass the hold or allocate another invoice (80.316594ms)
+  ✔ DEPOSIT: a later genuine decline cannot hide an older unresolved hold (75.09468ms)
+  ✔ DEPOSIT: verified 0000 replay preserves the original hold and settlement evidence (69.651761ms)
+  ✔ DEPOSIT: verified 2002 replay preserves the original hold and settlement evidence (931.464819ms)
+  ✔ DEPOSIT: contradictory provider evidence cannot clear the reconciliation hold (875.530028ms)
+  ✔ DEPOSIT: a hold does not block a different eligible booking charge (291.888335ms)
+  ✔ BALANCE: cancelled booking keeps verified funds on hold without revival or another checkout (309.976622ms)
+  ✔ BALANCE: genuine verified decline permits an eligible retry with a new invoice (308.094959ms)
+  ✔ BALANCE: genuine verified terminal cancellation permits an eligible retry with a new invoice (142.828823ms)
+  ✔ BALANCE: six concurrent retries cannot bypass the hold or allocate another invoice (235.388238ms)
+  ✔ BALANCE: a later genuine decline cannot hide an older unresolved hold (493.732419ms)
+  ✔ BALANCE: verified 0000 replay preserves the original hold and settlement evidence (166.808589ms)
+  ✔ BALANCE: verified 2002 replay preserves the original hold and settlement evidence (131.153161ms)
+  ✔ BALANCE: contradictory provider evidence cannot clear the reconciliation hold (147.973617ms)
+  ✔ BALANCE: a hold does not block a different eligible booking charge (117.604631ms)
+  ✔ authorization: unauthenticated cannot create an owned held charge (116.524304ms)
+  ✔ authorization: staff cannot create an owned held charge (151.566541ms)
+  ✔ authorization: other cannot create an owned held charge (146.78401ms)
+  ✔ authorization: unauthenticated cannot read an owned held charge (132.282316ms)
+  ✔ authorization: staff cannot read an owned held charge (70.608462ms)
+  ✔ authorization: other cannot read an owned held charge (130.898094ms)
+  ✔ authorization: unauthenticated cannot result an owned held charge (68.943986ms)
+  ✔ authorization: staff cannot result an owned held charge (66.144875ms)
+  ✔ authorization: other cannot result an owned held charge (67.529959ms)
+  ✔ forged correlation cannot modify a held attempt or contact the gateway (101.05514ms)
+✔ Stage 7E reconciliation hold HTTP regressions (6257.253492ms)
+▶ PA#4 Scheduling, Proposals, Bookings & Ownership (R1, R2, R3, R7, S4)
+  ✔ R1: GET /api/resources includes u-staff3; availability detects busy staff, ignores PENDING_DEPOSIT, blocks CONFIRMED, and respects half-open intervals (239.767993ms)
+  ✔ R2 & R3: booking fails with 409 AGREEMENT_REQUIRED before acceptance, and computes total/deposit/balance on server (129.963243ms)
+  ✔ R7: reschedule rejects conflicts, ignores own slot, and cancel releases resources & blocks terminal transitions (94.639502ms)
+  ✔ S4 & final-link: enforces 401/403/404 ownership, hides finalFileUrl until PAID, and requires CONFIRMED + PAID for final-link (104.511265ms)
+  ✔ Stage 8B regression: fresh-seed conversation, message, and proposal counters match seed.js (749.666505ms)
+✔ PA#4 Scheduling, Proposals, Bookings & Ownership (R1, R2, R3, R7, S4) (1323.714039ms)
+ℹ tests 317
+ℹ suites 5
+ℹ pass 317
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77799.852424
+Exit code: 0
+
+========================================================================
+3. SUPPLEMENTARY LOCAL CONTRACT CHECKER (not run in this offline pass)
+========================================================================
+`node contract-check.mjs --repo . --base http://localhost:3001 --only <file.md>`
+Status: NOT RE-RUN during this offline PA#5 clean-clone gate pass.
+Reason: `09-payments.md` requires authorized 2C2P sandbox credentials kept in external `marking.env` outside Git. All 15/15 files (51/51 examples, 0 FAIL, including live 2C2P sandbox `09-payments.md` 10/10) were verified at PA#4 commit `b8103fa`, and no application code, schema, seed, test, or API contract files have changed since `b8103fa`.
+
+========================================================================
+4. SENSITIVE-PATH AND IGNORE VERIFICATION (current repo state e81fddf)
+========================================================================
+
+Command: git rev-list --all --count
+Output:
+142
+Exit code: 0
+
+Command: git log --all --stat -- .env server/.env marking.env server/uploads .stage8c-restart.sh
+Output:
+(empty — zero history entries for these paths in this repository)
+Exit code: 0
+
+Command: git check-ignore --no-index -v marking.env server/marking.env server/.env server/uploads
+Output:
+.gitignore:1:marking.env	marking.env
+.gitignore:1:marking.env	server/marking.env
+server/.gitignore:2:.env	server/.env
+server/.gitignore:5:uploads/	server/uploads
+Exit code: 0
+
+Command: git ls-files | grep -E '(^|/)\.env|marking\.env|uploads/'
+Output:
+server/.env.example
+Exit code: 0
+
+Note on Gitleaks: Gitleaks was not installed in this clean-clone environment; Thái Hoàng's prior redacted Gitleaks 8.30.1 scan (covering 160 reachable commits across 45 local refs on his machine, including `.diff-merges=separate`) is preserved in checks/pa5-secret-audit.txt and summarized in HARNESS.md Section 6.
