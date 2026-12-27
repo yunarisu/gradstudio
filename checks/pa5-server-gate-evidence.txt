@@ -1,0 +1,99 @@
+PA#5 Server Formatter and Server Linter Negative-Control Evidence
+Student: Thái Hoàng (24120316)
+Purpose: Verify that the server formatter and linter gates fail on intentional probes and pass again after probe removal.
+Classification: PA#5 negative controls only. These are not historical failures.
+
+Repository state recorded before evidence-file creation
+--------------------------------------------------------
+Command: git rev-parse HEAD
+Output: b8103fa605e57bf7f9188101b27d78b834322104
+Exit code: 0
+
+Command: git status --short --branch
+Output:
+## tasks/pa5-hoang-harness
+Exit code: 0
+
+Required files inspected
+------------------------
+- AGENTS.md
+- server/package.json
+- server/biome.json
+- .github/workflows/ci.yml
+
+Relevant configuration confirmed:
+- server/package.json script format:check = biome format .
+- server/package.json script lint = biome lint --error-on-warnings .
+- server/biome.json uses @biomejs/biome schema/version 2.6.9, formatter enabled, and recommended linter rules.
+- .github/workflows/ci.yml runs npm ci --ignore-scripts, then npm run format:check and npm run lint in server/.
+
+Isolation and install
+---------------------
+Isolation method: detached Git worktree at /Users/thaihoang/Documents/gradstudio-pa4-e2e.YG4105/.pa5-server-gates-worktree
+Detached worktree commit: b8103fa605e57bf7f9188101b27d78b834322104
+Command (working directory server/): npm ci --ignore-scripts
+Result: added 106 packages, audited 107 packages; npm reported 1 high severity audit finding.
+Exit code: 0
+
+Baseline gates (before probes)
+------------------------------
+Command: npm run format:check
+Output: Checked 53 files in 13ms. No fixes applied.
+Exit code: 0
+
+Command: npm run lint
+Output: Checked 53 files in 19ms. No fixes applied.
+Exit code: 0
+
+Formatter negative control
+--------------------------
+Probe file: server/src/pa5-format-probe.js
+Probe content was intentionally misformatted JavaScript:
+const probe={message:"PA#5 format negative control"}
+console.log(probe)
+
+Command: npm run format:check
+Key output:
+src/pa5-format-probe.js format
+  Formatter would have printed:
+    const probe = { message: 'PA#5 format negative control' };
+    console.log(probe);
+Checked 54 files. No fixes applied.
+Found 1 error.
+Exit code: 1
+Diagnostic: Biome formatter reported src/pa5-format-probe.js as not formatted.
+Result: PASS — the format gate rejected the intentional formatting probe.
+
+Linter negative control
+-----------------------
+The formatter probe was removed before introducing the linter probe.
+Probe file: server/src/pa5-lint-probe.js
+Probe content:
+const unusedProbe = 1;
+console.log('PA#5 lint negative control');
+
+Command: npm run lint
+Key output:
+src/pa5-lint-probe.js:1:7 lint/correctness/noUnusedVariables FIXABLE
+This variable unusedProbe is unused.
+Checked 54 files. No fixes applied.
+Found 1 warning.
+Exit code: 1
+Diagnostic: lint/correctness/noUnusedVariables at src/pa5-lint-probe.js:1:7 for unusedProbe.
+Result: PASS — the lint gate rejected the intentional lint probe.
+
+Clean rerun after removing all probes
+--------------------------------------
+Both probe files were removed. Probe search output was empty.
+
+Command: npm run format:check
+Output: Checked 53 files in 24ms. No fixes applied.
+Exit code: 0
+
+Command: npm run lint
+Output: Checked 53 files in 38ms. No fixes applied.
+Exit code: 0
+
+Final result
+------------
+PASS. The original server formatter and linter commands reject their respective intentional PA#5 negative controls and return to passing on the clean detached worktree after all probes are removed. No application code, tests, Biome configuration, npm scripts, HARNESS.md, credentials, payment gateways, or Git history were changed. No commit or push was performed.
