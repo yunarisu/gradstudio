@@ -18,6 +18,7 @@ import { useCatalog } from '../../catalog/catalog.js';
 import {
   adminConversationEndpoint,
   adminConversationsEndpoint,
+  adminConversationsLoadError,
   adminProposalEndpoint,
   bookingStatuses,
   conversationStatuses,
@@ -66,6 +67,7 @@ export function AdminConversationsPage() {
   const items = (conversations.data?.items ?? []).filter(
     (item) => filter === 'ALL' || item.status === filter,
   );
+  const loadError = adminConversationsLoadError(conversations, catalog);
 
   return (
     <>
@@ -95,18 +97,11 @@ export function AdminConversationsPage() {
           </div>
         </div>
         {conversations.loading && <Loading>Đang tải hội thoại…</Loading>}
-        {conversations.error && (
+        {loadError && (
           <LoadError
-            error={conversations.error}
-            message="Không tải được danh sách hội thoại."
-            onRetry={conversations.retry}
-          />
-        )}
-        {catalog.error && (
-          <LoadError
-            error={catalog.error}
-            message="Không tải được tên dịch vụ."
-            onRetry={catalog.retry}
+            error={loadError.error}
+            message={loadError.message}
+            onRetry={loadError.retry}
           />
         )}
         {conversations.data && (
