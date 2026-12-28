@@ -1,44 +1,19 @@
-# Project instructions — PA#4 Express back end & React front end
+# Project instructions — GradStudio
 
-## Stack and repository layout
+## Stack and layout
 
-- **`server/`**: Express (`"type": "module"`) + PostgreSQL 17 (`pg`, reached only via `DATABASE_URL`), JWT (`jsonwebtoken`, `HS256`, `exp <= 24h` signed with `JWT_SECRET`), password hashing (`bcryptjs`), local uploads (`multer` `memoryStorage`, 5 MiB limit, magic-byte validation, UUID filenames under `UPLOAD_DIR`), SMTP reminders (`nodemailer` via `npm run reminders`), `dotenv`, and `@biomejs/biome` (`2.6.9`) for `format:check` and `lint`.
-  - Directory split: `sql/schema.sql`, `src/config/env.js` (single module reading `process.env`), `src/db/`, `src/utils/`, `src/middleware/`, `src/routes/`, `src/services/`, `src/scripts/`, `src/app.js`, `src/index.js`, and `test/`.
-- **`client/`**: React 19 + Vite 8 + React Router 7 (`BrowserRouter`) + plain CSS (`src/shared/styles.css` tokens and feature-local stylesheets). Local SVG illustrations live in `client/public/assets/`. Calls relative `/api/...` paths and builds into `client/dist/` (Vite proxies `/api` to `http://localhost:3001` in `dev` and `preview`).
-- **`docs/api/`**: Source-of-truth API contracts covering 31 endpoints across flows G1–G11 and roles `customer`, `admin`, `staff`, and `superadmin`. Every contract `.md` file must run standalone on a fresh seed, and contract edits require a `## Changes` entry committed before implementing code.
-- **`mock/`**: Retained from PA#3 for front-end reference; not marked in PA#4.
-- **Language**: UI copy, labels, and user-facing errors stay in Vietnamese (NFC normalized); technical documentation (`AGENTS.md`, `BACKEND.md`, `FRONTEND.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`) is written in English (retained prompts in `brief.md` stay in their original language).
+- **`server/`**: Express (ESM) + PostgreSQL 17 (`pg` via `DATABASE_URL`), HS256 JWT (`exp <= 24h`, `JWT_SECRET`), `bcryptjs`, `multer` (`memoryStorage`, 5 MiB limit, magic-byte check, UUID filenames in `UPLOAD_DIR`), `nodemailer`, `dotenv`, Biome 2.6.9. Key paths: `sql/schema.sql`, `src/config/env.js` (sole `process.env` reader), `src/db/`, `src/middleware/`, `src/routes/`, `src/services/`, `src/scripts/`, `test/`.
+- **`client/`**: React 19 + Vite 8 + React Router 7 + plain CSS (`src/shared/styles.css`). Calls relative `/api/...` paths and builds into `client/dist/`.
+- **`docs/api/`**: 31 endpoints across G1–G11 (`customer`, `admin`, `staff`, `superadmin`). Every contract `.md` runs standalone on a fresh seed; contract edits require a `## Changes` entry committed before code.
+- **`mock/`**: Retained PA#3 reference; not marked in PA#4–PA#5.
+- **Language**: UI copy and user-facing errors stay Vietnamese (NFC). Technical docs (`AGENTS.md`, `HARNESS.md`, `BACKEND.md`, `FRONTEND.md`, `AI-LOG.md`, `SELF_ASSESSMENT_REPORT.md`) are English.
 
 ## Standard run and verification commands
 
-From `server/`:
+Client (`client/`):
 
 ```sh
-npm ci --ignore-scripts
-cp .env.example .env   # set DATABASE_URL, JWT_SECRET, SMTP_*, and payment gateway variables
-npm run format:check
-npm run lint
-npm test               # runs offline against the empty database in DATABASE_URL
-npm run seed           # idempotent schema + fixture setup (creates 31 PNGs in UPLOAD_DIR)
-npm start              # listens on PORT across all interfaces, serving under /api
-npm run reminders      # dispatches due reminder emails via SMTP using APP_NOW
-```
-
-From the repository root:
-
-```sh
-# Contract compliance per file on a fresh seed (stop server -> seed -> start before each file)
-cd server && npm run seed && npm start
-node contract-check.mjs --repo . --base http://localhost:3001 --only 10-reminders.md
-
-# Confirm tests were not altered or weakened after an implementation turn
-git diff -- server/test
-```
-
-From `client/`:
-
-```sh
-npm ci --ignore-scripts
+npm ci
 npm run format:check
 npm run lint
 npm run test:ci
@@ -46,16 +21,44 @@ npm run build
 npx vite preview
 ```
 
-After any frontend edit, rebuild `client/dist/` (`npm run build`) and verify via `npx vite preview` against the running Express server (`401` redirects to `/sign-in` with a clear message, return URLs match the sandbox configuration, and server reasons appear in the UI).
+After any frontend edit, rebuild `client/dist/` and verify against the running Express server.
+
+Server (`server/`, disposable PostgreSQL 17 test DB only):
+
+```sh
+npm ci --ignore-scripts
+cp .env.example .env   # once; configure DATABASE_URL, JWT_SECRET, SMTP_*, payment vars
+npm run format:check
+npm run lint
+set -a && . ./.env && set +a && npm test   # local export required before dotenv runs; CI injects env
+npm run seed                                # idempotent schema + fixture setup
+npm start                                   # listens on PORT, serves /api
+npm run reminders                           # dispatches due SMTP reminders for APP_NOW
+```
+
+Local API contract check — two terminals, both starting from repository root (stop → seed → start per file):
+
+```sh
+# Terminal 1 — confirmed disposable DB only
+(cd server && npm run seed && npm start)
+```
+
+```sh
+# Terminal 2 — repo root, once server is ready
+node contract-check.mjs --repo . --base http://localhost:3001 --only 10-reminders.md
+```
+
+Check `git diff -- server/test` after every implementation turn to ensure tests were not weakened.
 
 ## Team never list
 
-- **Never commit `.env`, `marking.env`, `server/uploads/`, `node_modules/`, or any real/fallback secret** (such as `process.env.JWT_SECRET || 'secret'`). Without `JWT_SECRET` or `DATABASE_URL`, `env.js` must fail fast on startup.
-- **Never add any dependency that requires an install script** (`bcrypt`, `sharp`, `better-sqlite3`, or ORMs that download binaries). `npm ci --ignore-scripts` must succeed cleanly.
-- **Never use `cors()` with no options, `Access-Control-Allow-Origin: *`, or echo an untrusted `Origin`.** Only allow origins explicitly listed in `CORS_ORIGIN`.
-- **Never build SQL queries from string concatenation or template interpolation.** Always use parameterized `$1, $2` queries and validate any sort or filter column name against a strict allowlist.
-- **Never edit a test, contract, or seed to make a failing test pass.** Commit red HTTP tests first; after every implementation turn check `git diff -- server/test`. If a rule or endpoint needs adjustment, stop, report, and commit `## Changes` in `docs/api/` before changing code.
-- **Never leak stack traces or raw SQL errors in HTTP responses.** Route all errors through the single error handler using `{"error":{"code","message","fields"}}` (returning `400 VALIDATION_ERROR` for malformed JSON, missing/invalid fields, or unknown body fields).
-- **Never trust client-supplied `role`, prices/amounts, or unsigned payment return parameters.** Derive `req.user` strictly from verified `HS256` JWTs (`exp <= 24h`), compute money totals on the server, verify sandbox signatures/status via gateway API, enforce ownership checks (`403`/`404`), and validate upload magic bytes + 5 MiB limit in memory before writing UUID filenames to `UPLOAD_DIR`.
-- **Never break client rules:** keep relative `/api/...` paths only, rebuild `client/dist/` after client changes, maintain loading/error+Retry/empty states, preserve 360/768/1280 px responsive layout and W3C Nu HTML validity, and keep teammates' files untouched outside your assigned ownership.
-- **Never claim an unrun check passed**, never extrapolate unprinted output, and **never commit, push, or alter Git history/config** unless explicitly requested.
+- **Never commit `.env`, `marking.env`, `server/uploads/`, `node_modules/`, or real/fallback secrets.** `env.js` must fail fast without `JWT_SECRET` or `DATABASE_URL`.
+- **Never add `server/` packages with install scripts.** `server/` passes `npm ci --ignore-scripts`; `client/` uses `npm ci` due to `fsevents` (`AI-LOG.md`, 2026-12-19).
+- **Never drift `id_counters` keys from `INITIAL_COUNTERS` in `server/src/db/seed.js`** (`260f9f9`).
+- **Never run PostgreSQL-backed `server/` tests in parallel** (keep `--test-concurrency=1`, `6e3f599`) or relax test DB guards beyond localhost/disposable names including `gradstudio_test` (`5d01f41`).
+- **Never reset/seed an unconfirmed DB, send real emails, or call payment gateways outside their sandbox** during testing.
+- **Never use open `cors()`/`*`, string-interpolated SQL** (use `$1, $2` + sort/filter allowlist), or leak stack traces/raw SQL (always return `{"error":{"code","message","fields"}}`).
+- **Never edit/skip a test, loosen assertions, or alter contracts/seed to pass.** Commit red tests first and `## Changes` in `docs/api/` before code changes.
+- **Never trust client `role`, amounts, or unsigned payment returns.** Verify HS256 JWTs (`exp <= 24h`), compute totals server-side, verify gateway signatures/inquiry, enforce `403`/`404` ownership, and validate 5 MiB + magic bytes in memory.
+- **Never break client rules:** relative `/api/...`, rebuild `client/dist/`, single-action loading/error+Retry/empty states, 360/768/1280 px responsive layout, W3C Nu HTML validity, and teammate file ownership.
+- **Never claim an unrun check passed**, or commit, push, or rewrite Git history without explicit approval.

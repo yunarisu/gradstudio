@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ApiError, requestJson } from '../src/shared/api/request.js';
 import { checkoutDestination } from '../src/features/customer/bookings/bookings.js';
+import { adminConversationsLoadError } from '../src/features/admin/conversations/adminConversations.js';
 
 // Only the network boundary is mocked. Each test's mock is restored by node:test.
 // Keep these tests sequential because they replace the same global fetch.
@@ -172,4 +173,49 @@ test('checkoutDestination allows local mock checkout and trusted 2C2P sandbox HT
   assert.throws(() =>
     checkoutDestination('https://user:pass@sandbox-pgw-ui.2c2p.com/payment/4.5/#/token/x', origin),
   );
+});
+
+test('adminConversationsLoadError combines both query failures into one retry action', () => {
+  assert.equal(
+    adminConversationsLoadError(
+      { error: null, retry: () => assert.fail('unexpected conversations retry') },
+      { error: null, retry: () => assert.fail('unexpected catalog retry') },
+    ),
+    null,
+  );
+
+  const convError = new ApiError(500, { message: 'Conversations failed' });
+  const catError = new ApiError(503, { message: 'Catalog failed' });
+  let convRetries = 0;
+  let catRetries = 0;
+
+  const both = adminConversationsLoadError(
+    { error: convError, retry: () => (convRetries += 1) },
+    { error: catError, retry: () => (catRetries += 1) },
+  );
+  assert.equal(both.error, convError);
+  assert.equal(both.message, 'Không tải được danh sách hội thoại và tên dịch vụ.');
+  both.retry();
+  assert.equal(convRetries, 1);
+  assert.equal(catRetries, 1);
+
+  const onlyConv = adminConversationsLoadError(
+    { error: convError, retry: () => (convRetries += 1) },
+    { error: null, retry: () => (catRetries += 1) },
+  );
+  assert.equal(onlyConv.error, convError);
+  assert.equal(onlyConv.message, 'Không tải được danh sách hội thoại.');
+  onlyConv.retry();
+  assert.equal(convRetries, 2);
+  assert.equal(catRetries, 1);
+
+  const onlyCat = adminConversationsLoadError(
+    { error: null, retry: () => (convRetries += 1) },
+    { error: catError, retry: () => (catRetries += 1) },
+  );
+  assert.equal(onlyCat.error, catError);
+  assert.equal(onlyCat.message, 'Không tải được tên dịch vụ.');
+  onlyCat.retry();
+  assert.equal(convRetries, 2);
+  assert.equal(catRetries, 2);
 });
