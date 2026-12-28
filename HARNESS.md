@@ -10,7 +10,7 @@
 
 ## 2. The gates
 
-The table describes every quality gate in GradStudio on the audited PA#4 build [`b8103fa`](https://github.com/yunarisu/gradstudio/commit/b8103fa605e57bf7f9188101b27d78b834322104) (unchanged in application code, tests, contracts, and CI through `e81fddf`). Commands are run inside the directory named in the Command column.
+The table describes every quality gate in GradStudio on the audited PA#4 baseline [`b8103fa`](https://github.com/yunarisu/gradstudio/commit/b8103fa605e57bf7f9188101b27d78b834322104). Server source code, database schema, seed data, server tests, API contracts, lockfiles, and `.github/workflows/ci.yml` remain unchanged through [`da34be9`](https://github.com/yunarisu/gradstudio/commit/da34be99a288dd1054058a34cf8b55b9d0f4bee6). The only post-`b8103fa` application change is [`da34be9`](https://github.com/yunarisu/gradstudio/commit/da34be99a288dd1054058a34cf8b55b9d0f4bee6), which unified the Admin conversation list retry action and added one regression unit test in `client/tests/client.test.mjs` (11 → 12 client tests) without weakening any gate. Commands are run inside the directory named in the Command column.
 
 | Gate / What it checks | Tool | Command | Where it runs | Commit that added it | Red run or commit |
 | --- | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ The table describes every quality gate in GradStudio on the audited PA#4 build [
 | Server linter — server JS correctness and warnings | Biome 2.6.9 | `cd server && npm run lint` | Local; CI Server quality checks / Lint (`biome lint --error-on-warnings .`) | [`cb5f879`](https://github.com/yunarisu/gradstudio/commit/cb5f879) | PA#5 isolated negative control on `b8103fa`: an unused-variable probe made `npm run lint` exit 1 with `lint/correctness/noUnusedVariables` (baseline and clean rerun: 53 files, exit 0; probe run: 54 files, 1 warning elevated to failure by `--error-on-warnings`; [`checks/pa5-server-gate-evidence.txt`](checks/pa5-server-gate-evidence.txt), [`e87f3bf`](https://github.com/yunarisu/gradstudio/commit/e87f3bf)). No historical server lint failure occurred; this intentional probe was not committed and is not a historical defect or red CI run. |
 | Server tests — HTTP contracts, database-backed behavior, auth, payment, and gallery recovery | Node.js built-in test runner; disposable PostgreSQL 17 | `cd server && npm test` (locally export `.env` first; see Section 3) | Local; CI Server quality checks / Test (`node --test --test-concurrency=1 "test/*.test.js"`) | [`cb5f879`](https://github.com/yunarisu/gradstudio/commit/cb5f879) (script); [`214e738`](https://github.com/yunarisu/gradstudio/commit/214e738) (red HTTP tests); [`6e3f599`](https://github.com/yunarisu/gradstudio/commit/6e3f599) (sequential execution) | [CI #20](https://github.com/yunarisu/gradstudio/actions/runs/50620283263), `e90a8d6`: five suites rejected the CI database pathname at module load (`ERR_ASSERTION`); fixed in [`5d01f41`](https://github.com/yunarisu/gradstudio/commit/5d01f41), [CI #21](https://github.com/yunarisu/gradstudio/actions/runs/50628741740) passed. Independently, [`08d2a8b`](https://github.com/yunarisu/gradstudio/commit/08d2a8b) added the fresh-seed counter regression test (4 pass, 1 fail: `conv-1` instead of `conv-1024`), fixed by [`260f9f9`](https://github.com/yunarisu/gradstudio/commit/260f9f9); local red result recorded in [`7f169f0`](https://github.com/yunarisu/gradstudio/commit/7f169f0). |
 | CI orchestration — enforce format, lint, and tests in separate jobs/steps | GitHub Actions | Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml); runs on PRs targeting `main` and pushes to `main` | GitHub Actions: client Node 24; server Node 22 + PostgreSQL 17 | [`1b269af`](https://github.com/yunarisu/gradstudio/commit/1b269af) (client); [`d5566e8`](https://github.com/yunarisu/gradstudio/commit/d5566e8) (server) | PA#3 [#1 red](https://github.com/yunarisu/gradstudio/actions/runs/46406671418) → [#2 green](https://github.com/yunarisu/gradstudio/actions/runs/46409074992); PA#4 [#20 red](https://github.com/yunarisu/gradstudio/actions/runs/50620283263) → [#21 green](https://github.com/yunarisu/gradstudio/actions/runs/50628741740). Original Actions screenshots: [`checks/ci-runs.png`](checks/ci-runs.png) (runs #26 through #2) and [`checks/ci-runs-page-2.png`](checks/ci-runs-page-2.png) (PA#3 run #1), merged on `origin/main` via PR #30 ([`8e3c349`](https://github.com/yunarisu/gradstudio/commit/8e3c349)). |
-| API contract checker — documented HTTP status, response shape, and endpoint coverage | Course-provided `contract-check.mjs` (Node.js) | From repo root: `node contract-check.mjs --repo . --base http://localhost:3001 --only <file.md>` | Local against the running API (fresh seed per contract file); not part of CI | [`7635dc8`](https://github.com/yunarisu/gradstudio/commit/7635dc8) (checker added to repository) | Local PA#4 run recorded in [`7f169f0`](https://github.com/yunarisu/gradstudio/commit/7f169f0): `09-payments.md` 5/10 PASS, 5 FAIL without sandbox credentials (400 on payment creation, subsequent 404). Final PA#4 verification at [`b8103fa`](https://github.com/yunarisu/gradstudio/commit/b8103fa) passed 51/51 examples across 15/15 files (0 FAIL) with authorized 2C2P sandbox credentials. Not re-run offline in PA#5 (see Section 3 and `checks/gates-final.txt`). |
+| API contract checker — documented HTTP status, response shape, and endpoint coverage | Course-provided `contract-check.mjs` (Node.js) | From repo root: `node contract-check.mjs --repo . --base http://localhost:3001 --only <file.md>` | Local against the running API (fresh seed per contract file); not part of CI | [`7635dc8`](https://github.com/yunarisu/gradstudio/commit/7635dc8) (checker added to repository) | Local PA#4 run recorded in [`7f169f0`](https://github.com/yunarisu/gradstudio/commit/7f169f0): `09-payments.md` 5/10 PASS, 5 FAIL without sandbox credentials (400 on payment creation, subsequent 404). Final PA#4 baseline at [`b8103fa`](https://github.com/yunarisu/gradstudio/commit/b8103fa) passed 51/51 examples across 15/15 files (0 FAIL) with authorized 2C2P sandbox credentials. PA#5 clean-clone rerun at [`da34be9`](https://github.com/yunarisu/gradstudio/commit/da34be9): **41/41 examples PASS across 13/13 local-safe files** (0 FAIL, exit 0); `09-payments.md` marked **BLOCKED / NOT RUN** (requires external 2C2P sandbox credentials kept outside Git); `README.md` has 0 executable examples. See Section 3 and [`checks/gates-final.txt`](checks/gates-final.txt). |
 
 ### Gate integrity and justified changes
 
@@ -35,24 +35,23 @@ The table describes every quality gate in GradStudio on the audited PA#4 build [
 ### Evidence status
 
 - [CI #26](https://github.com/yunarisu/gradstudio/actions/runs/51072718335) on `b8103fa` shows both jobs and all six quality steps green; the screenshots and server negative-control log (`e87f3bf`) are merged on `origin/main` via PR #30 ([`8e3c349`](https://github.com/yunarisu/gradstudio/commit/8e3c349)).
-- In the PA#5 clean-clone rehearsal (`e81fddf` plus the synchronized `AGENTS.md`, recorded verbatim in [`checks/gates-final.txt`](checks/gates-final.txt)), all client gates (`npm ci`, `format:check` 49 files, `lint` 53 files, `test:ci` 11/11, `build` 149 ms) and all server gates (`npm ci --ignore-scripts`, `format:check` 53 files, `lint` 53 files, `npm test` 317/317 in 77.8 s against disposable PostgreSQL 17 `gradstudio_test`) exited 0.
+- In the PA#5 clean-clone rehearsal at [`da34be9`](https://github.com/yunarisu/gradstudio/commit/da34be9) (no working-tree copies, recorded verbatim in [`checks/gates-final.txt`](checks/gates-final.txt)), all client gates (`npm ci`, `format:check` 49 files, `lint` 53 files, `test:ci` 12/12, `build` 218 ms), all server gates (`npm ci --ignore-scripts`, `format:check` 53 files, `lint` 53 files, `npm test` 317/317 in 71.9 s against disposable PostgreSQL 17 `gradstudio_test`), and all 13/13 local-safe API contract files (41/41 examples, 0 FAIL) exited 0. `09-payments.md` was explicitly recorded as `BLOCKED / NOT RUN` because authorized 2C2P sandbox credentials stay outside Git.
 - During Thái Hoàng's isolated server gate install (`checks/pa5-server-gate-evidence.txt`), npm reported one high-severity audit finding that was not remediated in that exercise; the offline `--offline` cache clean-clone install reported `0` vulnerabilities. Format and lint passes do not establish dependency security.
 
 ## 3. How to run them
 
 ### Prerequisites
 
-- **Node.js** `>= 22` (CI uses Node `24` for `client/` and Node `22` for `server/`; clean-clone rehearsal ran on Node `v26.13.1` / npm `11.20.0`).
-- **PostgreSQL 17** (local installation or disposable Docker container) hosting an empty test database named `gradstudio_test` on `127.0.0.1:5432`.
+- **Node.js** `>= 22.12` (recommended **Node 24 LTS**). `client/package.json` specifies `^20.19.0 || >=22.12.0` and `server/package.json` specifies `>=22.0.0`. CI uses Node `24` for `client/` and Node `22` for `server/`; the PA#5 clean-clone rehearsal ran on Node `v26.13.1` / npm `11.20.0`.
+- **PostgreSQL 17** (local installation or disposable Docker container) hosting an empty disposable test database named `gradstudio_test` on `127.0.0.1:5432`. Confirm port `5432` has no conflict and never point tests at a database with real data.
 - **GitHub Actions CI**: <https://github.com/yunarisu/gradstudio/actions> (runs automatically on PRs to `main` and pushes to `main`).
 
 ### Environment setup (`server/.env`)
 
-From a fresh clone, copy `server/.env.example` to `server/.env`:
+From the **repository root** of a fresh clone, copy `server/.env.example` to `server/.env` **once** (do not overwrite an already configured `.env`):
 
 ```sh
-cd server
-cp .env.example .env
+cp server/.env.example server/.env
 ```
 
 Variables in `server/.env.example` (16 total):
@@ -70,44 +69,54 @@ Variables in `server/.env.example` (16 total):
   - `PAYMENT_PROVIDER`, `PAYMENT_RETURN_URL`, `TWO_C2P_BASE_URL` — sandbox configuration (`2c2p`, `http://localhost:4173/api/payments/return`, `https://sandbox-pgw.2c2p.com/payment/4.5`).
   - `TWO_C2P_MERCHANT_ID`, `TWO_C2P_SECRET_KEY` — optional for offline tests; live `09-payments.md` sandbox checks read them from an untracked external file (`marking.env` kept outside Git).
 
-> **Important shell export note:** Five payment/gallery test files read `process.env.DATABASE_URL` at module load before `dotenv` runs in `server/src/config/env.js`. Locally, export `server/.env` into the shell before running `npm test` (GitHub Actions injects these env vars directly in `.github/workflows/ci.yml`).
+> **Important shell export note:** Five payment/gallery test files read `process.env.DATABASE_URL` at module load before `dotenv` runs in `server/src/config/env.js`. Locally, export `server/.env` into the shell before running `npm test` (GitHub Actions injects these env vars directly in `.github/workflows/ci.yml`). Only source an `.env` file you prepared and trust.
 
 ### Exact gate commands from a fresh clone
 
+All blocks below start from the **repository root** and use subshells so they can be run in order without leaving your terminal in a subdirectory. When collecting evidence, capture each gate command's own output and exit code separately so individual failures remain visible.
+
 ```sh
-# 1. Start a disposable PostgreSQL 17 database (example via Docker)
+# 1. Start a disposable PostgreSQL 17 database (Docker) and wait until ready
 docker run --rm -d --name gradstudio-test-pg \
   -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=gradstudio_test \
   -p 127.0.0.1:5432:5432 postgres:17
+docker exec gradstudio-test-pg pg_isready -U postgres -d gradstudio_test
 
-# 2. Client gates (from repo root)
-cd client
-npm ci
-npm run format:check
-npm run lint
-npm run test:ci
-npm run build            # verifies Vite production bundle into client/dist/
+# 2. Create server/.env once (skip if already configured; never overwrite real values)
+test -f server/.env || cp server/.env.example server/.env
+# Edit server/.env to set disposable DATABASE_URL (gradstudio_test) and JWT_SECRET
 
-# 3. Server gates (return to repo root, then enter server/)
-cd ..
-cd server
-npm ci --ignore-scripts
-cp .env.example .env     # set DATABASE_URL to 127.0.0.1:5432/gradstudio_test and JWT_SECRET
-npm run format:check
-npm run lint
-set -a && . ./.env && set +a && npm test
+# 3. Client gates (from repository root)
+(
+  cd client || exit 1
+  npm ci
+  npm run format:check
+  npm run lint
+  npm run test:ci
+  npm run build            # verifies Vite production bundle into client/dist/
+)
+
+# 4. Server gates (from repository root; disposable test database only)
+(
+  cd server || exit 1
+  npm ci --ignore-scripts
+  npm run format:check
+  npm run lint
+  set -a && . ./.env && set +a && npm test
+)
 ```
 
 ### Supplementary local API contract checker
 
-Run against a freshly seeded server (stop → `npm run seed` → `npm start` before **each** contract file):
+Run against a freshly seeded disposable database (stop → `npm run seed` → `npm start` before **each** contract file). Both terminals start from the **repository root**:
 
 ```sh
-# From server/
-npm run seed
-npm start
+# Terminal 1 — confirm disposable DB and safe local config first
+(cd server && npm run seed && npm start)
+```
 
-# From repo root (in a second terminal)
+```sh
+# Terminal 2 — run from repository root once the server is ready
 node contract-check.mjs --repo . --base http://localhost:3001 --only 10-reminders.md
 ```
 
@@ -126,6 +135,7 @@ Full history from `git log --follow -p -- AGENTS.md` (line counts from `--numsta
 | 2026-12-01 | [`e31d8be`](https://github.com/yunarisu/gradstudio/commit/e31d8be) | +54 / −35 | Rewrote `AGENTS.md` for PA#3 React/Vite/mock stack, CI commands (`client/` Biome + `test:ci`), API contract rules, and explicit UI/accessibility never-list (rendered field errors, valid `aria-describedby`, 44 px targets at 360 px, HTML landmarks/semantics, 0 W3C Nu errors). | Direct follow-up to PA#3 Incident 1 ([`a80487f`](https://github.com/yunarisu/gradstudio/commit/a80487f), direct parent of `e31d8be`) and PA#3 CI setup (`2fde9e9`); see **Section 5, Incident 1** and `AI-LOG.md` (2026-11-30 to 2026-12-01). |
 | 2026-12-16 | [`2b1e509`](https://github.com/yunarisu/gradstudio/commit/2b1e509) | +36 / −29 | Rewrote `AGENTS.md` for PA#4 Express + PostgreSQL 17 stack, `server/` and `client/` commands, fail-fast env/no-secret rules, zero install scripts, parameterized SQL, strict CORS, red-first TDD (never edit tests/contracts/seed to pass), and server-side payment/JWT trust boundaries. | PA#4 architecture kickoff, `R1`–`R9`/`S1`–`S5` constraints, and TDD policy referenced by **Section 5, Incidents 3–5** (`AI-LOG.md`, 2026-12-16). |
 | 2026-12-27 | [`eba1598`](https://github.com/yunarisu/gradstudio/commit/eba1598) | +6 / −4 | Updated title to GradStudio full-stack; added `HARNESS.md` to English docs; synced `client/` install from `npm ci --ignore-scripts` to `npm ci` (clarifying `server/` keeps `--ignore-scripts` while `client/` has `fsevents`); added rules forbidding `id_counters` key drift from `INITIAL_COUNTERS` (`260f9f9`), requiring sequential `--test-concurrency=1` (`6e3f599`), and keeping test DB guards restricted to localhost/disposable names including `gradstudio_test` (`5d01f41`). | Synchronized install command drift flagged in PA#4 `AI-LOG.md` (2026-12-19) and codified **Section 5, Incidents 3 & 4** plus CI #20 DB-guard fix (`5d01f41`). |
+| 2026-12-28 | [`1481303`](https://github.com/yunarisu/gradstudio/commit/1481303) | +42 / −41 | Tightened `AGENTS.md` to ~540 words (under two minutes to read), added local `.env` shell export note before `npm test`, split `contract-check.mjs` instructions into two root-based terminals, and added concise operational safety rules (confirm disposable DB before reset/seed, no real emails or non-sandbox payments, single-action Retry). | PA#5 PR #32 review (R2) aligning `AGENTS.md` commands verbatim with **Section 3** and preserving every incident-traced rule. |
 
 ## 5. Self-review: incidents and fixes
 
@@ -159,18 +169,18 @@ On 2026-12-22, Tài recorded **Manual browser verification on main (Tài)** with
 
 ### Secret-history audit and environment template review
 
-Thái Hoàng's PA#5 secret audit on 2026-12-26 is recorded in [`checks/pa5-secret-audit.txt`](checks/pa5-secret-audit.txt) (commit [`54c23fd`](https://github.com/yunarisu/gradstudio/commit/54c23fd)), and Tài re-verified sensitive paths on the assembled repository state (`e81fddf`, 2026-12-27; see [`checks/gates-final.txt`](checks/gates-final.txt)):
+Thái Hoàng's PA#5 secret audit on 2026-12-26 is recorded in [`checks/pa5-secret-audit.txt`](checks/pa5-secret-audit.txt) (commit [`54c23fd`](https://github.com/yunarisu/gradstudio/commit/54c23fd)), and Tài re-verified sensitive paths on the clean-clone code snapshot ([`da34be9`](https://github.com/yunarisu/gradstudio/commit/da34be9), 2026-12-28; see [`checks/gates-final.txt`](checks/gates-final.txt)):
 
-- **Current repository state (`e81fddf`, 142 reachable commits):**
+- **Current repository state (`da34be9`, 150 reachable commits):**
   - `git log --all --stat -- .env server/.env marking.env server/uploads .stage8c-restart.sh` returned **empty** (zero history entries).
-  - `git check-ignore --no-index -v marking.env server/marking.env server/.env server/uploads` exited `0`, confirming root `.gitignore` covers `marking.env` and `server/marking.env` ([`e6b9fe4`](https://github.com/yunarisu/gradstudio/commit/e6b9fe4)), while `server/.gitignore` covers `server/.env` and `server/uploads`.
+  - `git check-ignore --no-index -v marking.env server/marking.env server/.env server/uploads` (verified with `server/uploads` present after seeding) exited `0`, confirming root `.gitignore` covers `marking.env` and `server/marking.env` ([`e6b9fe4`](https://github.com/yunarisu/gradstudio/commit/e6b9fe4)), while `server/.gitignore` covers `server/.env` and `server/uploads`.
   - `git ls-files | grep -E '(^|/)\.env|marking\.env|uploads/'` returned only the legitimate template `server/.env.example`.
   - `server/.env.example` lists **16 variable names** with placeholders or blank sensitive fields (`JWT_SECRET` is a placeholder; `SMTP_USER`, `SMTP_PASS`, `TWO_C2P_MERCHANT_ID`, and `TWO_C2P_SECRET_KEY` are empty). No real credentials are present.
 - **Historical Gitleaks 8.30.1 scan on Hoàng's machine (`checks/pa5-secret-audit.txt`):**
   - Run with `--redact=100` across Hoàng's local Git graph (45 refs, 160 reachable commits: 36 merges, 124 non-merges). Because default Gitleaks skips merge-commit diffs (processing 105 commits), a separate merge-inclusive run was executed: `gitleaks git --log-opts="--all --diff-merges=separate" --redact=100 .` (141 commits processed, exit `1`, 2 findings, 0 additional merge findings).
-  - Both findings were the same redacted `generic-api-key` match on line 24 of a disposable local test-restart script (`.stage8c-restart.sh`) present only on two unmerged/local commits in Hoàng's local ref graph (not reachable in this submitted repository at `e81fddf`). Contextual review classified both as synthetic disposable test-fixture values rather than genuine credentials. No scanner rule was disabled and no values were copied into evidence.
+  - Both findings were the same redacted `generic-api-key` match on line 24 of a disposable local test-restart script (`.stage8c-restart.sh`) present only on two unmerged/local commits in Hoàng's local ref graph (not reachable in this submitted repository at `da34be9`). Contextual review classified both as synthetic disposable test-fixture values rather than genuine credentials. No scanner rule was disabled and no values were copied into evidence.
 
-**Disposition:** No genuine or unresolved secret was found in the reviewed template, ignore checks, current repository history (`142` commits), or Hoàng's broader local Gitleaks scan (`checks/pa5-secret-audit.txt`). Because Gitleaks was not installed in the PA#5 clean-clone environment and Hoàng's local scan exited `1` on the synthetic fixture text, this represents a bounded audit conclusion rather than an absolute guarantee across all external machines or refs.
+**Disposition:** No genuine or unresolved secret was found in the reviewed template, ignore checks, current repository history (`150` commits at `da34be9`), or Hoàng's broader local Gitleaks scan (`checks/pa5-secret-audit.txt`). Because Gitleaks was not installed in the PA#5 clean-clone environment and Hoàng's local scan exited `1` on the synthetic fixture text, this represents a bounded audit conclusion rather than an absolute guarantee across all external machines or refs.
 
 ## 7. What we would change
 
